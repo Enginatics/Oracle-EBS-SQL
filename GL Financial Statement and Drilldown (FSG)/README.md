@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-16
+last_modified_at: 2026-11-23
 title: 'GL Financial Statement and Drilldown (FSG) | Oracle EBS SQL Report'
 description: 'The GL Financial Statement and Drilldown (FSG) Report empowers users to generate comprehensive reports on financial balances while providing detailed…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, General Ledger, Enginatics, Financial, Statement, Drilldown, (FSG), dual'
@@ -32,7 +32,7 @@ Important: Please do not delete the "Financial Statement Generator" sheet or mod
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=gl-financial-statement-and-drilldown-fsg) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 
 ## Report Parameters
-Ledger
+Ledger, Period, Output Mode, Hide Zero Rows
 
 ## Oracle EBS Tables Used
 [dual](https://www.enginatics.com/library/?pg=1&find=dual&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=gl-financial-statement-and-drilldown-fsg)

@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-02
+last_modified_at: 2026-11-23
 title: 'CAC Inventory to G/L Reconciliation (Restricted by Org Access) | Oracle EBS SQL Report'
 description: 'For Discrete Costing, this report compares the General Ledger inventory balances with the perpetual inventory values (based on the stored month-end…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Cost Accounting, Enginatics, R12 only, CAC, Inventory, G/L, Reconciliation, pjm_org_parameters, mtl_parameters, gl_ledgers'
@@ -30,11 +30,6 @@ For Discrete Costing, this report compares the General Ledger inventory balances
 -- |
 -- |  Program Name:  XXX_INV_RECON_REPT.sql
 -- |
--- |  Parameters:
--- |  P_PERIOD_NAME      -- Enter the Period Name you wish to reconcile balances for (mandatory)
--- |  P_LEDGER           -- general ledger you wish to report, for all ledgers left this parameter blank
--- |  ============================================================================
--- |
 -- |  Version Modified on Modified  by   Description
 -- |  ======= =========== ============== =========================================
 -- |  1.0     24 Sep 2004 Douglas Volz   Initial Coding based on earlier work with
@@ -57,12 +52,14 @@ For Discrete Costing, this report compares the General Ledger inventory balances
 -- |  1.7     07 Dec 2020 Douglas Volz/Andy Haack   Only report inventory organization ledgers.  Initial Blitz version.
 -- |  1.8     22 Feb 2023 Douglas Volz   Add in Receiving Value, fixes for Category Accounting.
 -- |  1.9     24 Oct 2026 Andy Haack    Rebuilt to the Blitz Report SQL standards.
+-- |  1.10    17 Nov 2026 Eric Clegg    G/L balances of ledgers using all BSVs.
+-- |  1.11    17 Nov 2026 Eric Clegg    Account segment parameters.
 -- +=============================================================================+*/
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=cac-inventory-to-g-l-reconciliation-restricted-by-org-access) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 
 ## Report Parameters
-Period Name (Closed), Ledger, Minimum Value Difference
+Period Name (Closed), Ledger, Minimum Value Difference, Concatenated Segments, GL_SEGMENT1, GL_SEGMENT1 From, GL_SEGMENT1 To, GL_SEGMENT2, GL_SEGMENT2 From, GL_SEGMENT2 To, GL_SEGMENT3, GL_SEGMENT3 From, GL_SEGMENT3 To, GL_SEGMENT4, GL_SEGMENT4 From, GL_SEGMENT4 To, GL_SEGMENT5, GL_SEGMENT5 From, GL_SEGMENT5 To, GL_SEGMENT6, GL_SEGMENT6 From, GL_SEGMENT6 To, GL_SEGMENT7, GL_SEGMENT7 From, GL_SEGMENT7 To, GL_SEGMENT8, GL_SEGMENT8 From, GL_SEGMENT8 To, GL_SEGMENT9, GL_SEGMENT9 From, GL_SEGMENT9 To, GL_SEGMENT10, GL_SEGMENT10 From, GL_SEGMENT10 To
 
 ## Oracle EBS Tables Used
 [pjm_org_parameters](https://www.enginatics.com/library/?pg=1&find=pjm_org_parameters&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=cac-inventory-to-g-l-reconciliation-restricted-by-org-access), [mtl_parameters](https://www.enginatics.com/library/?pg=1&find=mtl_parameters&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=cac-inventory-to-g-l-reconciliation-restricted-by-org-access), [gl_ledgers](https://www.enginatics.com/library/?pg=1&find=gl_ledgers&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=cac-inventory-to-g-l-reconciliation-restricted-by-org-access), [xxen_report_org_access](https://www.enginatics.com/library/?pg=1&find=xxen_report_org_access&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=cac-inventory-to-g-l-reconciliation-restricted-by-org-access), [org_acct_periods](https://www.enginatics.com/library/?pg=1&find=org_acct_periods&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=cac-inventory-to-g-l-reconciliation-restricted-by-org-access), [mtl_supply](https://www.enginatics.com/library/?pg=1&find=mtl_supply&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=cac-inventory-to-g-l-reconciliation-restricted-by-org-access), [rcv_transactions](https://www.enginatics.com/library/?pg=1&find=rcv_transactions&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=cac-inventory-to-g-l-reconciliation-restricted-by-org-access)

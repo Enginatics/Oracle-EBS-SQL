@@ -58,6 +58,7 @@ rsh.receipt_num receipt,
 (select aps.vendor_name from ap_suppliers aps where rt.vendor_id=aps.vendor_id) supplier,
 pha.segment1 po_number,
 pla.line_num po_line,
+pla.item_description line_description,
 plla.shipment_num po_shipment,
 pda.po_distribution_id,
 &segment_columns

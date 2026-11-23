@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-09
+last_modified_at: 2026-11-23
 title: 'Oracle EBS Receivables Reports | 31 SQL reports'
 description: '31 free Oracle E-Business Suite Receivables SQL reports for Excel: AR Adjustment Register, AR Aging, AR Aging Buckets and Interest Tiers Setup, AR Applied…'
 keywords: 'Oracle EBS Receivables reports, Oracle Receivables SQL, Oracle E-Business Suite, Blitz Report, hz_parties, hz_cust_accounts, hz_cust_site_uses_all, hz_party_sites, hz_cust_acct_sites_all'
@@ -46,7 +46,7 @@ module_page: true
 | [AR Transaction Types](/AR%20Transaction%20Types/) | Imported from BI Publisher Description: Print a listing of the Transaction Types Application: Receivables Source: Transaction Types Listing (XML) Short Name… |
 | [AR Transactions and Lines](/AR%20Transactions%20and%20Lines/) | AR transaction report. Can be run at Header, Line and/or Distribution Level Display Level Lines and Sales Credits lists each line once per salesperson credit… |
 | [AR Transactions and Lines 11i](/AR%20Transactions%20and%20Lines%2011i/) | Detail AR transaction report with line level details and special columns for service contracts (OKS) and lease contracts (OKL) data Show Sales Credits lists… |
-| [AR Transactions and Payments](/AR%20Transactions%20and%20Payments/) | Detail AR customer billing history including payments / cash receipts, excluding any entered or incomplete transactions. When India Localization is installed… |
+| [AR Transactions and Payments](/AR%20Transactions%20and%20Payments/) | Detail AR customer billing history including payments / cash receipts, excluding any entered or incomplete transactions. The balancing and account segments are… |
 | [AR Unaccounted Transaction Sweep](/AR%20Unaccounted%20Transaction%20Sweep/) | Imported from BI Publisher Application: Receivables Source: Unaccounted Transaction Sweep Short Name: ARTRXSWP DB package: arunaccountedtrxsweep |
 | [AR Unapplied Receipts Register](/AR%20Unapplied%20Receipts%20Register/) | Detail unapplied receipts report with receipt number, date and amount |
 | [AR to GL Reconciliation](/AR%20to%20GL%20Reconciliation/) | Imported from Concurrent Program Application: Receivables Source: AR to GL Reconciliation Report Short Name: ARGLRECR DB package: |

@@ -6,6 +6,7 @@
 /*************************************************************************/
 -- Report Name: AR Transactions and Payments
 -- Description: Detail AR customer billing history including payments / cash receipts, excluding any entered or incomplete transactions.
+-- The balancing and account segments are those of the transaction's receivable account, and for a receipt of the account of its current status, such as the cash or remittance account. Sales Territory and the Territory segment columns are those of the bill-to site.
 -- When India Localization is installed, the following GST columns are also included: GST Registration No, GST PAN No, CGST Amount, SGST Amount, IGST Amount, CESS Amount, CGST Rate, SGST Rate, IGST Rate, CESS Rate, CGST Recoverable, CGST Non-Recoverable, SGST Recoverable, SGST Non-Recoverable, IGST Recoverable, IGST Non-Recoverable, Reverse Charge Flag, Custom Amount, Unclassified Tax Amount, Taxable Value, HSN SAC Code.
 -- Excel Example Output: https://www.enginatics.com/example/ar-transactions-and-payments/
 -- Library Link: https://www.enginatics.com/reports/ar-transactions-and-payments/
@@ -16,6 +17,12 @@ x.legal_entity,
 x.legal_entity_identifier,
 x.ledger,
 x.operating_unit,
+nvl2(x.code_combination_id,fnd_flex_xml_publisher_apis.process_kff_combination_1('acct_flex_bal_seg','SQLGL','GL#',x.chart_of_accounts_id,null,x.code_combination_id,'GL_BALANCING','Y','VALUE'),null) balancing_segment,
+nvl2(x.code_combination_id,fnd_flex_xml_publisher_apis.process_kff_combination_1('acct_flex_bal_seg','SQLGL','GL#',x.chart_of_accounts_id,null,x.code_combination_id,'GL_BALANCING','Y','FULL_DESCRIPTION'),null) balancing_segment_desc,
+nvl2(x.code_combination_id,fnd_flex_xml_publisher_apis.process_kff_combination_1('acct_flex_acc_seg','SQLGL','GL#',x.chart_of_accounts_id,null,x.code_combination_id,'GL_ACCOUNT','Y','VALUE'),null) account_segment,
+nvl2(x.code_combination_id,fnd_flex_xml_publisher_apis.process_kff_combination_1('acct_flex_acc_seg','SQLGL','GL#',x.chart_of_accounts_id,null,x.code_combination_id,'GL_ACCOUNT','Y','FULL_DESCRIPTION'),null) account_segment_desc,
+rtk.concatenated_segments sales_territory,
+&territory_segment_columns
 x.invoice_number,
 x.transaction_number,
 x.transaction_date,
@@ -70,76 +77,6 @@ xxen_util.user_name(x.last_updated_by) last_updated_by,
 xxen_util.client_time(x.last_update_date) last_update_date
 &il_reg_columns
 &il_columns
-from
-(
-select
-x.legal_entity,
-x.legal_entity_identifier,
-x.ledger,
-x.operating_unit,
-x.invoice_number,
-x.transaction_number,
-x.transaction_date,
-&period_name_2
-x.class,
-x.type,
-x.reference,
-x.credited_or_paid_invoice,
-x.applied_receipt_number,
-x.account_number,
-x.party_name,
-x.currency,
-x.due_original,
-x.payment_applied,
-x.adjustment,
-x.credit,
-x.due_remaining,
-x.dispute_amount,
-x.ledger_currency,
-x.reval_conv_rate,
-x.acctd_due_original,
-x.acctd_payment_applied,
-x.acctd_adjustment,
-x.acctd_credit,
-x.acctd_amount_due_remaining,
-x.acctd_dispute_amount,
-x.state,
-x.status,
-x.last_date_cash_applied,
-x.actual_date_closed,
-x.payment_sched_gl_date,
-x.payment_sched_gl_date_closed,
-x.payment_term,
-x.invoicing_rule,
-x.due_date,
-x.overdue_days,
-x.ship_date,
-arm.name receipt_method,
-ifpct.payment_channel_name payment_method,
-decode(ipiua.instrument_type,'BANKACCOUNT',ieba.masked_bank_account_num,'CREDITCARD',ic.masked_cc_number) instrument_number,
-nvl(ifte.payment_system_order_number,nvl2(ifte.trxn_extension_id,substr(iby_fndcpt_trxn_pub.get_tangible_id(fa.application_short_name,ifte.order_id,ifte.trxn_ref_number1,ifte.trxn_ref_number2),1,80),null)) pson,
-hp2.party_name bank_name,
-hp3.party_name bank_branch,
-x.remit_bank_name,
-x.remit_bank_branch,
-x.remit_bank_account,
-x.print_option,
-x.first_printed_date,
-x.customer_reference,
-x.comments,
-x.bill_to_location,
-x.bill_to_address,
-x.taxpayer_id,
-x.sales_rep,
-x.category,
-x.created_by,
-x.creation_date,
-x.last_updated_by,
-x.last_update_date
-&il_reg_columns
-&il_columns
-,x.payment_trxn_extension_id,
-x.receipt_method_id
 from
 (
 select
@@ -276,6 +213,9 @@ nvl(rcta.last_updated_by,acra.last_updated_by) last_updated_by,
 nvl(rcta.last_update_date,acra.last_update_date) last_update_date,
 nvl(rcta.receipt_method_id,acra.receipt_method_id) receipt_method_id,
 nvl(rcta.payment_trxn_extension_id,acra.payment_trxn_extension_id) payment_trxn_extension_id,
+gl.chart_of_accounts_id,
+nvl(rctlgda.code_combination_id,acrha.account_code_combination_id) code_combination_id,
+hcsua.territory_id,
 -- reval
 gl.currency_code ledger_currency,
 decode(gl.currency_code,:p_reval_currency,1,(select gdr.conversion_rate from gl_daily_conversion_types gdct, gl_daily_rates gdr where gl.currency_code=gdr.from_currency and gdr.to_currency=:p_reval_currency and :p_reval_conv_date=gdr.conversion_date and gdct.user_conversion_type=:p_reval_conv_type and gdct.conversion_type=gdr.conversion_type)) reval_conv_rate,
@@ -295,6 +235,7 @@ gl_ledgers gl,
 hr_operating_units hou,
 ar_payment_schedules_all apsa,
 ra_customer_trx_all rcta,
+ra_cust_trx_line_gl_dist_all rctlgda,
 oe_sys_parameters_all ospa,
 ra_batch_sources_all rbsa,
 ra_cust_trx_types_all rctta,
@@ -324,6 +265,9 @@ apsa.payment_schedule_id>0 and
 gl.ledger_id=hou.set_of_books_id and
 hou.organization_id=apsa.org_id and
 apsa.customer_trx_id=rcta.customer_trx_id(+) and
+rcta.customer_trx_id=rctlgda.customer_trx_id(+) and
+rctlgda.account_class(+)='REC' and
+rctlgda.latest_rec_flag(+)='Y' and
 apsa.org_id=ospa.org_id(+) and
 ospa.parameter_code(+)='MASTER_ORGANIZATION_ID' and
 apsa.term_id=rtt.term_id(+) and
@@ -361,6 +305,7 @@ xep1.legal_entity_id(+)=rcta.legal_entity_id and
 xep2.legal_entity_id(+)=acra.legal_entity_id
 &il_where
 ) x,
+ra_territories_kfv rtk,
 ar_receipt_methods arm,
 iby_fndcpt_pmt_chnnls_tl ifpct,
 iby_fndcpt_tx_extensions ifte,
@@ -371,27 +316,7 @@ hz_parties hp2,
 hz_parties hp3,
 iby_creditcard ic
 where
-x.receipt_method_id=arm.receipt_method_id(+) and
-arm.payment_channel_code=ifpct.payment_channel_code(+) and
-ifpct.language(+)=userenv('lang') and
-x.payment_trxn_extension_id=ifte.trxn_extension_id(+) and
-ifte.origin_application_id=fa.application_id(+) and
-ifte.instr_assignment_id=ipiua.instrument_payment_use_id(+) and
-decode(ipiua.instrument_type,'BANKACCOUNT',ipiua.instrument_id)=ieba.ext_bank_account_id(+) and
-ieba.bank_id=hp2.party_id(+) and
-ieba.branch_id=hp3.party_id(+) and
-decode(ipiua.instrument_type,'CREDITCARD',ipiua.instrument_id)=ic.instrid(+)
-) x,
-ar_receipt_methods arm,
-iby_fndcpt_pmt_chnnls_tl ifpct,
-iby_fndcpt_tx_extensions ifte,
-fnd_application fa,
-iby_pmt_instr_uses_all ipiua,
-iby_ext_bank_accounts ieba,
-hz_parties hp2,
-hz_parties hp3,
-iby_creditcard ic
-where
+x.territory_id=rtk.territory_id(+) and
 x.receipt_method_id=arm.receipt_method_id(+) and
 arm.payment_channel_code=ifpct.payment_channel_code(+) and
 ifpct.language(+)=userenv('lang') and

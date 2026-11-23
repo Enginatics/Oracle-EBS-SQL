@@ -1,9 +1,9 @@
 ---
 layout: default
-last_modified_at: 2026-11-09
-title: 'Oracle EBS Inventory Reports | 53 SQL reports'
-description: '53 free Oracle E-Business Suite Inventory SQL reports for Excel: INV ABC assignments, INV Aging, INV Customer Item Cross References, INV Cycle count…'
-keywords: 'Oracle EBS Inventory reports, Oracle Inventory SQL, Oracle E-Business Suite, Blitz Report, mtl_system_items_vl, org_organization_definitions, xxen_report_org_access, mtl_parameters, mtl_item_locations_kfv'
+last_modified_at: 2026-11-23
+title: 'Oracle EBS Inventory Reports | 54 SQL reports'
+description: '54 free Oracle E-Business Suite Inventory SQL reports for Excel: INV ABC assignments, INV Aging, INV Customer Item Cross References, INV Cycle count…'
+keywords: 'Oracle EBS Inventory reports, Oracle Inventory SQL, Oracle E-Business Suite, Blitz Report, mtl_system_items_vl, xxen_report_org_access, org_organization_definitions, mtl_parameters, mtl_item_locations_kfv'
 permalink: /modules/inventory/
 module: 'Inventory'
 module_page: true
@@ -11,7 +11,7 @@ module_page: true
 
 # Oracle EBS Inventory Reports
 
-53 ready-to-run SQL reports for **Oracle E-Business Suite Inventory**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Inventory tables in these reports are `mtl_system_items_vl`, `org_organization_definitions`, `xxen_report_org_access`, `mtl_parameters`, `mtl_item_locations_kfv`, `gl_ledgers`.
+54 ready-to-run SQL reports for **Oracle E-Business Suite Inventory**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Inventory tables in these reports are `mtl_system_items_vl`, `xxen_report_org_access`, `org_organization_definitions`, `mtl_parameters`, `mtl_item_locations_kfv`, `gl_ledgers`.
 
 > **Run any of these reports in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=module-inventory) – your first 30 reports are free.
 
@@ -52,6 +52,7 @@ module_page: true
 | [INV Material Status Change History](/INV%20Material%20Status%20Change%20History/) | Imported from BI Publisher Description: Material Status Change History Report Application: Inventory Source: Material Status Change History Report (XML) Short… |
 | [INV Material Transactions](/INV%20Material%20Transactions/) | Detail report of Inventory transactions with item, primary qty, secondary qty, transaction type, transaction ID and total transaction qty |
 | [INV Material Transactions Summary](/INV%20Material%20Transactions%20Summary/) | Summary report of Inventory item movement including transaction type, source type, and transaction ID’s. |
+| [INV Min-max planning](/INV%20Min-max%20planning/) | Oracle's Min-max planning report: Oracle's min-max calculation runs for one organization, at organization or subinventory level, and the report lists the… |
 | [INV Move Orders](/INV%20Move%20Orders/) | Move order lines of all move order types (requisition, replenishment, pick wave, manufacturing component pick, put away), one row per line, with requested… |
 | [INV Movement Statistics](/INV%20Movement%20Statistics/) | Imported from BI Publisher Description: Movement Statistics Report (INTRASTAT Report) Application: Inventory Source: Movement Statistics Report (XML) Short… |
 | [INV Onhand Quantities](/INV%20Onhand%20Quantities/) | Detail report inventory item quantities by org, sub inventory, location, unit of measure, quantity on hand, quantity reserved, quantity unpacked, lot number… |

@@ -8,7 +8,7 @@
 -- Description: Imported Oracle standard inventory value subinventory report by item cost
 -- Source: Inventory Value Report - by Subinventory (XML)
 -- Short Name: CSTRINVRXML
--- DB package: BOMCSTRINVRXMLPPKG
+-- DB package: XXENINVVALUE
 -- Excel Example Output: https://www.enginatics.com/example/cst-inventory-value-report-by-subinventory-item-cost/
 -- Library Link: https://www.enginatics.com/reports/cst-inventory-value-report-by-subinventory-item-cost/
 -- Run Report: https://demo.enginatics.com/

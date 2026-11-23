@@ -1,9 +1,9 @@
 ---
 layout: default
-last_modified_at: 2026-11-09
-title: 'Oracle EBS Purchasing Reports | 21 SQL reports'
-description: '21 free Oracle E-Business Suite Purchasing SQL reports for Excel: PO Approval Assignments, PO Approval Groups, PO Approval Hierarchy, PO Approval History…'
-keywords: 'Oracle EBS Purchasing reports, Oracle Purchasing SQL, Oracle E-Business Suite, Blitz Report, po_headers_all, hr_all_organization_units_vl, xxen_report_org_access, mtl_system_items_vl, rcv_transactions'
+last_modified_at: 2026-11-23
+title: 'Oracle EBS Purchasing Reports | 22 SQL reports'
+description: '22 free Oracle E-Business Suite Purchasing SQL reports for Excel: PO Approval Assignments, PO Approval Groups, PO Approval Hierarchy, PO Approval History…'
+keywords: 'Oracle EBS Purchasing reports, Oracle Purchasing SQL, Oracle E-Business Suite, Blitz Report, po_headers_all, xxen_report_org_access, hr_all_organization_units_vl, ap_suppliers, po_releases_all'
 permalink: /modules/purchasing/
 module: 'Purchasing'
 module_page: true
@@ -11,7 +11,7 @@ module_page: true
 
 # Oracle EBS Purchasing Reports
 
-21 ready-to-run SQL reports for **Oracle E-Business Suite Purchasing**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Purchasing tables in these reports are `po_headers_all`, `hr_all_organization_units_vl`, `xxen_report_org_access`, `mtl_system_items_vl`, `rcv_transactions`, `financials_system_params_all`.
+22 ready-to-run SQL reports for **Oracle E-Business Suite Purchasing**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Purchasing tables in these reports are `po_headers_all`, `xxen_report_org_access`, `hr_all_organization_units_vl`, `ap_suppliers`, `po_releases_all`, `mtl_system_items_vl`.
 
 > **Run any of these reports in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=module-purchasing) – your first 30 reports are free.
 
@@ -27,6 +27,7 @@ module_page: true
 | [PO Cancelled Purchase Orders](/PO%20Cancelled%20Purchase%20Orders/) | Application: Purchasing Source: Cancelled Purchase Orders Report (XML) Short Name: POXPOCANXML DB package: POPOXPOCANXMLPPKG |
 | [PO Cancelled Requisitions](/PO%20Cancelled%20Requisitions/) | Application: Purchasing Source: Cancelled Requisition Report (XML) Short Name: POXRQCRQXML DB package: POPOXRQCRQXMLPPKG |
 | [PO Document Types](/PO%20Document%20Types/) | PO document types setup |
+| [PO Encumbrance Detail](/PO%20Encumbrance%20Detail/) | Open encumbrance of requisitions, purchase orders, releases and encumbered blanket agreements by budget account, as in Oracle's Encumbrance Detail Report… |
 | [PO Headers](/PO%20Headers/) | PO headers or releases with corresponding invoices and their payment status. Example: To show all POs or releases which have an invoice but no receiving TRX… |
 | [PO Headers and Lines](/PO%20Headers%20and%20Lines/) | PO headers, lines, receiving transactions and corresponding AP invoices When India Localization is installed, the following GST columns are also included: GST… |
 | [PO Internal Requisitions and Sales Orders](/PO%20Internal%20Requisitions%20and%20Sales%20Orders/) | Report to display internal sales orders and requisition numbers, with aging dates and other useful information. For process manufacturing organizations the… |

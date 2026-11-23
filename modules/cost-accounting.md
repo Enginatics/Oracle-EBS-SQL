@@ -1,8 +1,8 @@
 ---
 layout: default
-last_modified_at: 2026-10-26
-title: 'Oracle EBS Cost Accounting Reports | 108 SQL reports'
-description: '108 free Oracle E-Business Suite Cost Accounting SQL reports for Excel: CAC AP Accrual Accounts Setup, CAC AP Accrual IR ISO Match Analysis, CAC AP…'
+last_modified_at: 2026-11-23
+title: 'Oracle EBS Cost Accounting Reports | 107 SQL reports'
+description: '107 free Oracle E-Business Suite Cost Accounting SQL reports for Excel: CAC AP Accrual Accounts Setup, CAC AP Accrual IR ISO Match Analysis, CAC AP…'
 keywords: 'Oracle EBS Cost Accounting reports, Oracle Cost Accounting SQL, Oracle E-Business Suite, Blitz Report, mtl_parameters, gl_ledgers, hr_all_organization_units_vl, hr_organization_information, mtl_system_items_vl'
 permalink: /modules/cost-accounting/
 module: 'Cost Accounting'
@@ -11,7 +11,7 @@ module_page: true
 
 # Oracle EBS Cost Accounting Reports
 
-108 ready-to-run SQL reports for **Oracle E-Business Suite Cost Accounting**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Cost Accounting tables in these reports are `mtl_parameters`, `gl_ledgers`, `hr_all_organization_units_vl`, `hr_organization_information`, `mtl_system_items_vl`, `xxen_report_org_access`.
+107 ready-to-run SQL reports for **Oracle E-Business Suite Cost Accounting**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Cost Accounting tables in these reports are `mtl_parameters`, `gl_ledgers`, `hr_all_organization_units_vl`, `hr_organization_information`, `mtl_system_items_vl`, `xxen_report_org_access`.
 
 > **Run any of these reports in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=module-cost-accounting) – your first 30 reports are free.
 
@@ -63,7 +63,6 @@ module_page: true
 | [CAC Inventory and Intransit Value (Period-End)](/CAC%20Inventory%20and%20Intransit%20Value%20%28Period-End%29/) | Report showing amount of inventory at the end of the month. If you enter a cost type this report uses the item costs from the cost type; if you leave the cost… |
 | [CAC Inventory and Intransit Value (Period-End) - Discrete/OPM](/CAC%20Inventory%20and%20Intransit%20Value%20%28Period-End%29%20-%20Discrete-OPM/) | Report showing amount of inventory at the end of the month for both Discrete and Process Manufacturing (OPM) inventory organizations. If you enter a cost type… |
 | [CAC Inventory to G/L Reconciliation (Restricted by Org Access)](/CAC%20Inventory%20to%20G-L%20Reconciliation%20%28Restricted%20by%20Org%20Access%29/) | For Discrete Costing, this report compares the General Ledger inventory balances with the perpetual inventory values (based on the stored month-end inventory… |
-| [CAC Inventory to G/L Reconciliation (Unrestricted by Org Access)](/CAC%20Inventory%20to%20G-L%20Reconciliation%20%28Unrestricted%20by%20Org%20Access%29/) | Report to compare the General Ledger inventory balances with the perpetual inventory values (based on the stored month-end inventory balances, generated when… |
 | [CAC Invoice Price Variance](/CAC%20Invoice%20Price%20Variance/) | Report to display the Invoice Price Variances (IPV), Exchange Rate Variances (ERV) and A/P Accrual Write-Off Variances for an entered date range. IPV is the… |
 | [CAC Item Cost & Routing](/CAC%20Item%20Cost%20-%20Routing/) | Report to show detailed item costs for buy and make items for one or any two cost types. If you enter multiple cost types you will get a row-by-row comparison… |
 | [CAC Item Cost Break-Out by Activity](/CAC%20Item%20Cost%20Break-Out%20by%20Activity/) | Report to show item costs by cost element, by activity. Using up to five entered activities. In order for this report to show your activity costs you must… |

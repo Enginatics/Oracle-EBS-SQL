@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-09
+last_modified_at: 2026-11-23
 title: 'INV Customer Item Cross References | Oracle EBS SQL Report'
 description: 'Customer item cross references to the item master, as maintained in the Customer Item Cross References form. One row per cross reference. A customer item…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Inventory, Enginatics, INV, Customer, Item, Cross, mtl_customer_items, hz_cust_accounts, hz_parties'

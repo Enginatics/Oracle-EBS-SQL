@@ -9,6 +9,7 @@
 -- Show Sales Credits adds one row per sales credit of each line, taken from the line, or from the order header for lines without sales credits of their own. Credited Amount is the line extended price times the credit percent and is shown once per line and credit, so it can be summed by salesperson; the other amount columns stay on one row per line.
 -- Show Order to Cash Details adds the booked date and open holds of each line, and for the line's latest invoice the due date, the amount still due, the date it was fully paid, the latest receipt applied, and when its final accounting was created and its journal posted in the general ledger. Amount Due Remaining is shown on one row per invoice, so it can be summed. To follow lines until they are paid, leave Open only empty, so that closed orders with unpaid invoices are included.
 -- Item Catalog adds one column per descriptive element of the selected item catalogs, showing the element value of each line's item. It does not restrict the lines.
+-- The bill-to balancing and account segments are those of the receivables account of the bill-to site. Sales Territory and the Territory segment columns are those of the bill-to site.
 -- When India Localization is installed, the following GST columns are also included: GST Registration No, GST PAN No, GST TAN No, CGST Amount, SGST Amount, IGST Amount, CGST Rate, SGST Rate, IGST Rate, Custom Amount, Unclassified Tax Amount, Taxable Value, HSN SAC Code, HSN Length Warning.
 -- Excel Example Output: https://www.enginatics.com/example/ont-orders-and-lines/
 -- Library Link: https://www.enginatics.com/reports/ont-orders-and-lines/
@@ -52,6 +53,12 @@ hcsua2.location bill_to_location,
 (select hz_format_pub.format_address(hps2.location_id,null,null,' , ') from dual) bill_to_address,
 ftv2.territory_short_name bill_to_country,
 coalesce(hcsua2.tax_reference,hp2.tax_reference,hp2.jgzz_fiscal_code) bill_to_tax_reference,
+nvl2(gcc.code_combination_id,fnd_flex_xml_publisher_apis.process_kff_combination_1('acct_flex_bal_seg','SQLGL','GL#',gcc.chart_of_accounts_id,null,gcc.code_combination_id,'GL_BALANCING','Y','VALUE'),null) bill_to_balancing_segment,
+nvl2(gcc.code_combination_id,fnd_flex_xml_publisher_apis.process_kff_combination_1('acct_flex_bal_seg','SQLGL','GL#',gcc.chart_of_accounts_id,null,gcc.code_combination_id,'GL_BALANCING','Y','FULL_DESCRIPTION'),null) bill_to_balancing_segment_desc,
+nvl2(gcc.code_combination_id,fnd_flex_xml_publisher_apis.process_kff_combination_1('acct_flex_acc_seg','SQLGL','GL#',gcc.chart_of_accounts_id,null,gcc.code_combination_id,'GL_ACCOUNT','Y','VALUE'),null) bill_to_account_segment,
+nvl2(gcc.code_combination_id,fnd_flex_xml_publisher_apis.process_kff_combination_1('acct_flex_acc_seg','SQLGL','GL#',gcc.chart_of_accounts_id,null,gcc.code_combination_id,'GL_ACCOUNT','Y','FULL_DESCRIPTION'),null) bill_to_account_segment_desc,
+rtk.concatenated_segments sales_territory,
+&territory_segment_columns
 x.ordered_date,
 &o2c_order_columns
 x.price_list,
@@ -484,6 +491,8 @@ xxen_util.meaning(wdd.released_status,'PICK_STATUS',665)
 wsh_new_deliveries wnd,
 hz_cust_site_uses_all hcsua1,
 hz_cust_site_uses_all hcsua2,
+gl_code_combinations gcc,
+ra_territories_kfv rtk,
 hz_cust_acct_sites_all hcasa1,
 hz_cust_acct_sites_all hcasa2,
 hz_cust_accounts hca1,
@@ -517,6 +526,8 @@ x.line_id=wda.source_line_id(+) and
 wda.delivery_id=wnd.delivery_id(+) and
 x.ship_to_org_id=hcsua1.site_use_id(+) and
 x.invoice_to_org_id=hcsua2.site_use_id(+) and
+hcsua2.gl_id_rec=gcc.code_combination_id(+) and
+hcsua2.territory_id=rtk.territory_id(+) and
 hcsua1.cust_acct_site_id=hcasa1.cust_acct_site_id(+) and
 hcsua2.cust_acct_site_id=hcasa2.cust_acct_site_id(+) and
 hcasa1.cust_account_id=hca1.cust_account_id(+) and

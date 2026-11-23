@@ -10,6 +10,8 @@
 -- To split a line, add a row for the order with the line to split in Split From Line and the new shipment's quantity in Ordered Quantity. The original line is reduced by that quantity unless its own row sets its new quantity. As in the Split Line window, the new shipment copies all other values from the original line, only Request Date, Warehouse and Ship To can differ.
 -- A return line can reference the sales order, invoice, customer PO or serial number it returns, as on the Returns tab (Return Reference Type, Return Reference, Return Reference Line). Oracle then takes the item, unit of measure and price from the referenced line: Item defaults to the referenced item, and a different Item is rejected.
 -- Ship Set assigns a line to a ship set of its order: a new name creates the set, an existing name adds the line to it and a blank removes it. Oracle schedules the lines of a set together and rejects a line that cannot be scheduled with the set, for example one that is already pick confirmed.
+-- India Localization
+-- With Oracle Financials for India installed, the India Tax Category and HSN or SAC Code of a line are changed as in the India tax details form once the order is processed, until the line is shipped, closed or cancelled.
 -- Excel Example Output: https://www.enginatics.com/example/ont-order-upload/
 -- Library Link: https://www.enginatics.com/reports/ont-order-upload/
 -- Run Report: https://demo.enginatics.com/
@@ -220,6 +222,7 @@ xxen_util.client_time(oola.last_update_date) line_last_update_date,
 --Id columns
 ooha.header_id,
 oola.line_id,
+&il_ont_columns
 null upload_row
 from
 hr_all_organization_units_vl haouv,
@@ -231,6 +234,7 @@ hz_cust_accounts hca,
 hz_parties hp,
 oe_order_sources oos,
 oe_order_lines_all oola
+&il_ont_from
 where
 1=1 and
 2=2 and
@@ -245,3 +249,4 @@ oola.line_type_id=ottt2.transaction_type_id(+) and
 ottt2.language(+)=userenv('lang') and
 oola.inventory_item_id=msiv.inventory_item_id(+) and
 oola.ship_from_org_id=msiv.organization_id(+)
+&il_ont_where

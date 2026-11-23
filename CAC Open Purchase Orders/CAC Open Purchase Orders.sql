@@ -121,7 +121,9 @@ plla.quantity_billed quantity_invoiced,
 round(nvl(pda.rate,1) * plla.price_override * plla.quantity * mucv.conversion_rate,2) total_po_amount,
 &sla_columns
 &segment_columns
-pla.creation_date po_line_creation_date
+pla.creation_date po_line_creation_date,
+:transaction_from transaction_date_from,
+:transaction_date_to transaction_date_to
 from
 po_lines_all pla,
 (

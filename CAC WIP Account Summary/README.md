@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-10-26
+last_modified_at: 2026-11-23
 title: 'CAC WIP Account Summary | Oracle EBS SQL Report'
 description: 'Report to get the WIP accounting distributions, in summary, by WIP job, resource, overhead and WIP cost update. With the Show SLA Accounting parameter you…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Cost Accounting, Enginatics, CAC, WIP, Account, Summary, mtl_parameters, wip_transaction_accounts, wip_transactions'
@@ -25,7 +25,7 @@ Transaction Date From:  enter the starting transaction date (mandatory).
 Transaction Date To:  enter the ending transaction date (mandatory).
 Show SLA Accounting:  enter Yes to use the Subledger Accounting rules for your accounting information (mandatory).  If you choose No the report uses the pre-Create Accounting entries.
 Show Projects:  display the project number and name.  Enter Yes or No, use to limit the report size. (mandatory).
-Show WIP Jobs:  display the WIP job, description, department and resource.  Enter Yes or No, use to limit the report size (mandatory).
+Show WIP Jobs:  display the WIP job, description, quantity completed, department and resource.  Enter Yes or No, use to limit the report size (mandatory).
 Show WIP Outside Processing:  display the WIP OSP item number, supplier, purchase order, purchase order line and release.  Enter Yes or No, use to limit the report size (mandatory).
 Category Set 1:  any item category you wish, typically the Cost or Product Line category set (optional).
 Category Set 2:  any item category you wish, typically the Inventory category set (optional).

@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-16
+last_modified_at: 2026-11-23
 title: 'QP Modifier Copy Upload | Oracle EBS SQL Report'
 description: 'Copies modifier lists, one row per modifier list, as the Copy Modifier List window of Advanced Pricing (Modifiers > Copy) does. Upload Mode Create, Update…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, R12 only, Upload, Modifier, Copy, qp_secu_list_headers_vl, hr_operating_units, xxen_report_org_access'
@@ -47,7 +47,7 @@ The [SQL source](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/QP%20M
 
 | Resource | Link |
 |---|---|
-| Excel Example Output | [Example](https://www.enginatics.com/example/qp-modifier-copy-upload/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=qp-modifier-copy-upload) |
+| Excel Example Output | [QP Modifier Copy Upload 16-Nov-2026 175944.xlsx](https://www.enginatics.com/example/qp-modifier-copy-upload/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=qp-modifier-copy-upload) |
 | Blitz Report™ XML Import | [QP_Modifier_Copy_Upload.xml](https://www.enginatics.com/xml/qp-modifier-copy-upload/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=qp-modifier-copy-upload) |
 | SQL Source | [QP Modifier Copy Upload.sql](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/QP%20Modifier%20Copy%20Upload/QP%20Modifier%20Copy%20Upload.sql) |
 | Full Report on Enginatics | [www.enginatics.com/reports/qp-modifier-copy-upload/](https://www.enginatics.com/reports/qp-modifier-copy-upload/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=qp-modifier-copy-upload) |

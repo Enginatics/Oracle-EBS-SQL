@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-16
+last_modified_at: 2026-11-23
 title: 'ONT Order Upload | Oracle EBS SQL Report'
 description: 'Upload to Create, Update, Book and Cancel Sales Orders in Oracle Order Management. Supports creating new orders, updating existing orders, adding new…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, Upload, ONT, Order, oe_contacts_v, hz_cust_account_roles, hz_relationships'
@@ -22,6 +22,9 @@ To split a line, add a row for the order with the line to split in Split From Li
 A return line can reference the sales order, invoice, customer PO or serial number it returns, as on the Returns tab (Return Reference Type, Return Reference, Return Reference Line). Oracle then takes the item, unit of measure and price from the referenced line: Item defaults to the referenced item, and a different Item is rejected.
 
 Ship Set assigns a line to a ship set of its order: a new name creates the set, an existing name adds the line to it and a blank removes it. Oracle schedules the lines of a set together and rejects a line that cannot be scheduled with the set, for example one that is already pick confirmed.
+
+India Localization
+With Oracle Financials for India installed, the India Tax Category and HSN or SAC Code of a line are changed as in the India tax details form once the order is processed, until the line is shipped, closed or cancelled.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ont-order-upload) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

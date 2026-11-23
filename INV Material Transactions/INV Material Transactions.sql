@@ -22,6 +22,7 @@ msiv.concatenated_segments item,
 msiv.description item_desc,
 &category_columns
 xxen_util.meaning(msiv.item_type,'ITEM_TYPE',3) user_item_type,
+misv.inventory_item_status_code_tl item_status,
 xxen_util.meaning(msiv.wip_supply_type,'WIP_SUPPLY',700) wip_supply_type,
 nvl(mtln.transaction_quantity,mmt.transaction_quantity) transaction_quantity,
 mmt.transaction_uom,
@@ -75,6 +76,7 @@ pt3.task_name to_task_name,
 mtr.reason_name reason,
 mtr.description reason_description,
 mmt.transaction_reference,
+mmt.source_code,
 mmt.source_line_id,
 mmt.transaction_id,
 mmt.rcv_transaction_id receiving_transaction_id,
@@ -89,6 +91,7 @@ mtl_material_transactions mmt,
 mtl_transaction_types mtt,
 mtl_txn_source_types mtst,
 mtl_system_items_vl msiv,
+mtl_item_status_vl misv,
 mtl_parameters mp2,
 hz_locations hl,
 mtl_parameters mp3,
@@ -125,6 +128,7 @@ mmt.transaction_type_id=mtt.transaction_type_id and
 mmt.transaction_source_type_id=mtst.transaction_source_type_id(+) and
 mmt.organization_id=msiv.organization_id(+) and
 mmt.inventory_item_id=msiv.inventory_item_id(+) and
+msiv.inventory_item_status_code=misv.inventory_item_status_code(+) and
 mmt.transfer_organization_id=mp2.organization_id(+) and
 mmt.ship_to_location_id=hl.location_id(+) and
 mmt.owning_organization_id=mp3.organization_id(+) and

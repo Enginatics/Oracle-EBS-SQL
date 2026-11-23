@@ -5,7 +5,7 @@
 /*                                                                       */
 /*************************************************************************/
 -- Report Name: CAC WIP Account Detail
--- Description: Report to get the WIP accounting distributions, in summary, by WIP job, resource, overhead and WIP cost update. With the Show SLA Accounting parameter you can choose to use the Release 12 Subledger Accounting (Create Accounting) account setups by selecting Yes. And if you have not modified your SLA accounting rules, select No to allow this report to run a bit faster. With parameters to limit the number of report columns, Show Project to display or not display the project number and name, Show WIP Job to display or not display the WIP job (WIP job, description and resource codes), Show WIP Outside Processing to display or not display the outside processing information (WIP OSP item number, supplier, purchase order, purchase order line and release) and Show Overheads to display or not display the overhead codes. For Discrete, Flow and Workorderless WIP (but not Repetitive Schedules). Note that both Flow and Workorderless show up as the WIP Type "Flow schedule". And WIP Standard Cost Update descriptions show up in the Transaction Reference column.
+-- Description: Report to get the WIP accounting distributions, in summary, by WIP job, resource, overhead and WIP cost update. With the Show SLA Accounting parameter you can choose to use the Release 12 Subledger Accounting (Create Accounting) account setups by selecting Yes. And if you have not modified your SLA accounting rules, select No to allow this report to run a bit faster. With parameters to limit the number of report columns, Show Project to display or not display the project number and name, Show WIP Job to display or not display the WIP job (WIP job, description and resource codes), Show WIP Outside Processing to display or not display the outside processing information (WIP OSP item number, supplier, purchase order, purchase order line and release) and Show Overheads to display or not display the overhead codes. For Discrete, Flow and Workorderless WIP (but not Repetitive Schedules). Note that both Flow and Workorderless show up as the WIP Type "Flow schedule". And WIP Standard Cost Update descriptions show up in the Transaction Reference column. Quantity Completed is the total of the WIP job or flow schedule and repeats on each of its rows.
 -- / +=============================================================================+
 -- -- | Copyright 2009- 2024 Douglas Volz Consulting, Inc.
 -- -- | All rights reserved.
@@ -50,6 +50,7 @@ xxen_util.meaning(we.entity_type,'WIP_ENTITY',700) wip_type,
 &p_show_project
 we.wip_entity_name wip_job,
 we.description,
+nullif(x.quantity_completed,0) quantity_completed,
 xxen_util.meaning(x.status_type,decode(we.entity_type,4,'WIP_FLOW_SCHEDULE_STATUS','WIP_JOB_STATUS'),700) wip_status,
 x.operation_seq_num operation_seq_number,
 x.resource_seq_num resource_operation_seq,
@@ -91,6 +92,7 @@ decode(wt.transaction_type,4,(select ccu.description from cst_cost_updates ccu w
 nvl(wdj.class_code,wfs.class_code) class_code,
 wta.wip_entity_id,
 nvl(wdj.status_type,wfs.status) status_type,
+nvl(wdj.quantity_completed,wfs.quantity_completed) quantity_completed,
 wta.resource_id,
 wt.po_header_id,
 wt.po_line_id,

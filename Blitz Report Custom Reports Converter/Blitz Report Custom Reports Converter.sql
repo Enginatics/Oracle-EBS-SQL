@@ -10,6 +10,7 @@
 -- With Include Custom Views set to Yes, the list additionally shows custom database views whose name starts with the Custom Object Prefix. Selecting a view gathers its definition and its custom dependency closure into the same zip - use this to extract the views that Discoverer-migrated or other custom reports are based on.
 -- With Include Noetix Views set to Yes on an instance running NoetixViews, the NOETIXSYS query views are listed as program type Noetix View. Selecting one gathers the complete view definition closure - the view, its NOETIXSYS helper views and packages, and the security wrapper views - into a noetix subfolder of the zip, as input for migrating Noetix based reporting to Blitz Report. Excel4apps Reports Wand programs show as program type Excel4apps and gather their report SQL.
 -- With Include WebADI Integrators set to Yes, the enabled WebADI integrators are listed as program type WebADI Integrator, with their interface tables or procedures as Executable. Selecting one gathers the complete integrator definition (interfaces, layouts, contents, mappings, importer, lists of values and security rules), its custom dependencies and the responsibilities that can use it, as input for converting the integrator to a Blitz Upload. Run counts and dates are not shown for integrators.
+-- With Include Forms Personalizations set to Yes, every form that carries customer Forms Personalizations is listed as program type Forms Personalization. Selecting one gathers all its form and function level personalization rules as an FNDLOAD file (affrmcus.lct) and the custom objects they reference, for example to review the SQL of their conditions and actions for performance. Oracle-delivered personalizations (with a rule key) are not included.
 -- Excel Example Output: https://www.enginatics.com/example/blitz-report-custom-reports-converter/
 -- Library Link: https://www.enginatics.com/reports/blitz-report-custom-reports-converter/
 -- Run Report: https://demo.enginatics.com/
@@ -188,6 +189,45 @@ fav.application_id=biv.application_id and
 biv.application_id=interfaces.integrator_app_id(+) and
 biv.integrator_code=interfaces.integrator_code(+) and
 biv.enabled_flag='Y'
+union all
+select
+fav.application_name application,
+forms.user_form_name program,
+forms.form_name short_name,
+'Forms Personalization' program_type,
+null executable,
+null method,
+null execution_file_name,
+null output_format,
+to_number(null) run_count,
+to_number(null) distinct_users,
+to_date(null) last_run_date,
+to_date(null) first_run_date,
+xxen_util.user_name(forms.created_by) created_by,
+xxen_util.client_time(forms.creation_date) creation_date,
+to_number(null) concurrent_program_id,
+forms.application_id
+from
+fnd_application_vl fav,
+(
+select
+ffv.form_name,
+max(ffv.user_form_name) keep (dense_rank first order by ffv.form_id) user_form_name,
+max(ffv.application_id) keep (dense_rank first order by ffv.form_id) application_id,
+max(ffcr.created_by) keep (dense_rank first order by ffcr.creation_date) created_by,
+min(ffcr.creation_date) creation_date
+from
+fnd_form_custom_rules ffcr,
+fnd_form_vl ffv
+where
+ffcr.rule_key is null and
+ffcr.form_name=ffv.form_name
+group by
+ffv.form_name
+) forms
+where
+:include_forms_personalizations='Y' and
+forms.application_id=fav.application_id
 ) x
 where
 1=1

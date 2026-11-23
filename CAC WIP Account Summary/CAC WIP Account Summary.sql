@@ -12,7 +12,7 @@
 -- Transaction Date To: enter the ending transaction date (mandatory).
 -- Show SLA Accounting: enter Yes to use the Subledger Accounting rules for your accounting information (mandatory). If you choose No the report uses the pre-Create Accounting entries.
 -- Show Projects: display the project number and name. Enter Yes or No, use to limit the report size. (mandatory).
--- Show WIP Jobs: display the WIP job, description, department and resource. Enter Yes or No, use to limit the report size (mandatory).
+-- Show WIP Jobs: display the WIP job, description, quantity completed, department and resource. Enter Yes or No, use to limit the report size (mandatory).
 -- Show WIP Outside Processing: display the WIP OSP item number, supplier, purchase order, purchase order line and release. Enter Yes or No, use to limit the report size (mandatory).
 -- Category Set 1: any item category you wish, typically the Cost or Product Line category set (optional).
 -- Category Set 2: any item category you wish, typically the Inventory category set (optional).
@@ -99,6 +99,7 @@ wt.po_header_id,
 wt.po_line_id,
 wt.department_id,
 nvl(wdj.project_id,wfs.project_id) project_id,
+nvl(wdj.quantity_completed,wfs.quantity_completed) quantity_completed,
 wt.operation_seq_num,
 wt.resource_seq_num,
 wt.autocharge_type,

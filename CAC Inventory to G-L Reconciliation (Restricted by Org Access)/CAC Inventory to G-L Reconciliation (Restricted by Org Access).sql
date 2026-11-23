@@ -17,11 +17,6 @@
 -- -- |
 -- -- | Program Name: XXXINVRECONREPT.sql
 -- -- |
--- -- | Parameters:
--- -- | PPERIODNAME -- Enter the Period Name you wish to reconcile balances for (mandatory)
--- -- | PLEDGER -- general ledger you wish to report, for all ledgers left this parameter blank
--- -- | ============================================================================
--- -- |
 -- -- | Version Modified on Modified by Description
 -- -- | ======= =========== ============== =========================================
 -- -- | 1.0 24 Sep 2004 Douglas Volz Initial Coding based on earlier work with
@@ -44,6 +39,8 @@
 -- -- | 1.7 07 Dec 2020 Douglas Volz/Andy Haack Only report inventory organization ledgers. Initial Blitz version.
 -- -- | 1.8 22 Feb 2023 Douglas Volz Add in Receiving Value, fixes for Category Accounting.
 -- -- | 1.9 24 Oct 2026 Andy Haack Rebuilt to the Blitz Report SQL standards.
+-- -- | 1.10 17 Nov 2026 Eric Clegg G/L balances of ledgers using all BSVs.
+-- -- | 1.11 17 Nov 2026 Eric Clegg Account segment parameters.
 -- -- +=============================================================================+/
 -- Excel Example Output: https://www.enginatics.com/example/cac-inventory-to-g-l-reconciliation-restricted-by-org-access/
 -- Library Link: https://www.enginatics.com/reports/cac-inventory-to-g-l-reconciliation-restricted-by-org-access/
@@ -197,8 +194,6 @@ gl_balances gb,
 gl_code_combinations gcc
 where
 gl.ledger_id in (select o.ledger_id from o) and
-gl.ledger_category_code<>'SECONDARY' and
-gl.bal_seg_value_option_code<>'A' and
 gl.ledger_id=gb.ledger_id and
 gb.period_name=:period_name and
 gb.actual_flag='A' and
@@ -229,8 +224,6 @@ gl_je_lines gjl,
 gl_code_combinations gcc
 where
 gl.ledger_id in (select o.ledger_id from o) and
-gl.ledger_category_code<>'SECONDARY' and
-gl.bal_seg_value_option_code<>'A' and
 gl.ledger_id=gjh.ledger_id and
 gjh.period_name=:period_name and
 gjh.status='P' and
@@ -808,10 +801,11 @@ o.ledger_id,
 rp.receiving_account_id
 ) x,
 gl_ledgers gl,
-gl_code_combinations gcc
+gl_code_combinations_kfv gcck
 where
 x.ledger_id=gl.ledger_id and
-x.code_combination_id=gcc.code_combination_id
+x.code_combination_id=gcck.code_combination_id and
+6=6
 group by
 x.period_name,
 gl.name

@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-10-26
+last_modified_at: 2026-11-23
 title: 'CAC Receiving Activity Summary | Oracle EBS SQL Report'
 description: 'Especially for companies who do not use separate inspection receipt processes, this report nets the purchase order receipts into receiving against the…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Cost Accounting, Enginatics, R12 only, CAC, Receiving, Activity, Summary, ap_suppliers, wip_entities, gl_daily_conversion_types'

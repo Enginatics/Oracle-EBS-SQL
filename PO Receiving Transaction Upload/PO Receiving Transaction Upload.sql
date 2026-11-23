@@ -36,10 +36,15 @@
 -- - Destination Type: Optional. Inventory, Expense, or Shop Floor (defaults from PO distribution).
 -- - Subinventory: Optional. Destination subinventory (defaults from PO distribution).
 -- - Locator: Optional. Stock locator within the subinventory (required for locator-controlled subinventories).
+-- - Lot Number: Required for a lot controlled item delivered to inventory. To receive several lots of one PO shipment, enter one row per lot with its quantity.
+-- - Lot Expiration Date: Optional. Expiration date of a new lot. For an item with a shelf life in days it defaults to the transaction date plus the shelf life.
+-- - From Serial Number, To Serial Number: Required for an item with predefined or at receipt serial control delivered to inventory. The range must contain as many serial numbers as the quantity in the primary unit of measure; To Serial Number may be left empty for a single serial number.
 -- - Deliver To Location: Optional. Override the deliver-to location.
 -- - Country of Origin: Optional. Country of origin for trade compliance.
 -- - Vendor Lot Num: Optional. Supplier lot number for lot tracking.
 -- - Comments: Optional. Receipt comments.
+-- - Receipt Attribute Category, Receipt Attribute1-15: Optional. Descriptive flexfield of the receipt header, taken from the first row of each receipt.
+-- - Line Attribute Category, Line Attribute1-15: Optional. Descriptive flexfield of the receipt line.
 -- Excel Example Output: https://www.enginatics.com/example/po-receiving-transaction-upload/
 -- Library Link: https://www.enginatics.com/reports/po-receiving-transaction-upload/
 -- Run Report: https://demo.enginatics.com/
@@ -71,10 +76,46 @@ to_date(null) transaction_date,
 (select xxen_util.meaning(pda.destination_type_code,'DESTINATION TYPE',201) from po_distributions_all pda where plla.line_location_id=pda.line_location_id and rownum=1) destination_type,
 (select pda.destination_subinventory from po_distributions_all pda where plla.line_location_id=pda.line_location_id and rownum=1) subinventory,
 to_char(null) locator,
+cast(null as varchar2(80)) lot_number,
+to_date(null) lot_expiration_date,
+cast(null as varchar2(30)) from_serial_number,
+cast(null as varchar2(30)) to_serial_number,
 (select hla.location_code from hr_locations_all hla where hla.location_id=(select pda.deliver_to_location_id from po_distributions_all pda where plla.line_location_id=pda.line_location_id and rownum=1)) deliver_to_location,
 (select ft.territory_short_name from fnd_territories_vl ft where plla.country_of_origin_code=ft.territory_code) country_of_origin,
 cast(null as varchar2(30)) vendor_lot_num,
 cast(null as varchar2(240)) comments,
+cast(null as varchar2(80)) receipt_attribute_category,
+cast(null as varchar2(150)) receipt_attribute1,
+cast(null as varchar2(150)) receipt_attribute2,
+cast(null as varchar2(150)) receipt_attribute3,
+cast(null as varchar2(150)) receipt_attribute4,
+cast(null as varchar2(150)) receipt_attribute5,
+cast(null as varchar2(150)) receipt_attribute6,
+cast(null as varchar2(150)) receipt_attribute7,
+cast(null as varchar2(150)) receipt_attribute8,
+cast(null as varchar2(150)) receipt_attribute9,
+cast(null as varchar2(150)) receipt_attribute10,
+cast(null as varchar2(150)) receipt_attribute11,
+cast(null as varchar2(150)) receipt_attribute12,
+cast(null as varchar2(150)) receipt_attribute13,
+cast(null as varchar2(150)) receipt_attribute14,
+cast(null as varchar2(150)) receipt_attribute15,
+cast(null as varchar2(80)) line_attribute_category,
+cast(null as varchar2(150)) line_attribute1,
+cast(null as varchar2(150)) line_attribute2,
+cast(null as varchar2(150)) line_attribute3,
+cast(null as varchar2(150)) line_attribute4,
+cast(null as varchar2(150)) line_attribute5,
+cast(null as varchar2(150)) line_attribute6,
+cast(null as varchar2(150)) line_attribute7,
+cast(null as varchar2(150)) line_attribute8,
+cast(null as varchar2(150)) line_attribute9,
+cast(null as varchar2(150)) line_attribute10,
+cast(null as varchar2(150)) line_attribute11,
+cast(null as varchar2(150)) line_attribute12,
+cast(null as varchar2(150)) line_attribute13,
+cast(null as varchar2(150)) line_attribute14,
+cast(null as varchar2(150)) line_attribute15,
 to_number(null) upload_row
 from
 po_headers_all pha,

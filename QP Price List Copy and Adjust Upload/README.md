@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-16
+last_modified_at: 2026-11-23
 title: 'QP Price List Copy and Adjust Upload | Oracle EBS SQL Report'
 description: 'Copies price lists and adjusts their prices, one row per price list, as the Copy Price List and Adjust Price List windows of Advanced Pricing do. Upload…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, R12 only, Upload, Price, List, Copy, Adjust, qp_secu_list_headers_vl, hr_operating_units, xxen_report_org_access'
@@ -49,7 +49,7 @@ The [SQL source](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/QP%20P
 
 | Resource | Link |
 |---|---|
-| Excel Example Output | [Example](https://www.enginatics.com/example/qp-price-list-copy-and-adjust-upload/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=qp-price-list-copy-and-adjust-upload) |
+| Excel Example Output | [QP Price List Copy and Adjust Upload 16-Nov-2026 181951.xlsx](https://www.enginatics.com/example/qp-price-list-copy-and-adjust-upload/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=qp-price-list-copy-and-adjust-upload) |
 | Blitz Report™ XML Import | [QP_Price_List_Copy_and_Adjust_Upload.xml](https://www.enginatics.com/xml/qp-price-list-copy-and-adjust-upload/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=qp-price-list-copy-and-adjust-upload) |
 | SQL Source | [QP Price List Copy and Adjust Upload.sql](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/QP%20Price%20List%20Copy%20and%20Adjust%20Upload/QP%20Price%20List%20Copy%20and%20Adjust%20Upload.sql) |
 | Full Report on Enginatics | [www.enginatics.com/reports/qp-price-list-copy-and-adjust-upload/](https://www.enginatics.com/reports/qp-price-list-copy-and-adjust-upload/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=qp-price-list-copy-and-adjust-upload) |

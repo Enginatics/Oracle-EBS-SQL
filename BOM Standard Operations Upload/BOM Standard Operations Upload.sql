@@ -12,6 +12,7 @@
 -- - Primary resource assignments to the standard operation
 -- - Substitute (alternate) resource assignments
 -- - Descriptive flexfield attributes on the header and primary resources
+-- - Attachments to the standard operation (file, short text or web page)
 -- Each Excel row represents one resource of a standard operation. Header columns repeat across resource rows of the same standard operation. To upload a standard operation with no resources, leave the Resource Code blank. To upload a substitute resource, set Substitute Resource to Yes and supply Substitute Group + Replacement Group.
 -- Standard operations are one of four types: discrete Standard (not tied to a production line), or Flow Event, Flow Process or Flow Line (each tied to a line). Many columns apply, default or are editable differently by operation type - for example Value Added and Critical to Quality can only be set to No on Flow Events, Count Point, Auto-charge and Backflush can only be set to No on discrete Standard operations, and Display Sequence applies only to Flow Process and Flow Line operations. Each affected column carries a cell comment describing its behaviour, and the supplied templates already show only the columns relevant to each type.
 -- Five templates are provided, one per operation type and scenario - pick the one matching the operation you are creating. Each shows only the columns relevant to that type, and the flow templates pre-set the Operation Type:
@@ -20,6 +21,7 @@
 -- - Flow Standard Events: a Flow Event operation tied to a production line.
 -- - Flow Standard Line Operations: a Flow Line operation tied to a production line.
 -- - Flow Standard Processes: a Flow Process operation tied to a production line.
+-- Each template has a (with attachment) variant, which adds the attachment columns. Enter the Attachment Category, the Attachment Type and, in Attachment Content, the text, the web address or the file; for a file, click Upload Attachments before uploading. The attachment is added to the standard operation of the row, unless the operation already has the same one. Existing attachments are not downloaded.
 -- The download parameters control which operations are returned: Organization Code (defaults to your current manufacturing organization), Manufacturing Mode (Flow or Standard), Operation Type, Operation Code, Operation Code like (pattern search), Department and Contains Resource. Contains Resource returns each matching operation in full - all of its resource and substitute rows - so a resource is shown in the context of its whole operation rather than as an isolated line.
 -- Deletion is supported at two levels via the Delete Std Op and Delete Resource columns. Header delete cascades to resources, substitute resources, and OSFM child rows (bonus codes, scrap codes, responsibility exclusions). Header delete is blocked if the standard operation is referenced by an active routing operation or by a setup transition.
 -- Excel Example Output: https://www.enginatics.com/example/bom-standard-operations-upload/
@@ -33,6 +35,12 @@ null message_,
 null modified_columns_,
 null upload_mode,
 x.*,
+null attachment_category_,
+null attachment_title_,
+null attachment_description_,
+null attachment_type_,
+null attachment_content_,
+null attachment_file_id_,
 null upload_row
 from
 (

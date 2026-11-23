@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-10-26
+last_modified_at: 2026-11-23
 title: 'CST Inventory Value Report - by Subinventory (Item Cost) | Oracle EBS SQL Report'
 description: 'Imported Oracle standard inventory value subinventory report by item cost Source: Inventory Value Report - by Subinventory (XML) Short Name: CSTRINVRXML…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Cost Management, Enginatics, R12 only, CST, Inventory, Value, Report, mtl_categories_b_kfv, mtl_system_items_vl, mtl_secondary_inventories'
@@ -20,7 +20,7 @@ module_url: /modules/cost-management/
 Imported Oracle standard inventory value subinventory report by item cost
 Source: Inventory Value Report - by Subinventory (XML)
 Short Name: CSTRINVR_XML
-DB package: BOM_CSTRINVR_XMLP_PKG
+DB package: XXEN_INV_VALUE
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=cst-inventory-value-report-by-subinventory-item-cost) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

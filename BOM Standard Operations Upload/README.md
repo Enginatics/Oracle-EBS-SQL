@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-10-26
+last_modified_at: 2026-11-23
 title: 'BOM Standard Operations Upload | Oracle EBS SQL Report'
 description: 'Report: BOM Standard Operations Upload This upload can be used to create and/or update BOM Standard Operations. Standard operations are reusable operation…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, R12 only, Upload, BOM, Standard, Operations, mtl_item_locations_kfv, mtl_parameters, bom_standard_operations'
@@ -23,6 +23,7 @@ Standard operations are reusable operation templates that routings can reference
 - Primary resource assignments to the standard operation
 - Substitute (alternate) resource assignments
 - Descriptive flexfield attributes on the header and primary resources
+- Attachments to the standard operation (file, short text or web page)
 
 Each Excel row represents one resource of a standard operation. Header columns repeat across resource rows of the same standard operation. To upload a standard operation with no resources, leave the Resource Code blank. To upload a substitute resource, set Substitute Resource to Yes and supply Substitute Group + Replacement Group.
 
@@ -35,6 +36,8 @@ Five templates are provided, one per operation type and scenario - pick the one 
 - Flow Standard Events: a Flow Event operation tied to a production line.
 - Flow Standard Line Operations: a Flow Line operation tied to a production line.
 - Flow Standard Processes: a Flow Process operation tied to a production line.
+
+Each template has a (with attachment) variant, which adds the attachment columns. Enter the Attachment Category, the Attachment Type and, in Attachment Content, the text, the web address or the file; for a file, click Upload Attachments before uploading. The attachment is added to the standard operation of the row, unless the operation already has the same one. Existing attachments are not downloaded.
 
 The download parameters control which operations are returned: Organization Code (defaults to your current manufacturing organization), Manufacturing Mode (Flow or Standard), Operation Type, Operation Code, Operation Code like (pattern search), Department and Contains Resource. Contains Resource returns each matching operation in full - all of its resource and substitute rows - so a resource is shown in the context of its whole operation rather than as an isolated line.
 

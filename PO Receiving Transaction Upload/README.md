@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-09
+last_modified_at: 2026-11-23
 title: 'PO Receiving Transaction Upload | Oracle EBS SQL Report'
 description: 'PO Receiving Transaction Upload ================================ Create receiving transactions (receipts) against approved standard purchase orders and…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, Upload, Receiving, Transaction, hr_operating_units, mtl_system_items_b_kfv, po_distributions_all'
@@ -50,10 +50,15 @@ Fields
 - Destination Type: Optional. Inventory, Expense, or Shop Floor (defaults from PO distribution).
 - Subinventory: Optional. Destination subinventory (defaults from PO distribution).
 - Locator: Optional. Stock locator within the subinventory (required for locator-controlled subinventories).
+- Lot Number: Required for a lot controlled item delivered to inventory. To receive several lots of one PO shipment, enter one row per lot with its quantity.
+- Lot Expiration Date: Optional. Expiration date of a new lot. For an item with a shelf life in days it defaults to the transaction date plus the shelf life.
+- From Serial Number, To Serial Number: Required for an item with predefined or at receipt serial control delivered to inventory. The range must contain as many serial numbers as the quantity in the primary unit of measure; To Serial Number may be left empty for a single serial number.
 - Deliver To Location: Optional. Override the deliver-to location.
 - Country of Origin: Optional. Country of origin for trade compliance.
 - Vendor Lot Num: Optional. Supplier lot number for lot tracking.
 - Comments: Optional. Receipt comments.
+- Receipt Attribute Category, Receipt Attribute1-15: Optional. Descriptive flexfield of the receipt header, taken from the first row of each receipt.
+- Line Attribute Category, Line Attribute1-15: Optional. Descriptive flexfield of the receipt line.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=po-receiving-transaction-upload) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 
