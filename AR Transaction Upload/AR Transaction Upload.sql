@@ -33,6 +33,7 @@
 -- - Credit Tax Amount and Credit Freight Amount are not used at line level. Credit tax and freight using a header level credit, or let the credit method spread the tax automatically.
 -- The report parameters Credit Method for Rules and Credit Method for Installments control how the credit is applied across accounting rule periods and payment schedules.
 -- On a line with an invoicing rule, enter one distribution row per accounting class - Revenue plus Unearned Revenue or Unbilled Receivable - each allocating the whole line.
+-- India Localization: India Organization, Location, Tax Category and HSN or SAC Code of a Line row apply to the created transaction.
 -- Excel Example Output: https://www.enginatics.com/example/ar-transaction-upload/
 -- Library Link: https://www.enginatics.com/reports/ar-transaction-upload/
 -- Run Report: https://demo.enginatics.com/
@@ -424,6 +425,7 @@ null attachment_description_,
 null attachment_type_,
 null attachment_content_,
 null attachment_file_id_
+&il_line_columns
 from
 hr_all_organization_units_vl haouv,
 ra_customer_trx_all rcta,

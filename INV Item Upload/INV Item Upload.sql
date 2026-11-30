@@ -30,13 +30,13 @@
 -- Create Empty File parameter
 -- Setting the Create Empty File parameter to Yes will open an empty upload excel.
 -- This parameter is only applicable to the 'Update' and 'Create, Update' upload modes and suppresses the download of existing item details. ‘Create’ upload mode always opens an empty upload excel regardless of the setting of this parameter.
--- This is useful for users who want to paste the details of the items to be updated into an empty upload excel file from another source.
+-- Useful to paste item details from another source.
 -- Update on Create Null Handling
 -- In Create, Update mode the upload allows a Create action to update an existing item if it already exists. This parameter determines how null values are handled when a create action results in an update to an existing item.
 -- 'Null means Clear' - the upload will clear the data from the corresponding column (set it to null).
 -- 'Null means No Change' - the upload will leave the data in the corresponding column unchanged.
 -- Number of Import Workers parameter
--- This parameter determines the number of Item Import worker concurrent requests that will be submitted in parallel to import the uploaded items into Oracle Inventory. The number of workers can be increased to improve the throughput of the process when uploading a larger number of item changes.
+-- The number of Item Import worker requests submitted in parallel; increase it for a large number of item changes.
 -- Remaining parameters
 -- The remaining parameters are used to restrict the items to be downloaded for update in ‘Update’ or ‘Create, Update’ mode, and only when the ‘Create Empty File’ parameter is not set to Yes.
 -- Available Templates
@@ -45,6 +45,7 @@
 -- When creating new child items, the master-controlled item attributes are not passed to the Import API so they are defaulted from the Master Org.
 -- When updating existing child items, the master-controlled item attributes are copied directly from the Master Org, in case there is any pre-existing inconsistency between the Child Org and Master Org values.
 -- Effectively this means, for creation/updates to items in child organizations, the uploaded values for Master Controlled Item attributes are not considered by upload.
+-- India Localization: with Oracle Financials for India installed, the item's India classification, regime attributes and HSN or SAC code are applied after Item Import to its organization and the organizations it is assigned to.
 -- Excel Example Output: https://www.enginatics.com/example/inv-item-upload/
 -- Library Link: https://www.enginatics.com/reports/inv-item-upload/
 -- Run Report: https://demo.enginatics.com/
@@ -443,21 +444,21 @@ xxen_util.display_flexfield_value(401,'MTL_ITEM_REVISIONS',mir.attribute_categor
 mmpn.mfg_part_num,
 null delete_mfg_part,
 xxen_util.display_flexfield_context(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category) mfg_part_attribute_category,
-xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE1',mmpn.rowid,mmpn.attribute1) mfg_part_attribute1,
-xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE2',mmpn.rowid,mmpn.attribute2) mfg_part_attribute2,
-xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE3',mmpn.rowid,mmpn.attribute3) mfg_part_attribute3,
-xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE4',mmpn.rowid,mmpn.attribute4) mfg_part_attribute4,
-xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE5',mmpn.rowid,mmpn.attribute5) mfg_part_attribute5,
-xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE6',mmpn.rowid,mmpn.attribute6) mfg_part_attribute6,
-xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE7',mmpn.rowid,mmpn.attribute7) mfg_part_attribute7,
-xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE8',mmpn.rowid,mmpn.attribute8) mfg_part_attribute8,
-xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE9',mmpn.rowid,mmpn.attribute9) mfg_part_attribute9,
-xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE10',mmpn.rowid,mmpn.attribute10) mfg_part_attribute10,
-xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE11',mmpn.rowid,mmpn.attribute11) mfg_part_attribute11,
-xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE12',mmpn.rowid,mmpn.attribute12) mfg_part_attribute12,
-xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE13',mmpn.rowid,mmpn.attribute13) mfg_part_attribute13,
-xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE14',mmpn.rowid,mmpn.attribute14) mfg_part_attribute14,
-xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE15',mmpn.rowid,mmpn.attribute15) mfg_part_attribute15,
+xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE1',mmpn.row_id,mmpn.attribute1) mfg_part_attribute1,
+xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE2',mmpn.row_id,mmpn.attribute2) mfg_part_attribute2,
+xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE3',mmpn.row_id,mmpn.attribute3) mfg_part_attribute3,
+xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE4',mmpn.row_id,mmpn.attribute4) mfg_part_attribute4,
+xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE5',mmpn.row_id,mmpn.attribute5) mfg_part_attribute5,
+xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE6',mmpn.row_id,mmpn.attribute6) mfg_part_attribute6,
+xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE7',mmpn.row_id,mmpn.attribute7) mfg_part_attribute7,
+xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE8',mmpn.row_id,mmpn.attribute8) mfg_part_attribute8,
+xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE9',mmpn.row_id,mmpn.attribute9) mfg_part_attribute9,
+xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE10',mmpn.row_id,mmpn.attribute10) mfg_part_attribute10,
+xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE11',mmpn.row_id,mmpn.attribute11) mfg_part_attribute11,
+xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE12',mmpn.row_id,mmpn.attribute12) mfg_part_attribute12,
+xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE13',mmpn.row_id,mmpn.attribute13) mfg_part_attribute13,
+xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE14',mmpn.row_id,mmpn.attribute14) mfg_part_attribute14,
+xxen_util.display_flexfield_value(401,'MTL_MFG_PART_NUMBERS',mmpn.attribute_category,'ATTRIBUTE15',mmpn.row_id,mmpn.attribute15) mfg_part_attribute15,
 -- ABC Classes
 abc.assignment_group_name abc_group,
 abc.abc_class_name abc_class,
@@ -474,12 +475,13 @@ null assign_to_organizations,
 msiv.organization_id,
 msiv.inventory_item_id,
 to_number(mic.category_set_id) category_set_id,
-rowidtochar(mmpn.rowid) mfg_part_rowid,
+rowidtochar(mmpn.row_id) mfg_part_rowid,
 decode(mp.organization_id,mp.master_organization_id,'Y',null) master_flag,
 mir.change_notice revision_change_notice,
 mir.implementation_date revision_implementation_date,
 0 upload_row,
 msiv.concatenated_segments upload_item_identifier
+&il_item_columns
 from
 mtl_parameters mp,
 mtl_system_items_vl msiv,
@@ -500,7 +502,18 @@ where
 mic.category_set_id=mcsv.category_set_id and
 mic.category_id=mck.category_id
 ) mic,
-mtl_mfg_part_numbers mmpn,
+--before database 12c an outer joined table may reference only one other table
+(
+select
+mp_c.organization_id join_organization_id,
+mmpn.rowid row_id,
+mmpn.*
+from
+mtl_parameters mp_c,
+mtl_mfg_part_numbers mmpn
+where
+mp_c.master_organization_id=mmpn.organization_id
+) mmpn,
 mtl_item_revisions_vl mir,
 (
 select
@@ -519,6 +532,7 @@ maa.abc_class_id=mac.abc_class_id
 ) abc,
 mtl_descr_element_values mdev,
 mtl_system_items_tl msit
+&il_item_from
 where
 1=1 and
 :p_upload_mode like '%'||xxen_upload.action_update and
@@ -529,7 +543,7 @@ mp.organization_id in (select xroa.id from xxen_report_org_access xroa where xro
 msiv.organization_id=mp.organization_id and
 msiv.organization_id=mic.organization_id(+) and
 msiv.inventory_item_id=mic.inventory_item_id(+) and
-decode('&lp_templ_includes_mfg_part_num','Y',mp.master_organization_id)=mmpn.organization_id(+) and
+decode('&lp_templ_includes_mfg_part_num','Y',msiv.organization_id)=mmpn.join_organization_id(+) and
 decode('&lp_templ_includes_mfg_part_num','Y',msiv.inventory_item_id)=mmpn.inventory_item_id(+) and
 decode('&lp_templ_includes_revisions','Y',msiv.organization_id)=mir.organization_id(+) and
 decode('&lp_templ_includes_revisions','Y',msiv.inventory_item_id)=mir.inventory_item_id(+) and
@@ -539,3 +553,4 @@ decode('&lp_templ_includes_catalog','Y',msiv.inventory_item_id)=mdev.inventory_i
 decode('&lp_templ_includes_translations','Y',msiv.inventory_item_id)=msit.inventory_item_id(+) and
 msiv.organization_id=msit.organization_id(+) and
 msit.language(+)<>userenv('lang')
+&il_item_where

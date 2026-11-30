@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-23
+last_modified_at: 2026-11-30
 title: 'INV Item Upload | Oracle EBS SQL Report'
 description: 'INV Inventory Item Upload ====================== This upload can be used to create and update Inventory Items. It supports creation of Inventory Items: …'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, Upload, INV, Item, mtl_item_catalog_groups_b_kfv, mtl_item_status, mtl_units_of_measure_tl'
@@ -45,7 +45,7 @@ Create, Update – allows the creation of new items and the updating of existing
 Create Empty File parameter
 Setting the Create Empty File parameter to Yes will open an empty upload excel. 
 This parameter is only applicable to the 'Update' and 'Create, Update' upload modes and suppresses the download of existing item details. ‘Create’ upload mode always opens an empty upload excel regardless of the setting of this parameter.
-This is useful for users who want to paste the details of the items to be updated into an empty upload excel file from another source.
+Useful to paste item details from another source.
 
 Update on Create Null Handling
 In Create, Update mode the upload allows a Create action to update an existing item if it already exists. This parameter determines how null values are handled when a create action results in an update to an existing item.
@@ -53,7 +53,7 @@ In Create, Update mode the upload allows a Create action to update an existing i
 'Null means No Change' - the upload will leave the data in the corresponding column unchanged.
 
 Number of Import Workers parameter
-This parameter determines the number of Item Import worker concurrent requests that will be submitted in parallel to import the uploaded items into Oracle Inventory. The number of workers can be increased to improve the throughput of the process when uploading a larger number of item changes.
+The number of Item Import worker requests submitted in parallel; increase it for a large number of item changes.
 Remaining parameters
 The remaining parameters are used to restrict the items to be downloaded for update in ‘Update’ or ‘Create, Update’ mode, and only when the ‘Create Empty File’ parameter is not set to Yes.  
  
@@ -64,6 +64,8 @@ NOTE:
 When creating new child items, the master-controlled item attributes are not passed to the Import API so they are defaulted from the Master Org. 
 When updating existing child items, the master-controlled item attributes are copied directly from the Master Org, in case there is any pre-existing inconsistency between the Child Org and Master Org values. 
 Effectively this means, for creation/updates to items in child organizations, the uploaded values for Master Controlled Item attributes are not considered by upload.
+
+India Localization: with Oracle Financials for India installed, the item's India classification, regime attributes and HSN or SAC code are applied after Item Import to its organization and the organizations it is assigned to.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=inv-item-upload) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

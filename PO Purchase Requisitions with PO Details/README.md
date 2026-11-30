@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-16
+last_modified_at: 2026-11-30
 title: 'PO Purchase Requisitions with PO Details | Oracle EBS SQL Report'
 description: 'Purchase Requisitions Status with PO Details Report. Lists purchase requisition headers, lines and distributions together with the purchase order they…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Purchasing, Enginatics, Purchase, Requisitions, Details, mtl_categories_kfv, mtl_item_status_vl, mtl_parameters'
@@ -26,6 +26,8 @@ Set the Show Possible Split Shipments parameter to Yes to additionally list PO s
 As the link is inferred, a shipment the buyer added for another reason is listed too, and a shipment on a PO line with several short requisition shipments is listed against each of them, so PO quantities summed across requisition lines can be overstated. Such rows follow the row of the requisition's own shipment and leave the requisition quantities and amounts blank, so these can be summed. PO Quantity Ordered Total, shown on the requisition's own shipment row, adds up all shipments listed against the requisition line, and the requisition's received and delivered quantities exclude the split shipments, as in Oracle.
 
 Set the Show Invoice and Payment Details parameter to Yes to additionally return the supplier invoices and payments matched to each purchase order shipment: invoice numbers, invoice date, invoiced amount, invoice amount paid, payment status, payment numbers, payment date and payment method. These columns are omitted by default because they add an Accounts Payable lookup to every row.
+
+Purchasing document security (Setup > Purchasing > Document Types) applies to the listed requisitions, so users see the documents the Requisition Summary form shows them. Profile Blitz Report Disable PO Document Security switches it off.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=po-purchase-requisitions-with-po-details) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

@@ -11,6 +11,7 @@
 -- Single Organization: the Target Organization.
 -- Unlike Oracle's Create Common Bill, which needs every sub-assembly and substitute bill to be made common separately, the upload also makes the bills of the sub-assemblies and substitute components common in the target organization where they do not exist there yet. All items must already be assigned to the target organization.
 -- The download has one row per bill and target organization and shows whether the assembly item is assigned in the target organization, whether a bill or a common bill exists there already, and which component and substitute items are not assigned there. Set Create Common Bom to Yes on the combinations to make common and upload the file; the result file shows the status of each combination.
+-- Parameter Assembly Type selects manufacturing or engineering bills.
 -- Templates:
 -- Common BOM Upload Template: select the combinations to make common by setting Create Common Bom.
 -- Automatic Common BOM Upload Template: every combination is downloaded with Create Common Bom set and flagged for upload. Clear the flag or delete the row to leave a combination out.
@@ -28,7 +29,7 @@ bom_tree as
  ,bom_inventory_components bic
  where
   bbom.common_bill_sequence_id = bic.bill_sequence_id (+) and
-  bbom.assembly_type = 1 and -- BOM
+  bbom.assembly_type=:p_assembly_type and
   nvl(bbom.effectivity_control,1) < 3 and
   nvl(bic.eco_for_production,2) = 2 and
   --
@@ -58,7 +59,7 @@ bom_tree as
      msik.inventory_item_id = bbom.assembly_item_id and
      msik.bom_enabled_flag = 'Y' and
      msik.bom_item_type != 5 and -- Exclude Product Family
-     bbom.assembly_type = 1 and -- BOM
+     bbom.assembly_type=:p_assembly_type and
      nvl(bbom.effectivity_control,1) < 3 and
      nvl(bbom.alternate_bom_designator,'?') = nvl(:p_alternate_bom,'?') and
      -- exclude common boms

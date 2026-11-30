@@ -12,10 +12,8 @@
 -- Create – Generates an empty upload file. Transaction details must be entered manually. The Create mode always opens a blank Excel template, regardless of any parameter settings.
 -- Create, Update – Based on the selected parameters, this mode can generate a pre-populated file with details such as item, primary unit of measure, and transaction date (defaulted to today’s date). It also displays the current on-hand quantity for each item, allowing users to transact against existing stock. Additionally, users can create new transactions by entering details manually
 -- Note :
--- -- For "Account alias issue" transaction Type - Transaction Source needs to be selected for this Transaction Type, Don't select Account Alias.
--- -- For "Account alias receipt" transaction Type - Transaction Source needs to be selected for this Transaction Type, Don't select Account Alias.
--- -- For "Account issue" transaction Type - Distribution Account needs to be entered for this Transaction Type (or an Account Alias to default it), Don't select Transaction Source.
--- -- For "Account receipt" transaction Type - Distribution Account needs to be entered for this Transaction Type (or an Account Alias to default it), Don't select Transaction Source.
+-- -- For transaction types of source type Account alias, such as "Account alias issue" and "Account alias receipt" - the inventory account alias needs to be selected in Transaction Source, Don't select Account Alias.
+-- -- For "Account issue" and "Account receipt" transaction Types - Distribution Account needs to be entered (or a shorthand alias of the accounting flexfield selected in Account Alias to default it), Don't select Transaction Source.
 -- -- For "Intransit Shipment" transaction Type - Shipment Number is mandatory. Expected Receipt Date, Freight Code, Containers, Waybill Airbill, Transportation Cost, Transportation Account and Transfer Cost hold the remaining shipment details.
 -- Excel Example Output: https://www.enginatics.com/example/inv-transaction-upload/
 -- Library Link: https://www.enginatics.com/reports/inv-transaction-upload/

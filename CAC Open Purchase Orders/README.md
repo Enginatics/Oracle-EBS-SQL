@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-23
+last_modified_at: 2026-11-30
 title: 'CAC Open Purchase Orders | Oracle EBS SQL Report'
 description: 'Report to show open purchase orders and related information. This report will convert any foreign currency purchases into the currency of the general…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Cost Accounting, Enginatics, CAC, Open, Purchase, Orders, mtl_supply, cst_cost_types, cst_item_costs'

@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-23
+last_modified_at: 2026-11-30
 title: 'Oracle EBS Purchasing Reports | 22 SQL reports'
 description: '22 free Oracle E-Business Suite Purchasing SQL reports for Excel: PO Approval Assignments, PO Approval Groups, PO Approval Hierarchy, PO Approval History…'
 keywords: 'Oracle EBS Purchasing reports, Oracle Purchasing SQL, Oracle E-Business Suite, Blitz Report, po_headers_all, xxen_report_org_access, hr_all_organization_units_vl, ap_suppliers, po_releases_all'
@@ -23,9 +23,9 @@ module_page: true
 | [PO Approval Groups](/PO%20Approval%20Groups/) | PO approval groups and approval rules e.g. amount limits or account ranges |
 | [PO Approval Hierarchy](/PO%20Approval%20Hierarchy/) | Purchasing approval hierarchy: for each employee, the approvers above them level by level, with each approver's approval groups and document total limit for… |
 | [PO Approval History](/PO%20Approval%20History/) | Approval and action history of purchase orders, releases, agreements and requisitions: one row per entry of the document's action history (submit, forward… |
-| [PO Approved Supplier List](/PO%20Approved%20Supplier%20List/) | Approved supplier list and attribute details such as source documents, supplier scheduling, planning constraints and inventory attributes. |
-| [PO Cancelled Purchase Orders](/PO%20Cancelled%20Purchase%20Orders/) | Application: Purchasing Source: Cancelled Purchase Orders Report (XML) Short Name: POXPOCANXML DB package: POPOXPOCANXMLPPKG |
-| [PO Cancelled Requisitions](/PO%20Cancelled%20Requisitions/) | Application: Purchasing Source: Cancelled Requisition Report (XML) Short Name: POXRQCRQXML DB package: POPOXRQCRQXMLPPKG |
+| [PO Approved Supplier List](/PO%20Approved%20Supplier%20List/) | Approved supplier list and attribute details such as source documents, supplier scheduling, planning constraints and inventory attributes, with their… |
+| [PO Cancelled Purchase Orders](/PO%20Cancelled%20Purchase%20Orders/) | Application: Purchasing Source: Cancelled Purchase Orders Report (XML) Short Name: POXPOCANXML DB package: POPOXPOCANXMLPPKG Purchasing document security… |
+| [PO Cancelled Requisitions](/PO%20Cancelled%20Requisitions/) | Application: Purchasing Source: Cancelled Requisition Report (XML) Short Name: POXRQCRQXML DB package: POPOXRQCRQXMLPPKG Purchasing document security (Setup >… |
 | [PO Document Types](/PO%20Document%20Types/) | PO document types setup |
 | [PO Encumbrance Detail](/PO%20Encumbrance%20Detail/) | Open encumbrance of requisitions, purchase orders, releases and encumbered blanket agreements by budget account, as in Oracle's Encumbrance Detail Report… |
 | [PO Headers](/PO%20Headers/) | PO headers or releases with corresponding invoices and their payment status. Example: To show all POs or releases which have an invoice but no receiving TRX… |

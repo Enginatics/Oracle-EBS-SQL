@@ -5,7 +5,7 @@
 /*                                                                       */
 /*************************************************************************/
 -- Report Name: PO Approved Supplier List
--- Description: Approved supplier list and attribute details such as source documents, supplier scheduling, planning constraints and inventory attributes.
+-- Description: Approved supplier list and attribute details such as source documents, supplier scheduling, planning constraints and inventory attributes, with their descriptive flexfields.
 -- Excel Example Output: https://www.enginatics.com/example/po-approved-supplier-list/
 -- Library Link: https://www.enginatics.com/reports/po-approved-supplier-list/
 -- Run Report: https://demo.enginatics.com/
@@ -30,6 +30,7 @@ haouv1.name owning_organization,
 xxen_util.meaning(decode(pasl.using_organization_id,-1,'Y','N'),'YES_NO',0) global,
 mp2.organization_code using_organization_code,
 haouv2.name using_organization,
+&dff_columns
 xxen_util.user_name(pasl.created_by) created_by,
 xxen_util.client_time(pasl.creation_date) creation_date,
 xxen_util.user_name(pasl.last_updated_by) last_updated_by,

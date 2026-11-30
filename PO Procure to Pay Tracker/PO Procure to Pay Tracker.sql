@@ -8,6 +8,7 @@
 -- Description: One row per purchase order shipment, and per requisition line not yet on a purchase order, with the date of each step from requisition to payment and the accounting and GL posting of the invoice.
 -- Requisition columns are those of the first requisition line placed on the shipment. Invoice columns are those of the first invoice matched to the shipment; Invoiced Amount sums its matched item lines. Validation Status reads as in the invoice workbench, Hold Name lists the invoice's unreleased holds, and Amount Remaining is shown on the invoice's first row only, so it can be summed. Paid Date is the latest payment date once the invoice is fully paid.
 -- Accounted Date is when final accounting was created for the invoice, GL Posted Date when its journal was posted. Cancelled shipments and requisition lines are left out.
+-- Purchasing document security (Setup > Purchasing > Document Types) applies to the listed purchase orders, releases and requisitions, so users see the documents the Purchase Order Summary and Requisition Summary forms show them. Profile Blitz Report Disable PO Document Security switches it off.
 -- Excel Example Output: https://www.enginatics.com/example/po-procure-to-pay-tracker/
 -- Library Link: https://www.enginatics.com/reports/po-procure-to-pay-tracker/
 -- Run Report: https://demo.enginatics.com/
@@ -239,6 +240,7 @@ per_people_x ppx,
 mtl_system_items_vl msiv,
 mtl_categories_kfv mck
 where
+&po_document_security
 1=1 and
 pha.org_id in (select xroa.id from xxen_report_org_access xroa where xroa.access_type='OU') and
 haouv.organization_id=pha.org_id and
@@ -298,6 +300,7 @@ per_people_x ppx,
 mtl_system_items_vl msiv,
 mtl_categories_kfv mck
 where
+&po_doc_security_req
 2=2 and
 prha.org_id in (select xroa.id from xxen_report_org_access xroa where xroa.access_type='OU') and
 haouv.organization_id=prha.org_id and

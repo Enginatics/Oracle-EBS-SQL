@@ -7,6 +7,7 @@
 -- Report Name: PO Headers and Lines
 -- Description: PO headers, lines, receiving transactions and corresponding AP invoices
 -- When India Localization is installed, the following GST columns are also included: GST Registration No, GST PAN No, GST TAN No, CGST Amount, SGST Amount, IGST Amount, CGST Rate, SGST Rate, IGST Rate, Custom Amount, Unclassified Tax Amount, Taxable Value, HSN SAC Code.
+-- Purchasing document security (Setup > Purchasing > Document Types) applies to the listed purchase orders and releases, so users see the documents the Purchase Order Summary form shows them. Profile Blitz Report Disable PO Document Security switches it off.
 -- Excel Example Output: https://www.enginatics.com/example/po-headers-and-lines/
 -- Library Link: https://www.enginatics.com/reports/po-headers-and-lines/
 -- Run Report: https://demo.enginatics.com/
@@ -426,6 +427,7 @@ mtl_categories_kfv mck,
 cst_item_costs cic1,
 cst_item_costs cic3
 where
+&po_document_security
 1=1 and
 3=3 and
 pha.type_lookup_code in ('STANDARD','BLANKET','PLANNED') and
@@ -656,6 +658,7 @@ mtl_categories_kfv mck,
 cst_item_costs cic1,
 cst_item_costs cic3
 where
+&po_document_security
 1=1 and
 4=4 and
 pha.type_lookup_code in ('BLANKET','CONTRACT') and

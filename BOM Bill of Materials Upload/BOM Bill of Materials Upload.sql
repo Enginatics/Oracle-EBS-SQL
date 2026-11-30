@@ -13,6 +13,7 @@
 -- - BOM Component Substitutes
 -- The functionality supports the creation and update of Alternate Bills.
 -- The functionality does not support the creation and update of Common Bills.
+-- Parameter Assembly Type selects manufacturing or engineering bills. Engineering bills accept engineering items as assembly and as components.
 -- Excel Example Output: https://www.enginatics.com/example/bom-bill-of-materials-upload/
 -- Library Link: https://www.enginatics.com/reports/bom-bill-of-materials-upload/
 -- Run Report: https://demo.enginatics.com/
@@ -27,7 +28,7 @@ bom_tree as
  ,bom_inventory_components bic
  where
   bbom.common_bill_sequence_id = bic.bill_sequence_id (+) and
-  bbom.assembly_type = 1 and -- BOM
+  bbom.assembly_type=:p_assembly_type and
   nvl(bbom.effectivity_control,1) < 3 and
   nvl(bic.eco_for_production,2) = 2 and
   --
@@ -57,7 +58,7 @@ bom_tree as
    msiv.inventory_item_id = bbom.assembly_item_id and
    msiv.bom_enabled_flag = 'Y' and
    msiv.bom_item_type != 5 and -- exclude product family
-   bbom.assembly_type = 1 and -- BOM
+   bbom.assembly_type=:p_assembly_type and
    nvl(bbom.effectivity_control,1) < 3 and
    nvl(bbom.alternate_bom_designator,'?') = nvl(:p_alternate_bom,'?') and
    -- exclude common boms for the moment
@@ -451,6 +452,7 @@ select /*+ push_pred(bom_subst) */
  bom.component_sequence_id,
  bom.component_item_id,
  bom_subst.substitute_component_id,
+ :p_assembly_type assembly_type,
  to_char(null) row_id,
  to_number(null) upload_row
 from

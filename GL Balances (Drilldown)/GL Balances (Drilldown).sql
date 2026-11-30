@@ -9,6 +9,7 @@
 -- Shows GL balance amounts (Opening Balance, Debit, Credit, Net, Closing Balance) grouped by code combination, with drill-to-journal capability.
 -- Supports all balance types: PTD, YTD, QTD, PJTD, FYS, FYE, CTD.
 -- The Drill To Journal column allows further drilldown into journal details.
+-- Code combinations whose opening balance, debits, credits, net and closing balance are all zero are listed only with Show Zero Balances, which the FSG balance drilldown takes from the Drilldown Options or the profile option Blitz FSG Drilldown Show Zero Balances.
 -- Excel Example Output: https://www.enginatics.com/example/gl-balances-drilldown/
 -- Library Link: https://www.enginatics.com/reports/gl-balances-drilldown/
 -- Run Report: https://demo.enginatics.com/
@@ -77,7 +78,7 @@ gcck.summary_flag='N' and
 gb.template_id is null
 ) y
 where
-y.opening_balance<>0 or y.period_dr<>0 or y.period_cr<>0 or y.net<>0 or y.closing_balance<>0
+:show_zero_balances='Y' or y.opening_balance<>0 or y.period_dr<>0 or y.period_cr<>0 or y.net<>0 or y.closing_balance<>0
 group by
 y.ledger,
 y.ledger_id,

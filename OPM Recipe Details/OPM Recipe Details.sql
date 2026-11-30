@@ -6,6 +6,7 @@
 /*************************************************************************/
 -- Report Name: OPM Recipe Details
 -- Description: OPM (Process Manufacturing) recipe details combining recipe status, validity rules, preferences, formula product quantity and routing step / resource quantities. Supports data cleaning before cost roll up. Optionally shows an item category code via the Category Set parameter.
+-- Step Qty and Total Output Qty are the values of the Recipe Details form: the step quantity is the recipe's own where the recipe sets one, otherwise the routing step quantity scaled by the formula's total output over the routing quantity.
 -- Excel Example Output: https://www.enginatics.com/example/opm-recipe-details/
 -- Library Link: https://www.enginatics.com/reports/opm-recipe-details/
 -- Run Report: https://demo.enginatics.com/
@@ -27,12 +28,33 @@ grvr.start_date validity_rule_from_date,
 gsv_v.meaning validity_rule_status,
 grvr.std_qty validity_rule_qty,
 grvr.detail_uom validity_rule_uom,
+ffmb.total_output_qty,
+ffmb.yield_uom total_output_uom,
 ff.product_line_no,
 ff.product_item,
 ff.product_qty,
 ff.product_uom,
 aa.step_no,
-aa.step_qty,
+coalesce(
+(select grrs.step_qty from gmd_recipe_routing_steps grrs where grv.recipe_id=grrs.recipe_id and aa.routingstep_id=grrs.routingstep_id),
+aa.step_qty*decode(grv.calculate_step_quantity,1,1,nvl(
+case
+when frh.routing_uom=ffmb.yield_uom then ffmb.total_output_qty
+else
+(
+select
+case
+when min(inv_convert.inv_um_convert(fmd.inventory_item_id,9,fmd.qty,fmd.detail_uom,frh.routing_uom,null,null))>=0 and sum(inv_convert.inv_um_convert(fmd.inventory_item_id,9,fmd.qty,fmd.detail_uom,frh.routing_uom,null,null))>0 then sum(inv_convert.inv_um_convert(fmd.inventory_item_id,9,fmd.qty,fmd.detail_uom,frh.routing_uom,null,null))
+when inv_convert.inv_um_convert(0,9,ffmb.total_output_qty,ffmb.yield_uom,frh.routing_uom,null,null)>=0 then inv_convert.inv_um_convert(0,9,ffmb.total_output_qty,ffmb.yield_uom,frh.routing_uom,null,null)
+end
+from
+fm_matl_dtl fmd
+where
+grv.formula_id=fmd.formula_id and
+fmd.line_type in (1,2)
+)
+end/nullif(frh.routing_qty,0),1))
+) step_qty,
 aa.step_qty_uom,
 aa.resource_code,
 aa.proc_qty,
@@ -47,6 +69,7 @@ mtl_system_items_vl msiv,
 gmd_status_vl gsv_r,
 gmd_status_vl gsv_v,
 fm_rout_hdr frh,
+fm_form_mst_b ffmb,
 (
 select
 mic.organization_id,
@@ -79,6 +102,7 @@ fmd.organization_id=msiv_prod.organization_id
 (
 select
 frd.routing_id,
+frd.routingstep_id,
 frd.routingstep_no step_no,
 frd.step_qty,
 gov.process_qty_uom step_qty_uom,
@@ -108,6 +132,7 @@ msiv.organization_id=grvr.organization_id and
 gsv_r.status_code(+)=grv.recipe_status and
 gsv_v.status_code(+)=grvr.validity_rule_status and
 grv.routing_id=frh.routing_id(+) and
+grv.formula_id=ffmb.formula_id and
 grv.formula_id=ff.formula_id(+) and
 grv.routing_id=aa.routing_id(+) and
 grvr.organization_id=cat.organization_id(+) and

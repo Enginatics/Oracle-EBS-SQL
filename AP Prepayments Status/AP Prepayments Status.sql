@@ -8,6 +8,7 @@
 -- Description: Prepayments with an unapplied amount and the open, that is unpaid or partially paid, invoices, credit and debit memos of the suppliers holding such a prepayment, one row per invoice.
 -- Equivalent to the Oracle standard Prepayments Status Report (APXINPSR). Amount Remaining is in the invoice currency: for a prepayment the amount not yet applied, for other invoices the unpaid payment schedule amount converted at the payment cross rate. Net Amount Remaining nets paid temporary prepayments (negative) against open invoices and permanent prepayments; an unpaid prepayment counts as zero.
 -- Show Prepayment Lines adds one row per item line of a paid prepayment that still has an amount available to apply, with its purchase order and receipt.
+-- Aging Bucket Name adds the payment date of each paid prepayment, the days outstanding since that date and its unapplied amount in the matching aging period column, in ledger currency at the exchange rate of the prepayment. Other invoices and unpaid prepayments are not aged. On a prepayment line row the aged amount is the remaining amount of that line.
 -- Excel Example Output: https://www.enginatics.com/example/ap-prepayments-status/
 -- Library Link: https://www.enginatics.com/reports/ap-prepayments-status/
 -- Run Report: https://demo.enginatics.com/
@@ -36,6 +37,7 @@ z.invoice_amount,
 z.withheld_amount,
 z.amount_remaining,
 z.net_amount_remaining,
+&aging_bucket_cols
 z.line_number,
 z.line_type,
 z.line_description,
@@ -66,6 +68,7 @@ when x.payment_status_flag<>'Y' then 0
 when x.earliest_settlement_date is null then x.amount_remaining
 else -x.amount_remaining
 end net_amount_remaining,
+trunc(sysdate)-trunc(x.payment_date) days_outstanding,
 max(case when x.invoice_type_lookup_code='PREPAYMENT' then 1 end) over (partition by x.vendor_id, x.org_id) has_prepayment,
 ail.line_number,
 xxen_util.meaning(ail.line_type_lookup_code,'INVOICE LINE TYPE',200) line_type,
@@ -120,7 +123,15 @@ aia.invoice_id,
 aia.invoice_type_lookup_code,
 aia.payment_status_flag,
 aia.vendor_id,
-aia.org_id
+aia.org_id,
+aia.exchange_rate,
+case when aia.invoice_type_lookup_code='PREPAYMENT' and aia.payment_status_flag='Y' then
+(
+select max(aca.check_date)
+from ap_invoice_payments_all aipa, ap_checks_all aca
+where aia.invoice_id=aipa.invoice_id and aipa.check_id=aca.check_id and aca.void_date is null and aca.stopped_date is null
+)
+end payment_date
 from
 ap_invoices_all aia,
 ap_suppliers aps,

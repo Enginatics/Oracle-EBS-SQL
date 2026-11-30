@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-23
+last_modified_at: 2026-11-30
 title: 'PO Headers and Lines | Oracle EBS SQL Report'
 description: 'PO headers, lines, receiving transactions and corresponding AP invoices When India Localization is installed, the following GST columns are also included…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Purchasing, Enginatics, Headers, Lines, po_line_locations_all, po_distributions_all, gl_daily_conversion_types'
@@ -20,6 +20,8 @@ module_url: /modules/purchasing/
 PO headers, lines, receiving transactions and corresponding AP invoices
 
 When India Localization is installed, the following GST columns are also included: GST Registration No, GST PAN No, GST TAN No, CGST Amount, SGST Amount, IGST Amount, CGST Rate, SGST Rate, IGST Rate, Custom Amount, Unclassified Tax Amount, Taxable Value, HSN SAC Code.
+
+Purchasing document security (Setup > Purchasing > Document Types) applies to the listed purchase orders and releases, so users see the documents the Purchase Order Summary form shows them. Profile Blitz Report Disable PO Document Security switches it off.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=po-headers-and-lines) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

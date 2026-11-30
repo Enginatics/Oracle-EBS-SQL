@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-02
+last_modified_at: 2026-11-30
 title: 'Oracle EBS Assets Reports | 22 SQL reports'
 description: '22 free Oracle E-Business Suite Assets SQL reports for Excel: FA Additions By Source, FA Asset Additions, FA Asset Book Details, FA Asset Cost, FA Asset…'
 keywords: 'Oracle EBS Assets reports, Oracle Assets SQL, Oracle E-Business Suite, Blitz Report, fa_asset_keywords_kfv, gl_code_combinations, fa_additions, fa_system_controls, fa_distribution_history'
@@ -32,7 +32,7 @@ module_page: true
 | [FA Asset Retirements](/FA%20Asset%20Retirements/) | Imported from BI Publisher Description: Asset Retirements Report Application: Assets Source: Asset Retirements Report (XML) Short Name: FAS440XML DB package… |
 | [FA Asset Summary (Germany)](/FA%20Asset%20Summary%20%28Germany%29/) | Description: Asset Summary Report (Germany) Application: Assets This Blitz Report has been extended to allow it to be run across multiple Ledgers and/or Asset… |
 | [FA Asset Transfers](/FA%20Asset%20Transfers/) | Asset transfers between distributions (employee, expense account and location), one row per transfer and distribution side. A transfer closes the From… |
-| [FA CIP Assets and Invoices](/FA%20CIP%20Assets%20and%20Invoices/) | CIP (Construction in Progress) assets with invoice details. Shows asset master information (category, location, tag, cost) alongside AP invoice lines that feed… |
+| [FA CIP Assets and Invoices](/FA%20CIP%20Assets%20and%20Invoices/) | CIP (Construction in Progress) and capitalized assets with invoice details. The Asset Type parameter defaults to both; clear it to include expensed and group… |
 | [FA CIP Cost](/FA%20CIP%20Cost/) | CIP Costs Summary/Detail Report Equivalent to Oracle Standard Reports: CIP Summary Report CIP Detail Report DB package: XXENFAFASXMLP |
 | [FA Cost Adjustments](/FA%20Cost%20Adjustments/) | Imported from BI Publisher Description: Cost Adjustments Report Application: Assets Source: Cost Adjustments Report (XML) Short Name: FAS840XML DB package… |
 | [FA Depreciation Projection](/FA%20Depreciation%20Projection/) | Based on Oracle's 'Depreciation Projection Report' FASPRJ Uses custom DB package call XXENFAFASXMLP to launch Oracle standard Depreciation Projection… |

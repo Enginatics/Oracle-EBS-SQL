@@ -181,12 +181,12 @@ gcck.chart_of_accounts_id,
 gcck.code_combination_id ccid
 from
 ap_invoice_distributions_all aida,
-gl_code_combinations_kfv gcck,
-dist_hierarchy h
+gl_code_combinations_kfv gcck
+&dist_hierarchy_from
 where
 '&show_invoice_distributions'='Y' and
-aida.dist_code_combination_id=gcck.code_combination_id(+) and
-gcck.&dist_hierarchy_segment_column between nvl(h.child_flex_value_low(+),gcck.&dist_hierarchy_segment_column) and nvl(h.child_flex_value_high(+),gcck.&dist_hierarchy_segment_column)
+aida.dist_code_combination_id=gcck.code_combination_id(+)
+&dist_hierarchy_join
 ) aida,
 ap_checks_all aca,
 hz_parties hp1,

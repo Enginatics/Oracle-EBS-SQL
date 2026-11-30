@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-10-26
+last_modified_at: 2026-11-30
 title: 'INV Transaction Upload | Oracle EBS SQL Report'
 description: 'INV Transaction Upload ====================== This upload can be used to create Inventory Material Transactions. The following upload modes are supported…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, Upload, INV, Transaction, org_organization_definitions, mtl_system_items_vl, mtl_onhand_quantities_detail'
@@ -25,10 +25,8 @@ Create – Generates an empty upload file. Transaction details must be entered m
 Create, Update – Based on the selected parameters, this mode can generate a pre-populated file with details such as item, primary unit of measure, and transaction date (defaulted to today’s date). It also displays the current on-hand quantity for each item, allowing users to transact against existing stock. Additionally, users can create new transactions by entering details manually
 
 Note :
--- For "Account alias issue" transaction Type - Transaction Source needs to be selected for this Transaction Type, Don't select Account Alias.
--- For "Account alias receipt" transaction Type - Transaction Source needs to be selected for this Transaction Type, Don't select Account Alias.
--- For "Account issue" transaction Type - Distribution Account needs to be entered for this Transaction Type (or an Account Alias to default it), Don't select Transaction Source.
--- For "Account receipt" transaction Type - Distribution Account needs to be entered for this Transaction Type (or an Account Alias to default it), Don't select Transaction Source.
+-- For transaction types of source type Account alias, such as "Account alias issue" and "Account alias receipt" - the inventory account alias needs to be selected in Transaction Source, Don't select Account Alias.
+-- For "Account issue" and "Account receipt" transaction Types - Distribution Account needs to be entered (or a shorthand alias of the accounting flexfield selected in Account Alias to default it), Don't select Transaction Source.
 -- For "Intransit Shipment" transaction Type - Shipment Number is mandatory. Expected Receipt Date, Freight Code, Containers, Waybill Airbill, Transportation Cost, Transportation Account and Transfer Cost hold the remaining shipment details.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=inv-transaction-upload) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).

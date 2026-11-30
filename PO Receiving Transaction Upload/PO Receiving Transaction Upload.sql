@@ -45,6 +45,7 @@
 -- - Comments: Optional. Receipt comments.
 -- - Receipt Attribute Category, Receipt Attribute1-15: Optional. Descriptive flexfield of the receipt header, taken from the first row of each receipt.
 -- - Line Attribute Category, Line Attribute1-15: Optional. Descriptive flexfield of the receipt line.
+-- - Supplier Tax Invoice Number, Supplier Tax Invoice Date: India Localization only. The supplier's tax invoice of the goods received; a receipt is created per purchase order and supplier tax invoice.
 -- Excel Example Output: https://www.enginatics.com/example/po-receiving-transaction-upload/
 -- Library Link: https://www.enginatics.com/reports/po-receiving-transaction-upload/
 -- Run Report: https://demo.enginatics.com/
@@ -115,7 +116,8 @@ cast(null as varchar2(150)) line_attribute11,
 cast(null as varchar2(150)) line_attribute12,
 cast(null as varchar2(150)) line_attribute13,
 cast(null as varchar2(150)) line_attribute14,
-cast(null as varchar2(150)) line_attribute15,
+cast(null as varchar2(150)) line_attribute15
+&il_rcv_columns,
 to_number(null) upload_row
 from
 po_headers_all pha,

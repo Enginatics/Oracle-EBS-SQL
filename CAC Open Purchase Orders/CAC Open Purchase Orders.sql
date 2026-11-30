@@ -70,6 +70,7 @@ cic.resource_code osp_resource,
 pla.vendor_product_num supplier_item,
 round(msiv.list_price_per_unit,5) target_or_list_price,
 plla.pha_po_number po_number,
+xxen_util.meaning(plla.pha_authorization_status,'AUTHORIZATION STATUS',201) authorization_status,
 pla.line_num po_line,
 coalesce(
 xxen_util.meaning(plla.closed_code,'DOCUMENT STATE',201),
@@ -136,6 +137,7 @@ pha.currency_code pha_currency_code,
 pha.vendor_id pha_vendor_id,
 pha.agent_id pha_agent_id,
 pha.closed_code pha_closed_code,
+pha.authorization_status pha_authorization_status,
 pha.segment1 pha_po_number,
 plla.*
 from

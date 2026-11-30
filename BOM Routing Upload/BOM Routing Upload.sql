@@ -5,7 +5,7 @@
 /*                                                                       */
 /*************************************************************************/
 -- Report Name: BOM Routing Upload
--- Description: Creates and updates manufacturing routings - standard, flow and lot based (network) routings - through the Oracle routing business object API: routing headers, revisions, operations, operation resources, substitute resources and the operation network of lot based routings.
+-- Description: Creates and updates manufacturing or, with Assembly Type Engineering, engineering routings - standard, flow and lot based (network) routings - through the Oracle routing business object API: routing headers, revisions, operations, operation resources, substitute resources and the operation network of lot based routings.
 -- Each row holds one operation resource, substitute resource or network link, with the routing and operation columns repeated on every row of the routing.
 -- Set Delete Routing, Delete Revision, Delete Operation, Delete Resource or Delete Network Link to remove that record. Routings and operations are deleted through delete groups, as in the Delete Groups form.
 -- Common Routing Item assigns a common routing to a routing that has no operations of its own; the Common Routing Assignments template downloads and uploads these assignments.

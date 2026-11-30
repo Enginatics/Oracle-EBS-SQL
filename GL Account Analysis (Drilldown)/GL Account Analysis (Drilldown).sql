@@ -9,6 +9,7 @@
 -- Detail GL transaction report with one line per transaction including all segments and subledger data, with amounts in both transaction currency and ledger currency.
 -- For drilldown to the transaction screen please ensure the column View Transaction is present in the Displayed Columns
 -- View Transaction
+-- The subledger drilldowns show the journal line descriptive flexfield segments as additional columns when the profile option Blitz Report DFF Display is set.
 -- Excel Example Output: https://www.enginatics.com/example/gl-account-analysis-drilldown/
 -- Library Link: https://www.enginatics.com/reports/gl-account-analysis-drilldown/
 -- Run Report: https://demo.enginatics.com/
@@ -26,6 +27,13 @@ from
 select /*+ push_pred(aida)*/
 case when count(distinct gp.period_num) over ()>1 then lpad(gp.period_num,2,'0')||' ' end||gjh.period_name period_name,
 gl.name ledger,
+(
+select haouv.name from hr_all_organization_units_vl haouv where
+case
+when xte.application_id in (200,201,222,275) then xte.security_id_int_1
+when xte.application_id in (555,707) then coalesce(xte.security_id_int_2,(select to_number(hoi.org_information3) from hr_organization_information hoi where xte.security_id_int_1=hoi.organization_id and hoi.org_information_context='Accounting Information'))
+end=haouv.organization_id
+) operating_unit,
 gjsv.user_je_source_name source_name,
 gjcv.user_je_category_name category_name,
 gjb.name batch_name,
@@ -114,6 +122,7 @@ gjb.je_batch_id,
 gjl.je_header_id,
 gjl.je_line_num,
 gjl.context dff_context,
+&lp_gjl_dff_cols
 xal.application_id,
 xal.ae_header_id,
 xal.ae_line_num,

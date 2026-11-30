@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-23
+last_modified_at: 2026-11-30
 title: 'PO Receiving Transaction Upload | Oracle EBS SQL Report'
 description: 'PO Receiving Transaction Upload ================================ Create receiving transactions (receipts) against approved standard purchase orders and…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, Upload, Receiving, Transaction, hr_operating_units, mtl_system_items_b_kfv, po_distributions_all'
@@ -59,6 +59,7 @@ Fields
 - Comments: Optional. Receipt comments.
 - Receipt Attribute Category, Receipt Attribute1-15: Optional. Descriptive flexfield of the receipt header, taken from the first row of each receipt.
 - Line Attribute Category, Line Attribute1-15: Optional. Descriptive flexfield of the receipt line.
+- Supplier Tax Invoice Number, Supplier Tax Invoice Date: India Localization only. The supplier's tax invoice of the goods received; a receipt is created per purchase order and supplier tax invoice.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=po-receiving-transaction-upload) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

@@ -9,6 +9,8 @@
 -- The buyer of an existing standard purchase order can be changed. An approved order then requires reapproval, which the upload submits with the new buyer as preparer.
 -- Cancel Line removes a standard purchase order line as the purchase order form does: a line that was never approved and has no reserved funds is deleted, any other line is cancelled. Cancelled lines are downloaded with Cancel Line Yes and cannot be changed.
 -- The item of an existing standard purchase order line cannot be changed. A changed item creates a new line with the row's values at the next free line number, and once the new line is imported the old line is deleted or cancelled by the same rule. Change the item on every row of the line.
+-- India Localization
+-- With Oracle Financials for India installed, the India Tax Category and HSN or SAC Code of a standard purchase order shipment are changed as in the India tax details form. A new purchase order takes them after the import, so it is imported with Approval Status INCOMPLETE and approved afterwards; an existing one only while it is not approved.
 -- Excel Example Output: https://www.enginatics.com/example/po-purchasing-document-upload/
 -- Library Link: https://www.enginatics.com/reports/po-purchasing-document-upload/
 -- Run Report: https://demo.enginatics.com/
@@ -288,7 +290,8 @@ null attachment_title_,
 null attachment_description_,
 null attachment_type_,
 null attachment_content_,
-null attachment_file_id_,
+null attachment_file_id_
+&il_po_columns,
 to_number(null) upload_row
 from
 po_headers_all pha,
@@ -304,6 +307,7 @@ hr_all_organization_units_vl haouv,
 document_types_ pt,
 po_lines_ pl,
 po_line_locations_ pll
+&il_po_from
 where
 nvl(:p_create_empty_file,'N')<>'Y' and
 1=1 and
@@ -327,3 +331,4 @@ nvl(pha.cancel_flag,'N')='N' and
 nvl(pha.closed_code,'OPEN')='OPEN' and
 nvl(pha.frozen_flag,'N')='N' and
 nvl(pha.user_hold_flag,'N')='N'
+&il_po_where

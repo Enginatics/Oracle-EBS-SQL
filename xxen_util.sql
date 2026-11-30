@@ -4864,7 +4864,6 @@ begin
   where
   fdfcuv.application_column_name like 'ATTRIBUTE%' and
   fdfcuv.enabled_flag='Y' and
-  fdfcuv.display_flag='Y' and
   p_regional_localization is null
   $if $$is_11i is null $then
   union all
@@ -4929,10 +4928,10 @@ begin
       l_text:=rtrim(l_text||l_value_text||case when nvl(p_hide_column_name,'N')='N' then c.name_text end)||','||chr(10);
       if p_display_mode='S' and c.has_description='Y' then
         if p_prefix is not null then
-          l_text:=l_text||rtrim(p_prefix||case when nvl(p_hide_column_name,'N')='N' then substrb(substr(c.name_text,1,length(c.name_text)-1)||' Descr"',1,xxen_report.max_column_length+2) end)||','||chr(10);
+          l_text:=l_text||rtrim(p_prefix||case when nvl(p_hide_column_name,'N')='N' then substrb(substr(c.name_text,1,length(c.name_text)-1)||' Descr',1,xxen_report.max_column_length+1)||'"' end)||','||chr(10);
         elsif instr(l_value_text,'xxen_util.display_flexfield_value(')>0 then
           l_text:=l_text||rtrim(regexp_replace(l_value_text,'(\w*attribute\d+)\)','\1,p_display_mode=>''D'')')||
-          case when nvl(p_hide_column_name,'N')='N' then substrb(substr(c.name_text,1,length(c.name_text)-1)||' Descr"',1,xxen_report.max_column_length+2) end)||','||chr(10);
+          case when nvl(p_hide_column_name,'N')='N' then substrb(substr(c.name_text,1,length(c.name_text)-1)||' Descr',1,xxen_report.max_column_length+1)||'"' end)||','||chr(10);
         end if;
       end if;
       l_value_text:=null;

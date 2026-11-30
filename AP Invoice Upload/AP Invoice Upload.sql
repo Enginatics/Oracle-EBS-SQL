@@ -11,6 +11,8 @@
 -- A line matched to a purchase order or receipt, using a Distribution Set or prorated cannot be split.
 -- The result shows one row per distribution, including the distributions Payables creates for a line from a Distribution Set or a purchase order.
 -- To add lines to an existing invoice, use the template Add Lines to Existing Invoice, which sets Add to Existing Invoice to Yes on each row; Yes is accepted only when the invoice exists. The lines are added as in the Invoices window, and Invoice Amount on these rows is the amount added to the invoice, including the tax of the added lines, the same on every row of the invoice; the result shows the invoice's new Invoice Amount. The other invoice columns identify the invoice and are not changed. The invoice must be unpaid, and its Invoice Amount changeable in the Invoices window. Item, Freight and Miscellaneous lines can be added, without a purchase order or receipt match, proration or India Localization taxes, and a Line Number already on the invoice is rejected.
+-- India Localization GST
+-- With Oracle Financials for India installed, the India Organization, India Location, GST Tax Category and HSN or SAC Code of an unmatched invoice line give the line its India GST, as in the India tax details form, after the import and before validation. India Organization and India Location are the same on every unmatched Item line of an invoice. A line matched to a purchase order or receipt takes its GST from the receipt. An invoice whose GST details fail is created but not validated, with the reason in the result.
 -- Excel Example Output: https://www.enginatics.com/example/ap-invoice-upload/
 -- Library Link: https://www.enginatics.com/reports/ap-invoice-upload/
 -- Run Report: https://demo.enginatics.com/

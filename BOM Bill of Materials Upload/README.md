@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-02
+last_modified_at: 2026-11-30
 title: 'BOM Bill of Materials Upload | Oracle EBS SQL Report'
 description: 'Report: BOM Bill of Materials Upload Description: This upload can be used to create and/or update existing standard BOMs, including - BOM Header - BOM…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, Upload, BOM, Bill, Materials, bom_bill_of_materials, bom_inventory_components, mtl_parameters'
@@ -24,10 +24,12 @@ This upload can be used to create and/or update existing standard BOMs, includin
 The functionality supports the creation and update of Alternate Bills. 
 The functionality does not support the creation and update of Common Bills.
 
+Parameter Assembly Type selects manufacturing or engineering bills. Engineering bills accept engineering items as assembly and as components.
+
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=bom-bill-of-materials-upload) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 
 ## Report Parameters
-Upload Mode, Organization Code, Restrict Organization, Assembly, Alternate BOM, Include Sub-Assemblies, Implemented Only, Display, Effective Date
+Upload Mode, Organization Code, Restrict Organization, Assembly Type, Assembly, Alternate BOM, Include Sub-Assemblies, Implemented Only, Display, Effective Date
 
 ## Oracle EBS Tables Used
 [bom_bill_of_materials](https://www.enginatics.com/library/?pg=1&find=bom_bill_of_materials&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=bom-bill-of-materials-upload), [bom_inventory_components](https://www.enginatics.com/library/?pg=1&find=bom_inventory_components&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=bom-bill-of-materials-upload), [mtl_parameters](https://www.enginatics.com/library/?pg=1&find=mtl_parameters&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=bom-bill-of-materials-upload), [mtl_system_items_vl](https://www.enginatics.com/library/?pg=1&find=mtl_system_items_vl&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=bom-bill-of-materials-upload), [mtl_item_locations_kfv](https://www.enginatics.com/library/?pg=1&find=mtl_item_locations_kfv&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=bom-bill-of-materials-upload), [bom_substitute_components](https://www.enginatics.com/library/?pg=1&find=bom_substitute_components&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=bom-bill-of-materials-upload), [mtl_system_items_tl](https://www.enginatics.com/library/?pg=1&find=mtl_system_items_tl&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=bom-bill-of-materials-upload), [mtl_system_items_kfv](https://www.enginatics.com/library/?pg=1&find=mtl_system_items_kfv&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=bom-bill-of-materials-upload), [xxen_bom_bill_of_materi_1523_u](https://www.enginatics.com/library/?pg=1&find=xxen_bom_bill_of_materi_1523_u&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=bom-bill-of-materials-upload)

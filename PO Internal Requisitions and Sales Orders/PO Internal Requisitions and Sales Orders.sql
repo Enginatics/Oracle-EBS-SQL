@@ -11,6 +11,7 @@
 -- With Show Delivery Details, an order line returns one row per delivery and pick status; Delivery Qty and Delivery Shipped Qty are the quantities of that row, and a row packed in several containers lists their tracking numbers separated by commas.
 -- With Show Lot Numbers, an order line returns one row per lot of its shipment transaction with Lot Number and Lot Quantity.
 -- Together with Show Delivery Details the rows are per delivery detail and lot, and Delivery Qty and Delivery Shipped Qty appear once per delivery detail, on its first lot row. A shipment whose delivery detail was purged shows its lots only without Show Delivery Details.
+-- Purchasing document security (Setup > Purchasing > Document Types) applies to the listed requisitions, so users see the documents the Requisition Summary form shows them. Profile Blitz Report Disable PO Document Security switches it off.
 -- Excel Example Output: https://www.enginatics.com/example/po-internal-requisitions-and-sales-orders/
 -- Library Link: https://www.enginatics.com/reports/po-internal-requisitions-and-sales-orders/
 -- Run Report: https://demo.enginatics.com/
@@ -160,6 +161,7 @@ group by
 ms.req_line_id
 ) ms
 where
+&po_document_security
 1=1 and
 (
 prla.destination_organization_id in (select xroa.id from xxen_report_org_access xroa where xroa.access_type='INV') or

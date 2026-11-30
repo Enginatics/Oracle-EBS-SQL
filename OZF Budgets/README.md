@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-09
+last_modified_at: 2026-11-30
 title: 'OZF Budgets | Oracle EBS SQL Report'
 description: 'Trade Management budgets with the amounts of the budget checkbook, in the budget currency: original budget, transfers, holdback, planned, committed…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Trade Management, Enginatics, OZF, Budgets, hr_operating_units, ams_categories_vl, ams_user_statuses_vl'
@@ -35,7 +35,7 @@ Operating Unit, Budget Type, Budget Category, Budget Name, Status, Rollup Amount
 [Enginatics](https://www.enginatics.com/library/?pg=1&category%5B%5D=Enginatics&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ozf-budgets)
 
 ## Related Reports
-[OZF Claims and Deductions](/OZF%20Claims%20and%20Deductions/ "OZF Claims and Deductions Oracle EBS SQL Report"), [OZF Offers](/OZF%20Offers/ "OZF Offers Oracle EBS SQL Report"), [OZF Accrual Balance Reconciliation](/OZF%20Accrual%20Balance%20Reconciliation/ "OZF Accrual Balance Reconciliation Oracle EBS SQL Report"), [CN Manual Payment Upload](/CN%20Manual%20Payment%20Upload/ "CN Manual Payment Upload Oracle EBS SQL Report"), [AR Customer Upload](/AR%20Customer%20Upload/ "AR Customer Upload Oracle EBS SQL Report"), [ONT Orders and Lines](/ONT%20Orders%20and%20Lines/ "ONT Orders and Lines Oracle EBS SQL Report"), [ONT Blanket Sales Agreements](/ONT%20Blanket%20Sales%20Agreements/ "ONT Blanket Sales Agreements Oracle EBS SQL Report"), [GL Account Distribution Analysis](/GL%20Account%20Distribution%20Analysis/ "GL Account Distribution Analysis Oracle EBS SQL Report"), [GL Account Analysis](/GL%20Account%20Analysis/ "GL Account Analysis Oracle EBS SQL Report")
+[OZF Claims and Deductions](/OZF%20Claims%20and%20Deductions/ "OZF Claims and Deductions Oracle EBS SQL Report"), [OZF Offers](/OZF%20Offers/ "OZF Offers Oracle EBS SQL Report"), [OZF Accrual Balance Reconciliation](/OZF%20Accrual%20Balance%20Reconciliation/ "OZF Accrual Balance Reconciliation Oracle EBS SQL Report"), [ASO Quotes and Lines](/ASO%20Quotes%20and%20Lines/ "ASO Quotes and Lines Oracle EBS SQL Report"), [AR Customer Upload](/AR%20Customer%20Upload/ "AR Customer Upload Oracle EBS SQL Report"), [CN Manual Payment Upload](/CN%20Manual%20Payment%20Upload/ "CN Manual Payment Upload Oracle EBS SQL Report"), [GL Account Analysis](/GL%20Account%20Analysis/ "GL Account Analysis Oracle EBS SQL Report"), [ONT Blanket Sales Agreements](/ONT%20Blanket%20Sales%20Agreements/ "ONT Blanket Sales Agreements Oracle EBS SQL Report"), [GL Account Distribution Analysis](/GL%20Account%20Distribution%20Analysis/ "GL Account Distribution Analysis Oracle EBS SQL Report")
 
 ## Running This SQL Without Blitz Report
 The [SQL source](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/OZF%20Budgets/OZF%20Budgets.sql) can be run in any SQL client. Some Oracle EBS SQL reports in this library use functions from the utility package [xxen_util](https://www.enginatics.com/xxen_util/true?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ozf-budgets) – install it first. Blitz Report™ adds parameters, Excel output with pivots, scheduling and security on top.

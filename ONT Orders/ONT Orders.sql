@@ -6,6 +6,7 @@
 /*************************************************************************/
 -- Report Name: ONT Orders
 -- Description: Detail Sales Order or Quote header report, including status, amount and invoice status information.
+-- Warehouse lists the ship-from warehouses of all lines of the order, or the header default when no line has one. Line level parameters such as Ship From Warehouse restrict the quantities and amounts to the matching lines.
 -- Excel Example Output: https://www.enginatics.com/example/ont-orders/
 -- Library Link: https://www.enginatics.com/reports/ont-orders/
 -- Run Report: https://demo.enginatics.com/
@@ -49,7 +50,7 @@ x.invoice_date,
 x.invoice_gl_date,
 x.invoice_status,
 x.invoiced_amount,
-x.warehouse,
+nvl((select listagg(mp.organization_code,', ') within group (order by mp.organization_code) from mtl_parameters mp where mp.organization_id in (select oola.ship_from_org_id from oe_order_lines_all oola where x.header_id=oola.header_id)),x.warehouse) warehouse,
 x.ship_method,
 x.line_set,
 x.freight_terms,

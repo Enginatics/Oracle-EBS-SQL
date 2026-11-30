@@ -33,6 +33,8 @@
 -- - Deliver To Requestor
 -- - Destination Organization
 -- - Deliver To Location
+-- India Localization
+-- With Oracle Financials for India installed, the India Tax Category and HSN or SAC Code of a requisition line are changed as in the India tax details form. A new requisition takes them after the import, so it is imported with Initiate Approval on Import set to No and approved afterwards; an existing one only while it is not approved.
 -- Excel Example Output: https://www.enginatics.com/example/po-requisition-upload/
 -- Library Link: https://www.enginatics.com/reports/po-requisition-upload/
 -- Run Report: https://demo.enginatics.com/
@@ -172,7 +174,8 @@ null attachment_title_,
 null attachment_description_,
 null attachment_type_,
 null attachment_content_,
-null attachment_file_id_,
+null attachment_file_id_
+&il_req_columns,
 to_number(null) upload_row
 from
 po_requisition_headers_all prha,
@@ -195,6 +198,7 @@ po_lookup_codes plc2,
 hr_locations_all_tl hlat,
 po_line_types_tl pltt,
 po_document_types_all_vl pdtav
+&il_req_from
 where
 1=1 and
 :p_group_by=:p_group_by and
@@ -239,3 +243,4 @@ prda.code_combination_id=gcc.code_combination_id(+) and
 prda.project_id=ppv.project_id(+) and
 prda.task_id=ptv.task_id(+) and
 prda.expenditure_organization_id=haouve.organization_id(+)
+&il_req_where

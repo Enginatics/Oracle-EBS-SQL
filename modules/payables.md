@@ -1,9 +1,9 @@
 ---
 layout: default
-last_modified_at: 2026-10-16
+last_modified_at: 2026-11-30
 title: 'Oracle EBS Payables Reports | 31 SQL reports'
 description: '31 free Oracle E-Business Suite Payables SQL reports for Excel: AP 1099 Payments, AP Accounted Invoice Aging, AP Cash Requirement, AP Distribution Set…'
-keywords: 'Oracle EBS Payables reports, Oracle Payables SQL, Oracle E-Business Suite, Blitz Report, ap_invoices_all, gl_ledgers, ap_suppliers, ap_supplier_sites_all, hr_all_organization_units_vl'
+keywords: 'Oracle EBS Payables reports, Oracle Payables SQL, Oracle E-Business Suite, Blitz Report, ap_invoices_all, gl_ledgers, ap_suppliers, ap_supplier_sites_all, ap_invoice_payments_all'
 permalink: /modules/payables/
 module: 'Payables'
 module_page: true
@@ -11,7 +11,7 @@ module_page: true
 
 # Oracle EBS Payables Reports
 
-31 ready-to-run SQL reports for **Oracle E-Business Suite Payables**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Payables tables in these reports are `ap_invoices_all`, `gl_ledgers`, `ap_suppliers`, `ap_supplier_sites_all`, `hr_all_organization_units_vl`, `gl_code_combinations_kfv`.
+31 ready-to-run SQL reports for **Oracle E-Business Suite Payables**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Payables tables in these reports are `ap_invoices_all`, `gl_ledgers`, `ap_suppliers`, `ap_supplier_sites_all`, `ap_invoice_payments_all`, `hr_all_organization_units_vl`.
 
 > **Run any of these reports in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=module-payables) – your first 30 reports are free.
 

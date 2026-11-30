@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-09
+last_modified_at: 2026-11-30
 title: 'PO Internal Requisitions and Sales Orders | Oracle EBS SQL Report'
 description: 'Report to display internal sales orders and requisition numbers, with aging dates and other useful information. For process manufacturing organizations…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Purchasing, Enginatics, Internal, Requisitions, Sales, Orders, mtl_interorg_ship_methods, rcv_transactions, po_requisition_lines_all'
@@ -28,6 +28,8 @@ With Show Delivery Details, an order line returns one row per delivery and pick 
 With Show Lot Numbers, an order line returns one row per lot of its shipment transaction with Lot Number and Lot Quantity.
 
 Together with Show Delivery Details the rows are per delivery detail and lot, and Delivery Qty and Delivery Shipped Qty appear once per delivery detail, on its first lot row. A shipment whose delivery detail was purged shows its lots only without Show Delivery Details.
+
+Purchasing document security (Setup > Purchasing > Document Types) applies to the listed requisitions, so users see the documents the Requisition Summary form shows them. Profile Blitz Report Disable PO Document Security switches it off.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=po-internal-requisitions-and-sales-orders) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

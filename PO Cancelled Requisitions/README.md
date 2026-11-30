@@ -1,8 +1,8 @@
 ---
 layout: default
-last_modified_at: 2026-11-02
+last_modified_at: 2026-11-30
 title: 'PO Cancelled Requisitions | Oracle EBS SQL Report'
-description: 'Application: Purchasing Source: Cancelled Requisition Report (XML) Short Name: POXRQCRQXML DB package: POPOXRQCRQXMLPPKG'
+description: 'Application: Purchasing Source: Cancelled Requisition Report (XML) Short Name: POXRQCRQXML DB package: POPOXRQCRQXMLPPKG Purchasing document security…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Purchasing, Enginatics, Cancelled, Requisitions, po_requisition_headers_all, fnd_user, per_all_people_f'
 permalink: /PO%20Cancelled%20Requisitions/
 report_name: 'PO Cancelled Requisitions'
@@ -21,6 +21,8 @@ Application: Purchasing
 Source: Cancelled Requisition Report (XML)
 Short Name: POXRQCRQ_XML
 DB package: PO_POXRQCRQ_XMLP_PKG
+
+Purchasing document security (Setup > Purchasing > Document Types) applies to the listed requisitions, so users see the documents the Requisition Summary form shows them. Profile Blitz Report Disable PO Document Security switches it off.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=po-cancelled-requisitions) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

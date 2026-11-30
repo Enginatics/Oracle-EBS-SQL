@@ -1,8 +1,8 @@
 ---
 layout: default
-last_modified_at: 2026-11-23
-title: 'Oracle EBS Receivables Reports | 31 SQL reports'
-description: '31 free Oracle E-Business Suite Receivables SQL reports for Excel: AR Adjustment Register, AR Aging, AR Aging Buckets and Interest Tiers Setup, AR Applied…'
+last_modified_at: 2026-11-30
+title: 'Oracle EBS Receivables Reports | 32 SQL reports'
+description: '32 free Oracle E-Business Suite Receivables SQL reports for Excel: AR Adjustment Register, AR Aging, AR Aging Buckets and Interest Tiers Setup, AR Aging…'
 keywords: 'Oracle EBS Receivables reports, Oracle Receivables SQL, Oracle E-Business Suite, Blitz Report, hz_parties, hz_cust_accounts, hz_cust_site_uses_all, hz_party_sites, hz_cust_acct_sites_all'
 permalink: /modules/receivables/
 module: 'Receivables'
@@ -11,7 +11,7 @@ module_page: true
 
 # Oracle EBS Receivables Reports
 
-31 ready-to-run SQL reports for **Oracle E-Business Suite Receivables**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Receivables tables in these reports are `hz_parties`, `hz_cust_accounts`, `hz_cust_site_uses_all`, `hz_party_sites`, `hz_cust_acct_sites_all`, `ra_customer_trx_all`.
+32 ready-to-run SQL reports for **Oracle E-Business Suite Receivables**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Receivables tables in these reports are `hz_parties`, `hz_cust_accounts`, `hz_cust_site_uses_all`, `hz_party_sites`, `hz_cust_acct_sites_all`, `ar_payment_schedules_all`.
 
 > **Run any of these reports in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=module-receivables) – your first 30 reports are free.
 
@@ -22,6 +22,7 @@ module_page: true
 | [AR Adjustment Register](/AR%20Adjustment%20Register/) | Application: Receivables Source: Adjustment Register Short Name: ARRXARPB The report has now been enhanced to allow multiple accessible Ledgers or Operating… |
 | [AR Aging](/AR%20Aging/) | The AR Aging report allows users to review information about their open receivables items at a specified point in time (the As of Date). The report will show… |
 | [AR Aging Buckets and Interest Tiers Setup](/AR%20Aging%20Buckets%20and%20Interest%20Tiers%20Setup/) | AR Aging Buckets and Interest Tiers Setup |
+| [AR Aging to GL Reconciliation](/AR%20Aging%20to%20GL%20Reconciliation/) | Reconciles the receivable accounts at the end of a GL period three ways: the GL balance, the Receivables subledger accounting and the AR open balance as of the… |
 | [AR Applied Receipts](/AR%20Applied%20Receipts/) | Application: Receivables Description: Receivables Applied Receipts Register Provided Templates: Default: Detail - Detail Listing with no Pivot Summarization… |
 | [AR Autoinvoice Interface](/AR%20Autoinvoice%20Interface/) | Lines in the Autoinvoice interface table, one row per interface line, with all errors of the line from the last Autoinvoice run concatenated in Error Messages… |
 | [AR Customer Credit Limits](/AR%20Customer%20Credit%20Limits/) | Master data report for customer setup audit of credit amount limits and GL accounts for customer credit management and dunning notices. |

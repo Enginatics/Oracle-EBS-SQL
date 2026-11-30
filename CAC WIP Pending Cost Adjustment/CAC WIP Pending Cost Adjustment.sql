@@ -34,6 +34,52 @@
 -- Library Link: https://www.enginatics.com/reports/cac-wip-pending-cost-adjustment/
 -- Run Report: https://demo.enginatics.com/
 
+with j as
+(
+select
+nvl(gl.short_name,gl.name) ledger,
+haouv_ou.name operating_unit,
+mp.organization_code org_code,
+haou.name organization_name,
+gl.currency_code,
+wdj.organization_id,
+wdj.wip_entity_id,
+we.wip_entity_name,
+wdj.primary_item_id,
+wdj.class_code,
+wac.class_type,
+wdj.status_type,
+wdj.date_released,
+wdj.date_completed,
+wdj.last_update_date
+from
+mtl_parameters mp,
+hr_organization_information hoi,
+hr_all_organization_units haou,
+hr_all_organization_units_vl haouv_ou,
+gl_ledgers gl,
+wip_discrete_jobs wdj,
+wip_entities we,
+wip_accounting_classes wac
+where
+1=1 and
+9=9 and
+mp.organization_id in (select xroa.id from xxen_report_org_access xroa where xroa.access_type='INV') and
+mp.organization_id<>mp.master_organization_id and
+mp.organization_id=hoi.organization_id and
+hoi.org_information_context='Accounting Information' and
+hoi.organization_id=haou.organization_id and
+sysdate<nvl(haou.date_to,sysdate+1) and
+to_number(hoi.org_information3)=haouv_ou.organization_id and
+to_number(hoi.org_information1)=gl.ledger_id and
+mp.organization_id=wdj.organization_id and
+wdj.date_closed is null and
+nvl(wdj.issue_zero_cost_flag,'N')='N' and
+wdj.wip_entity_id=we.wip_entity_id and
+wdj.class_code=wac.class_code and
+wdj.organization_id=wac.organization_id and
+wac.class_type not in (4,6,7)
+)
 select
 z.ledger,
 z.operating_unit,
@@ -201,51 +247,7 @@ when d.row_type in ('C','M') then nvl((select cic.cost_type_id from cst_cost_typ
 when d.row_type='R' then nvl((select crc.cost_type_id from cst_cost_types cct, cst_resource_costs crc where cct.cost_type=:p_cost_type2 and cct.cost_type_id=crc.cost_type_id and j.organization_id=crc.organization_id and d.resource_id=crc.resource_id),1)
 end cost_type_id2
 from
-(
-select
-nvl(gl.short_name,gl.name) ledger,
-haouv_ou.name operating_unit,
-mp.organization_code org_code,
-haou.name organization_name,
-gl.currency_code,
-wdj.organization_id,
-wdj.wip_entity_id,
-we.wip_entity_name,
-wdj.primary_item_id,
-wdj.class_code,
-wac.class_type,
-wdj.status_type,
-wdj.date_released,
-wdj.date_completed,
-wdj.last_update_date
-from
-mtl_parameters mp,
-hr_organization_information hoi,
-hr_all_organization_units haou,
-hr_all_organization_units_vl haouv_ou,
-gl_ledgers gl,
-wip_discrete_jobs wdj,
-wip_entities we,
-wip_accounting_classes wac
-where
-1=1 and
-9=9 and
-mp.organization_id in (select xroa.id from xxen_report_org_access xroa where xroa.access_type='INV') and
-mp.organization_id<>mp.master_organization_id and
-mp.organization_id=hoi.organization_id and
-hoi.org_information_context='Accounting Information' and
-hoi.organization_id=haou.organization_id and
-sysdate<nvl(haou.date_to,sysdate+1) and
-to_number(hoi.org_information3)=haouv_ou.organization_id and
-to_number(hoi.org_information1)=gl.ledger_id and
-mp.organization_id=wdj.organization_id and
-wdj.date_closed is null and
-nvl(wdj.issue_zero_cost_flag,'N')='N' and
-wdj.wip_entity_id=we.wip_entity_id and
-wdj.class_code=wac.class_code and
-wdj.organization_id=wac.organization_id and
-wac.class_type not in (4,6,7)
-) j,
+j,
 (
 select
 'C' row_type,
@@ -267,8 +269,10 @@ to_number(null) overhead_rate2,
 to_number(null) quantity1,
 to_number(null) quantity2
 from
+j,
 wip_discrete_jobs wdj
 where
+j.wip_entity_id=wdj.wip_entity_id and
 wdj.quantity_completed+wdj.quantity_scrapped<>0
 union all
 select
@@ -291,8 +295,11 @@ null overhead_rate2,
 null quantity1,
 null quantity2
 from
+j,
 wip_requirement_operations wro
 where
+j.wip_entity_id=wro.wip_entity_id and
+j.organization_id=wro.organization_id and
 wro.quantity_issued<>0
 union all
 select
@@ -315,9 +322,12 @@ null overhead_rate2,
 null quantity1,
 null quantity2
 from
+j,
 wip_operation_resources wor,
 bom_resources br
 where
+j.wip_entity_id=wor.wip_entity_id and
+j.organization_id=wor.organization_id and
 wor.applied_resource_units<>0 and
 wor.resource_id=br.resource_id and
 br.cost_element_id in (3,4)
@@ -355,6 +365,7 @@ cdo.side,
 cdo.overhead_rate,
 decode(cdo.basis_type,1,wo.quantity_completed,2,1) quantity
 from
+j,
 wip_operations wo,
 (
 select
@@ -375,6 +386,8 @@ cct.cost_type=decode(rowgen.column_value,1,:p_cost_type1,:p_cost_type2) and
 ) cdo,
 bom_resources br_ovhd
 where
+j.wip_entity_id=wo.wip_entity_id and
+j.organization_id=wo.organization_id and
 wo.quantity_completed<>0 and
 wo.organization_id=cdo.organization_id and
 wo.department_id=cdo.department_id and
@@ -393,6 +406,7 @@ cdo.side,
 cdo.overhead_rate,
 decode(cdo.basis_type,3,wor.applied_resource_units,4,wor.applied_resource_units*nvl((select max(crc.resource_rate) keep (dense_rank first order by decode(crc.cost_type_id,1,2,1)) from cst_resource_costs crc where wor.organization_id=crc.organization_id and wor.resource_id=crc.resource_id and crc.cost_type_id in (cdo.requested_cost_type_id,1)),0)) quantity
 from
+j,
 wip_operations wo,
 wip_operation_resources wor,
 bom_resources br,
@@ -417,6 +431,8 @@ cct.cost_type=decode(rowgen.column_value,1,:p_cost_type1,:p_cost_type2) and
 ) cdo,
 bom_resources br_ovhd
 where
+j.wip_entity_id=wo.wip_entity_id and
+j.organization_id=wo.organization_id and
 wo.wip_entity_id=wor.wip_entity_id and
 wo.operation_seq_num=wor.operation_seq_num and
 wo.organization_id=wor.organization_id and

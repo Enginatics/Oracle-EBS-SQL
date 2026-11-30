@@ -114,6 +114,7 @@ select 'save_drilldown' from dual union all
 select 'save_param_defaults' from dual union all
 select 'save_template' from dual union all
 select 'session_cookie' from dual union all
+select 'set_default_template' from dual union all
 select 'stage_upload_rows' from dual union all
 select 'template_columns' from dual union all
 select 'update_fsg_profile_values' from dual union all

@@ -10,6 +10,7 @@
 -- Drill To Subledger
 -- Drill To Journal Attachment
 -- Drill To Full Journal
+-- The journal drilldowns show the journal line descriptive flexfield segments as additional columns when the profile option Blitz Report DFF Display is set.
 -- Excel Example Output: https://www.enginatics.com/example/gl-journals-drilldown/
 -- Library Link: https://www.enginatics.com/reports/gl-journals-drilldown/
 -- Run Report: https://demo.enginatics.com/
@@ -85,6 +86,7 @@ end line_tax_rate_code,
 -- accounts
 gcck.concatenated_segments,
 &segment_columns
+&dff_cols
 -- attachment details
 fad1.count batch_attachment_count,
 fad2.count journal_attachment_count,

@@ -16,6 +16,13 @@ select /*+ &leading_hint push_pred(msiv) */
 case when count(distinct gp.period_num) over ()>1 then lpad(gp.period_num,2,'0')||' ' end||gjh.period_name period_name,
 lpad(gp.period_num,2,'0')||' '||gjh.period_name period_name_label,
 gl.name ledger,
+(
+select haouv.name from hr_all_organization_units_vl haouv where
+case
+when xte.application_id in (200,201,222,275) then xte.security_id_int_1
+when xte.application_id in (555,707) then coalesce(xte.security_id_int_2,(select to_number(hoi.org_information3) from hr_organization_information hoi where xte.security_id_int_1=hoi.organization_id and hoi.org_information_context='Accounting Information'))
+end=haouv.organization_id
+) operating_unit,
 gjsv.user_je_source_name source_name,
 gjh.external_reference reference,
 gjcv.user_je_category_name category_name,

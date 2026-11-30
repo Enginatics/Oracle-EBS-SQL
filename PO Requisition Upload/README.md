@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-23
+last_modified_at: 2026-11-30
 title: 'PO Requisition Upload | Oracle EBS SQL Report'
 description: 'Upload to create and update requisitions. New rows always create new requisitions through Requisition Import: lines cannot be added to an existing…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, Upload, Requisition, po_requisition_headers_all, po_requisition_lines_all, po_req_distributions_all'
@@ -45,6 +45,9 @@ Additionally, the user can create a requisition by entering the below required f
 -	Deliver To Requestor
 -	Destination Organization
 -	Deliver To Location
+
+India Localization
+With Oracle Financials for India installed, the India Tax Category and HSN or SAC Code of a requisition line are changed as in the India tax details form. A new requisition takes them after the import, so it is imported with Initiate Approval on Import set to No and approved afterwards; an existing one only while it is not approved.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=po-requisition-upload) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

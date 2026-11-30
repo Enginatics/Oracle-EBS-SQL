@@ -22,6 +22,7 @@ msiv.long_description,
 &category_columns
 -- Catalog Assignment
 (select micgbk.concatenated_segments from mtl_item_catalog_groups_b_kfv micgbk where msiv.item_catalog_group_id=micgbk.item_catalog_group_id) item_catalog,
+&item_catalog_columns
 --
 -- Main
 xxen_util.meaning(msiv.item_type,'ITEM_TYPE',3) user_item_type,
@@ -409,6 +410,7 @@ msiv.organization_id=haouv.organization_id and
 msiv.organization_id=mp.organization_id and
 msiv.inventory_item_id=cca.source_object_id(+) and
 cca.counter_group_id=ccg.counter_group_id(+)
+/*&item_catalog_list*/
 order by
 mp.organization_code,
 msiv.concatenated_segments

@@ -48,6 +48,7 @@ decode(row_number() over (partition by we.wip_entity_id order by wo.operation_se
 decode(row_number() over (partition by we.wip_entity_id order by wo.operation_seq_num, wor.resource_seq_num),1,nullif(wdj.quantity_completed,0)) quantity_completed,
 decode(row_number() over (partition by we.wip_entity_id order by wo.operation_seq_num, wor.resource_seq_num),1,nullif(wdj.start_quantity-wdj.quantity_completed-wdj.quantity_scrapped,0)) quantity_remaining,
 wdj.completion_subinventory,
+&dff_columns
 bd.department_code,
 wo.operation_seq_num operation_sequence,
 bso.operation_code,

@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-16
+last_modified_at: 2026-11-30
 title: 'AP Invoice Upload | Oracle EBS SQL Report'
 description: 'Creates Payables invoices through Payables Open Interface Import. Rows with the same Operating Unit, Supplier, Supplier Site and Invoice Number form one…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, Upload, Invoice, dual, fnd_doc_sequence_categories, ap_invoices_all'
@@ -25,6 +25,9 @@ A line matched to a purchase order or receipt, using a Distribution Set or prora
 The result shows one row per distribution, including the distributions Payables creates for a line from a Distribution Set or a purchase order.
 
 To add lines to an existing invoice, use the template Add Lines to Existing Invoice, which sets Add to Existing Invoice to Yes on each row; Yes is accepted only when the invoice exists. The lines are added as in the Invoices window, and Invoice Amount on these rows is the amount added to the invoice, including the tax of the added lines, the same on every row of the invoice; the result shows the invoice's new Invoice Amount. The other invoice columns identify the invoice and are not changed. The invoice must be unpaid, and its Invoice Amount changeable in the Invoices window. Item, Freight and Miscellaneous lines can be added, without a purchase order or receipt match, proration or India Localization taxes, and a Line Number already on the invoice is rejected.
+
+India Localization GST
+With Oracle Financials for India installed, the India Organization, India Location, GST Tax Category and HSN or SAC Code of an unmatched invoice line give the line its India GST, as in the India tax details form, after the import and before validation. India Organization and India Location are the same on every unmatched Item line of an invoice. A line matched to a purchase order or receipt takes its GST from the receipt. An invoice whose GST details fail is created but not validated, with the reason in the result.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ap-invoice-upload) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

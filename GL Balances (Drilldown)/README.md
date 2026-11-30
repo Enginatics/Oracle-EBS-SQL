@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-10-19
+last_modified_at: 2026-11-30
 title: 'GL Balances (Drilldown) | Oracle EBS SQL Report'
 description: 'This report is used by the GL Financial Statement and Drilldown report, to show Balance details per code combination. Shows GL balance amounts (Opening…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, Balances, (Drilldown), gl_budget_versions, gl_encumbrance_types, gl_ledgers'
@@ -20,10 +20,12 @@ Shows GL balance amounts (Opening Balance, Debit, Credit, Net, Closing Balance) 
 Supports all balance types: PTD, YTD, QTD, PJTD, FYS, FYE, CTD.
 The Drill To Journal column allows further drilldown into journal details.
 
+Code combinations whose opening balance, debits, credits, net and closing balance are all zero are listed only with Show Zero Balances, which the FSG balance drilldown takes from the Drilldown Options or the profile option Blitz FSG Drilldown Show Zero Balances.
+
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=gl-balances-drilldown) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 
 ## Report Parameters
-Ledger, Period, Ledger ID, Amount Type, Currency Code, Currency Type, Balance Type, Budget Name, Encumbrance Type, Concatenated Segments, Code Combination ID, Restrict CCIDs through GTT
+Ledger, Period, Ledger ID, Amount Type, Currency Code, Currency Type, Balance Type, Budget Name, Encumbrance Type, Concatenated Segments, Code Combination ID, Restrict CCIDs through GTT, Show Zero Balances
 
 ## Oracle EBS Tables Used
 [gl_budget_versions](https://www.enginatics.com/library/?pg=1&find=gl_budget_versions&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=gl-balances-drilldown), [gl_encumbrance_types](https://www.enginatics.com/library/?pg=1&find=gl_encumbrance_types&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=gl-balances-drilldown), [gl_ledgers](https://www.enginatics.com/library/?pg=1&find=gl_ledgers&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=gl-balances-drilldown), [gl_balances](https://www.enginatics.com/library/?pg=1&find=gl_balances&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=gl-balances-drilldown), [gl_code_combinations_kfv](https://www.enginatics.com/library/?pg=1&find=gl_code_combinations_kfv&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=gl-balances-drilldown)
