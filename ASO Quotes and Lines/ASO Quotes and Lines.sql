@@ -7,6 +7,7 @@
 -- Report Name: ASO Quotes and Lines
 -- Description: Oracle Quoting quotes with their lines, one row per quote line. A quote without lines shows on one row.
 -- Quotes entered in Order Management are listed by ONT Orders and Lines with Type Quote, not by this report.
+-- Line is the line number as Oracle Quoting displays it: 1.0 for a model or standard line, 1.1, 1.2 for the options of the model, and a third number for a service attached to a quote line.
 -- Line Amount is the quantity times the selling price. Total Quote Price on the header includes tax and shipping charges.
 -- The Quote Headers template shows one row per quote.
 -- Excel Example Output: https://www.enginatics.com/example/aso-quotes-and-lines/
@@ -49,7 +50,7 @@ count(aqla.quote_line_id) over (partition by aqha.quote_header_id) line_count,
 aqha.quote_description,
 xxen_util.user_name(aqha.created_by) created_by,
 xxen_util.client_time(aqha.last_update_date) last_update_date,
-aqla.line_number line,
+aqla.line,
 xxen_util.meaning(aqla.item_type_code,'ASO_ITEM_TYPE',697) item_type,
 msiv.concatenated_segments item,
 msiv.description item_description,
@@ -70,7 +71,37 @@ hz_parties hp,
 jtf_rs_resource_extns_vl jrrev,
 oe_order_headers_all ooha,
 aso_shipments ash_hdr,
+(
+select
+y.*,
+y.top_line||'.'||count(case when y.line_type='C' then 1 end) over (partition by y.quote_header_id,y.top_line order by y.line_number,y.sort_order,y.sort_line_id,y.service_sort rows unbounded preceding)||
+case when y.line_type='S' then '.'||count(case when y.line_type='S' then 1 end) over (partition by y.quote_header_id,y.sort_line_id order by y.service_sort rows unbounded preceding) end line
+from
+(
+select
+z.*,
+count(case when z.line_type='T' then 1 end) over (partition by z.quote_header_id order by z.line_number,z.sort_order,z.sort_line_id,z.service_sort rows unbounded preceding) top_line
+from
+(
+select
+aqla.*,
+case
+when aqla.item_type_code in ('STD','MDL','OPT','PLN') or aqla.serviceable_product_flag='Y' and aqla.item_type_code<>'CFG' then 'T'
+when aqla.service_item_flag='Y' and aqld.service_ref_type_code='QUOTE' then 'S'
+when aqla.service_item_flag='Y' then 'T'
+when aqla.item_type_code='CFG' then 'C'
+end line_type,
+case when aqld.service_ref_type_code='QUOTE' then (select aqld2.bom_sort_order from aso_quote_line_details aqld2 where aqld.service_ref_line_id=aqld2.quote_line_id) else aqld.bom_sort_order end sort_order,
+case when aqld.service_ref_type_code='QUOTE' then aqld.service_ref_line_id else aqla.quote_line_id end sort_line_id,
+decode(aqla.serviceable_product_flag,'Y',0,aqla.quote_line_id) service_sort
+from
 aso_quote_lines_all aqla,
+aso_quote_line_details aqld
+where
+aqla.quote_line_id=aqld.quote_line_id(+)
+) z
+) y
+) aqla,
 aso_shipments ash_line,
 mtl_system_items_vl msiv
 where
@@ -93,4 +124,6 @@ haouv.name,
 aqha.quote_number,
 aqha.quote_version,
 aqla.line_number,
-aqla.quote_line_id
+aqla.sort_order,
+aqla.sort_line_id,
+aqla.service_sort

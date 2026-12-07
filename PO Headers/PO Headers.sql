@@ -9,7 +9,7 @@
 -- Example: To show all POs or releases which have an invoice but no receiving TRX yet, set following parameters:
 -- Invoice exists=Yes
 -- Receiving TRX exists=No
--- Purchasing document security (Setup > Purchasing > Document Types) applies to the listed purchase orders and releases, so users see the documents the Purchase Order Summary form shows them. Profile Blitz Report Disable PO Document Security switches it off.
+-- Purchasing document security (Setup > Purchasing > Document Types) applies to the listed purchase orders and releases, so users see the documents the Purchase Order Summary form shows them. Profile Blitz Report Disable PO Document Security switches it off. It needs a Blitz Report version of 13-Nov-2026 or later.
 -- Excel Example Output: https://www.enginatics.com/example/po-headers/
 -- Library Link: https://www.enginatics.com/reports/po-headers/
 -- Run Report: https://demo.enginatics.com/

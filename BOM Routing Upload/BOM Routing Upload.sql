@@ -10,6 +10,7 @@
 -- Set Delete Routing, Delete Revision, Delete Operation, Delete Resource or Delete Network Link to remove that record. Routings and operations are deleted through delete groups, as in the Delete Groups form.
 -- Common Routing Item assigns a common routing to a routing that has no operations of its own; the Common Routing Assignments template downloads and uploads these assignments.
 -- With End Date Matching Op Seq? set to Yes, creating an operation end-dates the active operation with the same sequence number.
+-- The attachment columns attach a file, a short text or a web page to the operation of the row, or to the routing on a row without an operation, unless it already has the same one. They are in the All Columns excluding DFFs template and in the (with attachment) variant of the Standard, Flow, Lot Based and Routing Headers Only templates. Enter the Attachment Category, the Attachment Type and, in Attachment Content, the text, the web address or the file; for a file, click Upload Attachments before uploading. Existing attachments are not downloaded.
 -- Excel Example Output: https://www.enginatics.com/example/bom-routing-upload/
 -- Library Link: https://www.enginatics.com/reports/bom-routing-upload/
 -- Run Report: https://demo.enginatics.com/
@@ -233,6 +234,12 @@ bor.routing_sequence_id,
 bos.operation_sequence_id,
 rowidtochar(borsc.rowid) rsc_rowid,
 null network_rowid,
+null attachment_category_,
+null attachment_title_,
+null attachment_description_,
+null attachment_type_,
+null attachment_content_,
+null attachment_file_id_,
 to_number(null) upload_row
 from
 mtl_parameters mp,
@@ -526,6 +533,12 @@ bor.routing_sequence_id,
 bos.operation_sequence_id,
 rowidtochar(bsor.rowid) rsc_rowid,
 null network_rowid,
+null attachment_category_,
+null attachment_title_,
+null attachment_description_,
+null attachment_type_,
+null attachment_content_,
+null attachment_file_id_,
 to_number(null) upload_row
 from
 mtl_parameters mp,
@@ -800,6 +813,12 @@ bor.routing_sequence_id,
 bos.operation_sequence_id,
 null rsc_rowid,
 rowidtochar(bon.rowid) network_rowid,
+null attachment_category_,
+null attachment_title_,
+null attachment_description_,
+null attachment_type_,
+null attachment_content_,
+null attachment_file_id_,
 to_number(null) upload_row
 from
 mtl_parameters mp,

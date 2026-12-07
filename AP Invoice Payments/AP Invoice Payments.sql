@@ -12,7 +12,7 @@
 -- Library Link: https://www.enginatics.com/reports/ap-invoice-payments/
 -- Run Report: https://demo.enginatics.com/
 
-select
+select /*+ push_pred(il_tax) */
 gl.name ledger,
 gl.currency_code ledger_currency,
 hou.name operating_unit,

@@ -8,6 +8,7 @@
 -- Description: Based on Oracle standard Invoice on Hold report
 -- Source: Invoice on Hold Report (XML)
 -- Short Name: APXINROHXML
+-- For holds on a purchase order shipment, such as quantity and price matching holds, the report shows the purchase order item, quantities and buyer. The Category Set parameter adds the item category columns of a category set.
 -- When India Localization is installed, the following GST columns are also included: GST Registration No, Supplier GSTIN (Invoice Date), GST PAN No, GST TAN No, CGST Amount, SGST Amount, IGST Amount, CESS Amount, CGST Rate, SGST Rate, IGST Rate, CESS Rate, Custom Amount, Unclassified Tax Amount, Taxable Value, HSN SAC Code, Days Since Invoice, Amount Settled, Amount Unpaid, ITC Reversal Due, ITC Reversal Exposure.
 -- Excel Example Output: https://www.enginatics.com/example/ap-invoice-on-hold/
 -- Library Link: https://www.enginatics.com/reports/ap-invoice-on-hold/
@@ -28,20 +29,26 @@ select
 ,x.c_vendor_name trading_partner
 ,x.c_vendor_site site
 ,x.c_invoice_num invoice_number
-,(select poh.segment1
-  from po_line_locations_all plla, po_headers_all poh
-  where plla.line_location_id=x.c_hold_line_location_id and plla.po_header_id=poh.po_header_id
- ) po_number
-,(select pol.line_num
-  from po_line_locations_all plla, po_lines_all pol
-  where plla.line_location_id=x.c_hold_line_location_id and plla.po_line_id=pol.po_line_id
- ) po_line_number
+,pha.segment1 po_number
+,pla.line_num po_line_number
 ,(select listagg(ail.line_number,', ') within group (order by ail.line_number)
   from ap_invoice_lines ail
   where ail.invoice_id=x.c_invoice_id and ail.po_line_location_id=x.c_hold_line_location_id
  ) invoice_line_number
+,(select sum(ail.amount) from ap_invoice_lines ail where x.c_invoice_id=ail.invoice_id and x.c_hold_line_location_id=ail.po_line_location_id) invoice_line_amount
+,msiv.concatenated_segments item
+,msiv.description item_description,
+&category_columns
+pla.vendor_product_num supplier_item
+,plla.quantity shipment_quantity
+,plla.quantity_received
+,plla.quantity_billed
+,nvl(plla.price_override,pla.unit_price) unit_price
+,hlat.location_code ship_to_location
+,ppx.full_name buyer
 ,to_char(x.c_invoice_date,'fmMonth YYYY') invoice_month
 ,x.c_invoice_date invoice_date
+,x.c_due_date due_date
 ,x.c_original_amount "Original Amount (Func Curr)"
 ,x.c_amount_remaining "Amount Remaining (Func Curr)"
 ,x.c_description description
@@ -144,6 +151,7 @@ vs.vendor_site_id c_vendor_site_id,
   inv1.description c_description,
   'Invoice Hold' c_hold_type,
   inv1.creation_date c_inv_creation_date,
+  min(s.due_date) c_due_date,
   inv1.pay_group_lookup_code invoice_pay_group,
   inv1.dispute_reason,
   (select 
@@ -290,6 +298,7 @@ vs.vendor_site_id c_vendor_site_id,
   max(s.iby_hold_reason) c_description,
   'Scheduled Payment Hold' c_hold_type,
   inv1.creation_date c_inv_creation_date,
+  min(s.due_date) c_due_date,
   inv1.pay_group_lookup_code invoice_pay_group,
   inv1.dispute_reason,
   (select 
@@ -418,6 +427,7 @@ vs.vendor_site_id c_vendor_site_id,
   inv1.description c_description,
   'Supplier Site Hold' c_hold_type,
   inv1.creation_date c_inv_creation_date,
+  min(s.due_date) c_due_date,
   inv1.pay_group_lookup_code invoice_pay_group,
   inv1.dispute_reason,
   (select 
@@ -499,10 +509,24 @@ group by
   inv1.creation_date,
   inv1.pay_group_lookup_code,
   inv1.dispute_reason
-) x
+) x,
+po_line_locations_all plla,
+po_lines_all pla,
+po_headers_all pha,
+mtl_system_items_vl msiv,
+hr_locations_all_tl hlat,
+per_people_x ppx
 &il_from
 where
-1=1
+1=1 and
+x.c_hold_line_location_id=plla.line_location_id(+) and
+plla.po_line_id=pla.po_line_id(+) and
+plla.po_header_id=pha.po_header_id(+) and
+pla.item_id=msiv.inventory_item_id(+) and
+plla.ship_to_organization_id=msiv.organization_id(+) and
+plla.ship_to_location_id=hlat.location_id(+) and
+hlat.language(+)=userenv('lang') and
+pha.agent_id=ppx.person_id(+)
 &il_where
 order by
  decode(:p_order_by, 'Hold Name',c_nls_hold_code,x.c_vendor_name)

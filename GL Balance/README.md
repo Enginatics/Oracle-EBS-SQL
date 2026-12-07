@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-07
 title: 'GL Balance | Oracle EBS SQL Report'
 description: 'Summary GL report including one line per accounting period for each account segment level, including product code, with amounts for opening balance…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, General Ledger, Enginatics, Balance, fnd_lookup_values_vl, gl_budget_versions, gl_encumbrance_types'

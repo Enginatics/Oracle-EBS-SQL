@@ -389,6 +389,48 @@ x.order_line,
 x.order_quantity,
 x.uom,
 x.sales_order_issue_date,
+(
+select
+listagg(wnd.name,', ') within group (order by wnd.name)
+from
+wsh_delivery_details wdd,
+wsh_delivery_assignments wda,
+wsh_new_deliveries wnd
+where
+x.cogs_om_line_id=wdd.source_line_id and
+wdd.source_code='OE' and
+wdd.delivery_detail_id=wda.delivery_detail_id and
+wda.delivery_id=wnd.delivery_id and
+wdd.delivery_detail_id=(select /*+ no_unnest */ min(wdd2.delivery_detail_id) from wsh_delivery_details wdd2, wsh_delivery_assignments wda2 where wdd.source_line_id=wdd2.source_line_id and wdd2.source_code='OE' and wdd2.delivery_detail_id=wda2.delivery_detail_id and wda.delivery_id=wda2.delivery_id)
+) delivery,
+(
+select
+listagg(wnd.waybill,', ') within group (order by wnd.name)
+from
+wsh_delivery_details wdd,
+wsh_delivery_assignments wda,
+wsh_new_deliveries wnd
+where
+x.cogs_om_line_id=wdd.source_line_id and
+wdd.source_code='OE' and
+wdd.delivery_detail_id=wda.delivery_detail_id and
+wda.delivery_id=wnd.delivery_id and
+wdd.delivery_detail_id=(select /*+ no_unnest */ min(wdd2.delivery_detail_id) from wsh_delivery_details wdd2, wsh_delivery_assignments wda2 where wdd.source_line_id=wdd2.source_line_id and wdd2.source_code='OE' and wdd2.delivery_detail_id=wda2.delivery_detail_id and wda.delivery_id=wda2.delivery_id)
+) waybill,
+(
+select
+listagg(xxen_util.meaning(wnd.ship_method_code,'SHIP_METHOD',3),', ') within group (order by wnd.name)
+from
+wsh_delivery_details wdd,
+wsh_delivery_assignments wda,
+wsh_new_deliveries wnd
+where
+x.cogs_om_line_id=wdd.source_line_id and
+wdd.source_code='OE' and
+wdd.delivery_detail_id=wda.delivery_detail_id and
+wda.delivery_id=wnd.delivery_id and
+wdd.delivery_detail_id=(select /*+ no_unnest */ min(wdd2.delivery_detail_id) from wsh_delivery_details wdd2, wsh_delivery_assignments wda2 where wdd.source_line_id=wdd2.source_line_id and wdd2.source_code='OE' and wdd2.delivery_detail_id=wda2.delivery_detail_id and wda.delivery_id=wda2.delivery_id)
+) ship_method,
 x.invoice_number,
 x.quantity_invoiced,
 x.invoice_line,
@@ -397,7 +439,7 @@ x.item_description,
 &category_columns
 x.user_item_type,
 x.organization_code,
-(select mp.organization_code from mtl_parameters mp,oe_order_lines_all oola where oola.line_id=x.cogs_om_line_id and oola.ship_from_org_id=mp.organization_id)ship_from_warehouse,
+(select mp.organization_code from mtl_parameters mp where oola.ship_from_org_id=mp.organization_id) ship_from_warehouse,
 x.ledger_currency,
 :p_period_name period,
 x.unit_selling_price,
@@ -423,7 +465,7 @@ end revenue_percent,
 x.earned_cogs,
 x.deferred_cogs,
 x.earned_cogs+x.deferred_cogs total_cogs,
-(select actual_shipment_date from oe_order_lines_all where line_id = x.sales_order_line_id) so_line_closed_date,
+(select oola2.actual_shipment_date from oe_order_lines_all oola2 where x.sales_order_line_id=oola2.line_id) so_line_closed_date,
 x.gl_date,
 case when x.earned_cogs is not null and x.deferred_cogs is not null
 then case when x.earned_cogs + x.deferred_cogs = 0
@@ -438,6 +480,7 @@ case when x.unearn_ccid is not null then fnd_flex_xml_publisher_apis.process_kff
 case when x.unbill_ccid is not null then fnd_flex_xml_publisher_apis.process_kff_combination_1('seg','SQLGL','GL#',x.chart_of_accounts_id,NULL,x.unbill_ccid,'ALL','Y','VALUE') end unbilled_account_segments,
 &lp_cogs_account_segments
 &lp_rev_account_segments
+&dff_columns
 x.cogs_om_line_id
 from
 (
@@ -677,9 +720,11 @@ rctlgda.gl_date<=:p_gps_end_dt and
 rctlgda.gl_date>=:p_gps_start_dt
 ) and
 (:p_all_lines = 'Y' or pq.deferred_cogs not between -1*:p_amt_tolerance and :p_amt_tolerance)
-) x
+) x,
+oe_order_lines_all oola
 where
 3=3 and
+x.cogs_om_line_id=oola.line_id and
 :p_ledger=:p_ledger and
 :p_cost_method=1 and
 nvl(:p_cost_type,'?')=nvl(:p_cost_type,'?')

@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-10-16
+last_modified_at: 2026-12-07
 title: 'PAY Element Entries | Oracle EBS SQL Report'
 description: 'Element entries and their input values valid at the Effective Date, for all assignments including non-primary assignments and the assignments of…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Payroll, Enginatics, PAY, Element, Entries, pay_all_payrolls_f, per_all_assignments_f, per_all_people_f'
@@ -35,7 +35,7 @@ Effective Date, Business Group, Element Name, Element Classification, Payroll, O
 [Enginatics](https://www.enginatics.com/library/?pg=1&category%5B%5D=Enginatics&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=pay-element-entries)
 
 ## Related Reports
-[PAY Gross to Net Summary](/PAY%20Gross%20to%20Net%20Summary/ "PAY Gross to Net Summary Oracle EBS SQL Report"), [PAY Batch Element Entry](/PAY%20Batch%20Element%20Entry/ "PAY Batch Element Entry Oracle EBS SQL Report"), [PER Payroll Element Entry Upload](/PER%20Payroll%20Element%20Entry%20Upload/ "PER Payroll Element Entry Upload Oracle EBS SQL Report"), [PAY Employee Payroll History](/PAY%20Employee%20Payroll%20History/ "PAY Employee Payroll History Oracle EBS SQL Report")
+[PAY Payroll to GL Reconciliation](/PAY%20Payroll%20to%20GL%20Reconciliation/ "PAY Payroll to GL Reconciliation Oracle EBS SQL Report"), [PAY Gross to Net Summary](/PAY%20Gross%20to%20Net%20Summary/ "PAY Gross to Net Summary Oracle EBS SQL Report"), [PER Accrual Balances](/PER%20Accrual%20Balances/ "PER Accrual Balances Oracle EBS SQL Report"), [PER Salary History](/PER%20Salary%20History/ "PER Salary History Oracle EBS SQL Report"), [PAY Batch Element Entry](/PAY%20Batch%20Element%20Entry/ "PAY Batch Element Entry Oracle EBS SQL Report"), [PER Payroll Element Entry Upload](/PER%20Payroll%20Element%20Entry%20Upload/ "PER Payroll Element Entry Upload Oracle EBS SQL Report"), [PAY Employee Payroll History](/PAY%20Employee%20Payroll%20History/ "PAY Employee Payroll History Oracle EBS SQL Report"), [PER Absences](/PER%20Absences/ "PER Absences Oracle EBS SQL Report")
 
 ## Running This SQL Without Blitz Report
 The [SQL source](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/PAY%20Element%20Entries/PAY%20Element%20Entries.sql) can be run in any SQL client. Some Oracle EBS SQL reports in this library use functions from the utility package [xxen_util](https://www.enginatics.com/xxen_util/true?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=pay-element-entries) – install it first. Blitz Report™ adds parameters, Excel output with pivots, scheduling and security on top.

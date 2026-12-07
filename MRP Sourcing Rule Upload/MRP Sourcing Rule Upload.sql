@@ -103,10 +103,7 @@ select
  -- ids
  mrs.sourcing_rule_id,
  msrov.sr_receipt_id,
- mssov.sr_source_id,
- --
- mssov.last_updated_by,
- mssov.last_update_date
+ mssov.sr_source_id
 from
  mrp_sourcing_rules mrs,
  mtl_parameters mp,

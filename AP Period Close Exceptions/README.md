@@ -1,8 +1,8 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-07
 title: 'AP Period Close Exceptions | Oracle EBS SQL Report'
-description: 'Based on Oracle standard Period Close Exceptions Report Source: Period Close Exceptions Report (XML) Short Name: APXPCER DB package: apperiodclosepkg'
+description: 'Based on Oracle standard Period Close Exceptions Report Source: Period Close Exceptions Report (XML) Short Name: APXPCER'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Payables, Enginatics, R12 only, Period, Close, Exceptions, ap_invoices_all, ap_invoice_distributions_all, ap_suppliers'
 permalink: /AP%20Period%20Close%20Exceptions/
 report_name: 'AP Period Close Exceptions'
@@ -20,7 +20,6 @@ module_url: /modules/payables/
 Based on Oracle standard Period Close Exceptions Report
 Source: Period Close Exceptions Report (XML)
 Short Name: APXPCER
-DB package: ap_period_close_pkg
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ap-period-close-exceptions) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

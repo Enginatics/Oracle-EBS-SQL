@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-07
 title: 'PO Headers and Lines | Oracle EBS SQL Report'
 description: 'PO headers, lines, receiving transactions and corresponding AP invoices When India Localization is installed, the following GST columns are also included…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Purchasing, Enginatics, Headers, Lines, po_line_locations_all, po_distributions_all, gl_daily_conversion_types'

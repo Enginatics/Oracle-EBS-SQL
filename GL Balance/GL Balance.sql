@@ -226,6 +226,7 @@ where
 (
 select
 &hierarchy_levels2
+&segment_qualifiers
 gcck.*
 from
 (

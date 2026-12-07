@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-07
 title: 'PO Procure to Pay Tracker | Oracle EBS SQL Report'
 description: 'One row per purchase order shipment, and per requisition line not yet on a purchase order, with the date of each step from requisition to payment and the…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Purchasing, Enginatics, R12 only, Procure, Pay, Tracker, ap_invoice_distributions_all, ap_holds_all, ap_payment_schedules_all'
@@ -23,7 +23,7 @@ Requisition columns are those of the first requisition line placed on the shipme
 
 Accounted Date is when final accounting was created for the invoice, GL Posted Date when its journal was posted. Cancelled shipments and requisition lines are left out.
 
-Purchasing document security (Setup > Purchasing > Document Types) applies to the listed purchase orders, releases and requisitions, so users see the documents the Purchase Order Summary and Requisition Summary forms show them. Profile Blitz Report Disable PO Document Security switches it off.
+Purchasing document security (Setup > Purchasing > Document Types) applies to the listed purchase orders, releases and requisitions, so users see the documents the Purchase Order Summary and Requisition Summary forms show them. Profile Blitz Report Disable PO Document Security switches it off. It needs a Blitz Report version of 13-Nov-2026 or later.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=po-procure-to-pay-tracker) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-02
+last_modified_at: 2026-12-07
 title: 'WIP Required Components | Oracle EBS SQL Report'
 description: 'Detailed project WIP report that lists discrete jobs and required components. The parameter ''Show Shortage List'' can be used to show a shortage list of…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Work in Process, Enginatics, WIP, Required, Components, org_organization_definitions, wip_entities, mtl_reservations'

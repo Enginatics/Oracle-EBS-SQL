@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-02
+last_modified_at: 2026-12-07
 title: 'Oracle EBS Work in Process Reports | 11 SQL reports'
 description: '11 free Oracle E-Business Suite Work in Process SQL reports for Excel: WIP Account Distribution, WIP Discrete Job Shortage, WIP Entities, WIP Entities…'
 keywords: 'Oracle EBS Work in Process reports, Oracle Work in Process SQL, Oracle E-Business Suite, Blitz Report, wip_entities, mtl_system_items_vl, wip_discrete_jobs, wip_lines, bom_departments'
@@ -21,7 +21,7 @@ module_page: true
 |---|---|
 | [WIP Account Distribution](/WIP%20Account%20Distribution/) | Detail WIP report that lists resource transaction account distributions. |
 | [WIP Discrete Job Shortage](/WIP%20Discrete%20Job%20Shortage/) | WIP report that lists discrete job Open Requirements and/or Shortages. Report Modes ========== The report can be run in the following modes: 1. Open… |
-| [WIP Entities](/WIP%20Entities/) | Detail WIP report that lists job, type, status, planner, item, item description, planning method, pegging type, entity, job Description, WIP resource… |
+| [WIP Entities](/WIP%20Entities/) | Detail WIP report that lists job, type, status, planner, item, item description, item status, planning method, pegging type, entity, job Description, WIP… |
 | [WIP Entities Summary](/WIP%20Entities%20Summary/) | Overview of WIP entities of different types and their various statuses. |
 | [WIP Move Transactions](/WIP%20Move%20Transactions/) | WIP move transactions of discrete jobs, lot based jobs, repetitive schedules and flow schedules, one row per transaction, as shown in the View Move… |
 | [WIP Move Transactions 11i](/WIP%20Move%20Transactions%2011i/) | WIP move transactions of discrete jobs, lot based jobs, repetitive schedules and flow schedules, one row per transaction, as shown in the View Move… |

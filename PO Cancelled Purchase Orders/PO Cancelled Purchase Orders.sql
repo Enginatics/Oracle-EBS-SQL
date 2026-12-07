@@ -9,7 +9,7 @@
 -- Source: Cancelled Purchase Orders Report (XML)
 -- Short Name: POXPOCANXML
 -- DB package: POPOXPOCANXMLPPKG
--- Purchasing document security (Setup > Purchasing > Document Types) applies to the listed purchase orders and releases, so users see the documents the Purchase Order Summary form shows them. Profile Blitz Report Disable PO Document Security switches it off.
+-- Purchasing document security (Setup > Purchasing > Document Types) applies to the listed purchase orders and releases, so users see the documents the Purchase Order Summary form shows them. Profile Blitz Report Disable PO Document Security switches it off. It needs a Blitz Report version of 13-Nov-2026 or later.
 -- Excel Example Output: https://www.enginatics.com/example/po-cancelled-purchase-orders/
 -- Library Link: https://www.enginatics.com/reports/po-cancelled-purchase-orders/
 -- Run Report: https://demo.enginatics.com/

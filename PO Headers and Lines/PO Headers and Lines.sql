@@ -12,7 +12,7 @@
 -- Library Link: https://www.enginatics.com/reports/po-headers-and-lines/
 -- Run Report: https://demo.enginatics.com/
 
-select
+select /*+ push_pred(il_tax) */
 x.operating_unit,
 x.po_number,
 x.closed_date,
@@ -191,7 +191,7 @@ muomt.unit_of_measure_tl uom,
 cic1.item_cost frozen_cost,
 cic3.item_cost pending_cost,
 plla.shipment_num shipment_number,
-xxen_util.meaning(plla.closed_code,'DOCUMENT STATE',201) shipment_closure_status,
+xxen_util.meaning(nvl(plla.closed_code,'OPEN'),'DOCUMENT STATE',201) shipment_closure_status,
 pda.distribution_num,
 nvl(plla.price_override,pla.unit_price) price,
 to_number(null) price_break_quantity,
@@ -204,8 +204,13 @@ pha.currency_code currency,
 pha.rate_date exchange_rate_date,
 pha.rate exchange_rate,
 (
-select distinct
-listagg(y.wip_entity_name,', ') within group (order by y.wip_entity_name) over (partition by y.line_id) wip_entity_name
+select
+listagg(case when z.length<=3990 then z.wip_entity_name else '...' end,', ') within group (order by z.wip_entity_name) wip_entity_name
+from
+(
+select
+y.*,
+sum(lengthb(y.wip_entity_name)+2) over (partition by y.line_id order by y.wip_entity_name) length
 from
 (
 select distinct
@@ -227,13 +232,19 @@ mfp.demand_id=mgr.demand_id and
 mgr.origination_type in (2,3,17,25,26) and
 mgr.disposition_id=we.wip_entity_id
 ) y
+) z
 where
-pla.po_line_id=y.line_id
+pla.po_line_id=z.line_id and
+z.length-lengthb(z.wip_entity_name)-2<=3990
 ) wip_job,
 decode(:p_show_distributions,'Y',
  (select we.wip_entity_name from wip_entities we where pda.wip_entity_id=we.wip_entity_id),
- (select distinct
-  listagg(y.wip_entity_name,', ') within group (order by y.wip_entity_name) over (partition by y.line_location_id) wip_entity_name
+ (select
+  listagg(case when z.length<=3990 then z.wip_entity_name else '...' end,', ') within group (order by z.wip_entity_name) wip_entity_name
+  from
+  (select
+  y.*,
+  sum(lengthb(y.wip_entity_name)+2) over (partition by y.line_location_id order by y.wip_entity_name) length
   from
   (select distinct
    pda.line_location_id,
@@ -244,8 +255,10 @@ decode(:p_show_distributions,'Y',
    where
    pda.wip_entity_id=we.wip_entity_id
   ) y
+  ) z
   where
-  plla.line_location_id=y.line_location_id
+  plla.line_location_id=z.line_location_id and
+  z.length-lengthb(z.wip_entity_name)-2<=3990
  )
 ) wip_job_batch,
 plla.need_by_date,
@@ -377,20 +390,34 @@ where
 po_releases_all pra,
 (
 select
+z.line_location_id,
+listagg(case when z.length<=3990 then z.segment1 else '...' end,', ') within group (order by z.segment1) project
+from
+(
+select
 pda.line_location_id,
-listagg(ppa.segment1,', ') within group (order by ppa.segment1) project
+ppa.segment1,
+sum(lengthb(ppa.segment1)+2) over (partition by pda.line_location_id order by ppa.segment1) length
 from
 (select distinct pda.line_location_id, pda.project_id from po_distributions_all pda where pda.project_id is not null) pda,
 pa_projects_all ppa
 where
 pda.project_id=ppa.project_id
+) z
+where
+z.length-lengthb(z.segment1)-2<=3990
 group by
-pda.line_location_id
+z.line_location_id
 ) u,
 (
 select
-pda.line_location_id,
-listagg(pda.task_number,', ') within group (order by pda.task_number) task
+z.line_location_id,
+listagg(case when z.length<=3990 then z.task_number else '...' end,', ') within group (order by z.task_number) task
+from
+(
+select
+pda.*,
+sum(lengthb(pda.task_number)+2) over (partition by pda.line_location_id order by pda.task_number) length
 from
 (
 select distinct
@@ -402,8 +429,11 @@ pa_tasks pt
 where
 pda.task_id=pt.task_id
 ) pda
+) z
+where
+z.length-lengthb(z.task_number)-2<=3990
 group by
-pda.line_location_id
+z.line_location_id
 ) v,
 hr_operating_units hou,
 ap_suppliers aps,
@@ -514,7 +544,7 @@ muomt.unit_of_measure_tl uom,
 cic1.item_cost frozen_cost,
 cic3.item_cost pending_cost,
 plla.shipment_num shipment_number,
-xxen_util.meaning(plla.closed_code,'DOCUMENT STATE',201) shipment_closure_status,
+xxen_util.meaning(nvl2(plla.line_location_id,nvl(plla.closed_code,'OPEN'),null),'DOCUMENT STATE',201) shipment_closure_status,
 null distribution_num,
 pla.unit_price price,
 plla.quantity price_break_quantity,
@@ -697,7 +727,7 @@ pha.agent_id=ppx.person_id(+)
 ) x,
 ap_invoice_lines_all aila,
 ap_invoices_all aia,
-(select distinct fad.pk1_value,&fad_document_id count(*) over (partition by fad.pk1_value) count from fnd_attached_documents fad where '&show_attachments'='Y' and fad.entity_name='PO_LINES') fad,
+(select distinct fad.pk1_value, fad.seq_num, fad.document_id, count(*) over (partition by fad.pk1_value) count from fnd_attached_documents fad where '&show_attachments'='Y' and fad.entity_name='PO_LINES') fad,
 fnd_documents fd,
 fnd_documents_tl fdt,
 fnd_document_datatypes fdd,

@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-07
 title: 'BOM Bill of Materials Upload | Oracle EBS SQL Report'
 description: 'Report: BOM Bill of Materials Upload Description: This upload can be used to create and/or update existing standard BOMs, including - BOM Header - BOM…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, Upload, BOM, Bill, Materials, bom_bill_of_materials, bom_inventory_components, mtl_parameters'
@@ -25,6 +25,8 @@ The functionality supports the creation and update of Alternate Bills.
 The functionality does not support the creation and update of Common Bills.
 
 Parameter Assembly Type selects manufacturing or engineering bills. Engineering bills accept engineering items as assembly and as components.
+
+The template BOM Upload Template (with attachment) adds the attachment columns, which attach a file, a short text or a web page to the bill, unless it already has the same one. Enter the Attachment Category, the Attachment Type and, in Attachment Content, the text, the web address or the file; for a file, click Upload Attachments before uploading. Existing attachments are not downloaded.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=bom-bill-of-materials-upload) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

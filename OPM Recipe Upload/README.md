@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-07
 title: 'OPM Recipe Upload | Oracle EBS SQL Report'
 description: 'Creates and updates Oracle Process Manufacturing recipes and their details. Every row carries a Row Type, and the recipe key (Organization Code, Recipe…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, R12 only, Upload, OPM, Recipe, mtl_parameters, fm_form_mst_b, gmd_routings_b'
@@ -25,7 +25,7 @@ Customer: a customer the recipe is used for.
 Org Operation: the activity factor of an operation activity in an organization.
 Org Resource: the usage, process quantity, capacities and process parameters of an operation resource in an organization.
 
-Each template shows the columns of one row type.
+Sub Organization Code is required on Process Loss, Org Operation and Org Resource rows. Each template shows the columns of one row type.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=opm-recipe-upload) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

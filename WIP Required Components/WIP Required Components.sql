@@ -37,7 +37,7 @@ muot.unit_of_measure_tl primary_uom,
 -- quantities as per view wip_requirement_operations_v
 wro.quantity_per_assembly,
 wro.required_quantity,
-decode(wro.quantity_issued, 0,to_number(null), wro.quantity_issued) quantity_issued,
+nullif(wro.quantity_issued,0) quantity_issued,
 decode((wro.required_quantity-wro.quantity_issued),0,
          null,
          decode(sign(wro.required_quantity),-1*sign(wro.quantity_issued),
@@ -48,20 +48,13 @@ decode((wro.required_quantity-wro.quantity_issued),0,
                       )
                )
 ) quantity_open,
-decode(wip_picking_pub.quantity_allocated(wro.wip_entity_id, wro.operation_seq_num,wro.organization_id, wro.inventory_item_id, wro.repetitive_schedule_id, wro.quantity_issued),0,
-       to_number(null),
-       wip_picking_pub.quantity_allocated(wro.wip_entity_id, wro.operation_seq_num,wro.organization_id, wro.inventory_item_id, wro.repetitive_schedule_id, wro.quantity_issued)
-) quantity_allocated,
+nullif(wip_picking_pub.quantity_allocated(wro.wip_entity_id,wro.operation_seq_num,wro.organization_id,wro.inventory_item_id,wro.repetitive_schedule_id,wro.quantity_issued),0) quantity_allocated,
 wro.released_quantity quantity_released,
-decode(mr.primary_reservation_quantity, 0,null, mr.primary_reservation_quantity) quantity_reserved,
+nullif(mr.primary_reservation_quantity,0) quantity_reserved,
 --
 moqd.on_hand inv_quantity_onhand,
-decode(xxen_inv_sd.get_inv_qty(wro.inventory_item_id,wro.organization_id,'AVAILABLE',wro.supply_subinventory)
-      ,0,to_number(null),xxen_inv_sd.get_inv_qty(wro.inventory_item_id,wro.organization_id,'AVAILABLE',wro.supply_subinventory)
-      ) subinv_quantity_available,
-decode(xxen_inv_sd.get_inv_qty(wro.inventory_item_id,wro.organization_id,'ONHAND',wro.supply_subinventory)
-      ,0,to_number(null),xxen_inv_sd.get_inv_qty(wro.inventory_item_id,wro.organization_id,'AVAILABLE',wro.supply_subinventory)
-      ) subinv_quantity_onhand,
+nullif(xxen_inv_sd.get_inv_qty(wro.inventory_item_id,wro.organization_id,'AVAILABLE',wro.supply_subinventory),0) subinv_quantity_available,
+nullif(xxen_inv_sd.get_inv_qty(wro.inventory_item_id,wro.organization_id,'ONHAND',wro.supply_subinventory),0) subinv_quantity_onhand,
 --
 wro.date_required,
 xxen_util.meaning(wro.wip_supply_type,'WIP_SUPPLY',700) supply_type,

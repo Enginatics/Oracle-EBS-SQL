@@ -8,7 +8,6 @@
 -- Description: Based on Oracle standard Period Close Exceptions Report
 -- Source: Period Close Exceptions Report (XML)
 -- Short Name: APXPCER
--- DB package: apperiodclosepkg
 -- Excel Example Output: https://www.enginatics.com/example/ap-period-close-exceptions/
 -- Library Link: https://www.enginatics.com/reports/ap-period-close-exceptions/
 -- Run Report: https://demo.enginatics.com/

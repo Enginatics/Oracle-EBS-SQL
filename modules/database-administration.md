@@ -1,8 +1,8 @@
 ---
 layout: default
-last_modified_at: 2026-11-16
-title: 'Oracle EBS Database Administration Reports | 73 SQL reports'
-description: '73 free Oracle E-Business Suite Database Administration SQL reports for Excel: DBA ASM Disk Groups, DBA AWR Active Session History, DBA AWR Blocking…'
+last_modified_at: 2026-12-07
+title: 'Oracle EBS Database Administration Reports | 75 SQL reports'
+description: '75 free Oracle E-Business Suite Database Administration SQL reports for Excel: DBA ASM Disk Groups, DBA AWR Active Session History, DBA AWR Active Session…'
 keywords: 'Oracle EBS Database Administration reports, Oracle Database Administration SQL, Oracle E-Business Suite, Blitz Report, dba_hist_snapshot, dba_objects, v$parameter, dual, gv$sqlarea'
 permalink: /modules/database-administration/
 module: 'Database Administration'
@@ -11,7 +11,7 @@ module_page: true
 
 # Oracle EBS Database Administration Reports
 
-73 ready-to-run SQL reports for **Oracle E-Business Suite Database Administration**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Database Administration tables in these reports are `dba_hist_snapshot`, `dba_objects`, `v$parameter`, `dual`, `gv$sqlarea`, `obj$`.
+75 ready-to-run SQL reports for **Oracle E-Business Suite Database Administration**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Database Administration tables in these reports are `dba_hist_snapshot`, `dba_objects`, `v$parameter`, `dual`, `gv$sqlarea`, `obj$`.
 
 > **Run any of these reports in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=module-database-administration) – your first 30 reports are free.
 
@@ -21,6 +21,7 @@ module_page: true
 |---|---|
 | [DBA ASM Disk Groups](/DBA%20ASM%20Disk%20Groups/) | Automatic Storage Management disk groups used by the database, with their redundancy, total and free space. All sizes are shown in MB. Usable File Mb is the… |
 | [DBA AWR Active Session History](/DBA%20AWR%20Active%20Session%20History/) | Active session history from the automatic workload repository |
+| [DBA AWR Active Session History (ORA-600 workaround)](/DBA%20AWR%20Active%20Session%20History%20%28ORA-600%20workaround%29/) | Copy of DBA AWR Active Session History for databases on which the original fails with ORA-00600 [kkdlGetBaseUser2:authIdType]. The error is raised when Blitz… |
 | [DBA AWR Blocking Session Summary](/DBA%20AWR%20Blocking%20Session%20Summary/) | Summary of blocked and blocking sessions based on the active session history from the AWR. The link to blocking sessions is deliberately nonunique without… |
 | [DBA AWR CPU Load (active session history)](/DBA%20AWR%20CPU%20Load%20%28active%20session%20history%29/) | Aggregates active sessions by snapshot time to identify times with high CPU load over a specific 'CPU Sessions From' threshold value. |
 | [DBA AWR CPU vs Wait Time Summary](/DBA%20AWR%20CPU%20vs%20Wait%20Time%20Summary/) | Summary of database CPU vs. wait times and average active sessions for a specified time frame To see data in this report based on dbahistsystimemodel, set the… |
@@ -30,6 +31,7 @@ module_page: true
 | [DBA AWR PGA History](/DBA%20AWR%20PGA%20History/) | History of database PGA size and other statistics from v$pgastat in megabytes |
 | [DBA AWR SQL Execution Plan History](/DBA%20AWR%20SQL%20Execution%20Plan%20History/) | Execution plan history for a particular SQL id from the automatic workload repository |
 | [DBA AWR SQL Performance Summary](/DBA%20AWR%20SQL%20Performance%20Summary/) | Database SQL performance summary from the Automatic Workload Repository (AWR) tables to give an overview of top SQL load and performance issues. The report… |
+| [DBA AWR SQL Performance Summary (ORA-600 workaround)](/DBA%20AWR%20SQL%20Performance%20Summary%20%28ORA-600%20workaround%29/) | Copy of DBA AWR SQL Performance Summary for databases on which the original fails with ORA-00600 [kkdlGetBaseUser2:authIdType]. The error is raised when Blitz… |
 | [DBA AWR Settings](/DBA%20AWR%20Settings/) | Automatic workload repository settings such as retention period, snapshot interval and number of top SQLs to capture (from table underlying the view… |
 | [DBA AWR System Metrics Summary](/DBA%20AWR%20System%20Metrics%20Summary/) | Historic system statistics from the automated workload repository showing CPU load, wait time percentage, logical (buffer/RAM) and physical read and write IO… |
 | [DBA AWR System Time Percentages](/DBA%20AWR%20System%20Time%20Percentages/) | Historic system time model values from the automated workload repository showing a breakdown of how much percent of the database time was spent e.g. on… |

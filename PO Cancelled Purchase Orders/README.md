@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-07
 title: 'PO Cancelled Purchase Orders | Oracle EBS SQL Report'
 description: 'Application: Purchasing Source: Cancelled Purchase Orders Report (XML) Short Name: POXPOCANXML DB package: POPOXPOCANXMLPPKG Purchasing document security…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Purchasing, Enginatics, Cancelled, Purchase, Orders, po_headers_all, po_action_history, po_vendors'
@@ -22,7 +22,7 @@ Source: Cancelled Purchase Orders Report (XML)
 Short Name: POXPOCAN_XML
 DB package: PO_POXPOCAN_XMLP_PKG
 
-Purchasing document security (Setup > Purchasing > Document Types) applies to the listed purchase orders and releases, so users see the documents the Purchase Order Summary form shows them. Profile Blitz Report Disable PO Document Security switches it off.
+Purchasing document security (Setup > Purchasing > Document Types) applies to the listed purchase orders and releases, so users see the documents the Purchase Order Summary form shows them. Profile Blitz Report Disable PO Document Security switches it off. It needs a Blitz Report version of 13-Nov-2026 or later.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=po-cancelled-purchase-orders) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

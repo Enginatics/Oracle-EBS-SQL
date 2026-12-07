@@ -14,7 +14,7 @@
 -- Customer: a customer the recipe is used for.
 -- Org Operation: the activity factor of an operation activity in an organization.
 -- Org Resource: the usage, process quantity, capacities and process parameters of an operation resource in an organization.
--- Each template shows the columns of one row type.
+-- Sub Organization Code is required on Process Loss, Org Operation and Org Resource rows. Each template shows the columns of one row type.
 -- Excel Example Output: https://www.enginatics.com/example/opm-recipe-upload/
 -- Library Link: https://www.enginatics.com/reports/opm-recipe-upload/
 -- Run Report: https://demo.enginatics.com/
@@ -162,7 +162,7 @@ mp.organization_code,
 grcv.recipe_no recipe,
 grcv.recipe_version,
 'Recipe' row_type,
-(select mp2.organization_code from mtl_parameters mp2 where mp2.organization_id=grcv.creation_organization_id) creation_organization_code,
+(select mp2.organization_code from mtl_parameters mp2 where grcv.creation_organization_id=mp2.organization_id) creation_organization_code,
 grcv.recipe_description,
 (select ffmb.formula_no from fm_form_mst_b ffmb where ffmb.formula_id=grcv.formula_id) formula,
 (select ffmb.formula_vers from fm_form_mst_b ffmb where ffmb.formula_id=grcv.formula_id) formula_version,
@@ -352,7 +352,7 @@ null ha_attribute28,
 null ha_attribute29,
 null ha_attribute30,
 xxen_util.meaning(grvr.recipe_use,'GMD_FORMULA_USE',552) validity_rule_use,
-(select mp2.organization_code from mtl_parameters mp2 where mp2.organization_id=grvr.organization_id) validity_organization_code,
+(select mp2.organization_code from mtl_parameters mp2 where grvr.organization_id=mp2.organization_id) validity_organization_code,
 (select msiv.concatenated_segments from mtl_system_items_vl msiv where msiv.inventory_item_id=grvr.inventory_item_id and msiv.organization_id=grcv.owner_organization_id) product,
 grvr.revision vr_revision,
 grvr.preference,
@@ -584,8 +584,8 @@ gmd_recipe_routing_steps grrs,
 mtl_parameters mp
 where
 frd.routing_id=grcv.routing_id and
-grrs.recipe_id(+)=grcv.recipe_id and
-grrs.routingstep_id(+)=frd.routingstep_id and
+grcv.recipe_id=grrs.recipe_id(+) and
+frd.routingstep_id=grrs.routingstep_id(+) and
 grcv.owner_organization_id=mp.organization_id and
 grcv.delete_mark=0 and
 grcv.owner_organization_id in (select xroa.id from xxen_report_org_access xroa where xroa.access_type='INV') and
@@ -842,7 +842,7 @@ null material_item,
 null minimum_transfer_quantity,
 null minimum_delay,
 null maximum_delay,
-grpl.orgn_code sub_organization_code,
+(select mp2.organization_code from mtl_parameters mp2 where grpl.organization_id=mp2.organization_id) sub_organization_code,
 grpl.process_loss,
 grpl.fixed_process_loss pl_fixed_process_loss,
 grpl.fixed_process_loss_uom pl_fixed_process_loss_uom,
@@ -1130,7 +1130,7 @@ null material_item,
 null minimum_transfer_quantity,
 null minimum_delay,
 null maximum_delay,
-groa.orgn_code sub_organization_code,
+(select mp2.organization_code from mtl_parameters mp2 where groa.organization_id=mp2.organization_id) sub_organization_code,
 null process_loss,
 null pl_fixed_process_loss,
 null pl_fixed_process_loss_uom,
@@ -1278,7 +1278,7 @@ null material_item,
 null minimum_transfer_quantity,
 null minimum_delay,
 null maximum_delay,
-gror.orgn_code sub_organization_code,
+(select mp2.organization_code from mtl_parameters mp2 where gror.organization_id=mp2.organization_id) sub_organization_code,
 null process_loss,
 null pl_fixed_process_loss,
 null pl_fixed_process_loss_uom,

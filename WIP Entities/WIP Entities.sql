@@ -5,8 +5,11 @@
 /*                                                                       */
 /*************************************************************************/
 -- Report Name: WIP Entities
--- Description: Detail WIP report that lists job, type, status, planner, item, item description, planning method, pegging type, entity, job Description, WIP resource transaction account distributions, project number, task, source code, source line item,Sales Order,Sales Order Line, WIP type, class code, scheduling dates, quantities, department, resource and organization.
+-- Description: Detail WIP report that lists job, type, status, planner, item, item description, item status, planning method, pegging type, entity, job Description, WIP resource transaction account distributions, project number, task, source code, source line item,Sales Order,Sales Order Line, WIP type, class code, scheduling dates, quantities, department, resource and organization.
 -- Show Resources lists every resource requirement of an operation instead of its first resource only. Required units are the usage rate times the job start quantity less the operation's cumulative scrap for item basis, and the usage rate for lot basis. Remaining units are required less applied units, negative where more was charged than required. Operation quantities are shown on the first resource row of each operation only, so they can be summed.
+-- Item Catalog adds a column for each descriptive element of the selected item catalogs, showing the element value of the job's assembly.
+-- Item Cost is the cost of the job's assembly in the organization's cost organization, for the cost type of its primary costing method.
+-- Show Operations set to No lists one row per job without operations, departments, standard operations and resources; Op. with Qty in Progress only and Show Resources then have no effect.
 -- Excel Example Output: https://www.enginatics.com/example/wip-entities/
 -- Library Link: https://www.enginatics.com/reports/wip-entities/
 -- Run Report: https://demo.enginatics.com/
@@ -22,7 +25,10 @@ wsg.schedule_group_name schedule_group,
 msiv.concatenated_segments item,
 msiv.description item_description,
 &category_columns
+&item_catalog_columns
 xxen_util.meaning(msiv.item_type,'ITEM_TYPE',3) user_item_type,
+(select misv.inventory_item_status_code_tl from mtl_item_status_vl misv where msiv.inventory_item_status_code=misv.inventory_item_status_code) item_status,
+(select cic.item_cost from cst_item_costs cic where we.primary_item_id=cic.inventory_item_id and mp.cost_organization_id=cic.organization_id and mp.primary_cost_method=cic.cost_type_id) item_cost,
 xxen_util.meaning(msiv.mrp_planning_code,'MRP_PLANNING_CODE',700) planning_method,
 xxen_util.meaning(msiv.end_assembly_pegging_flag,'ASSEMBLY_PEGGING_CODE',0) pegging,
 we.description entity_description,
@@ -43,6 +49,7 @@ xxen_util.client_time(wdj.scheduled_completion_date) scheduled_completion_date,
 xxen_util.client_time(wdj.date_released) released_date,
 xxen_util.client_time(wdj.date_completed) completed_date,
 xxen_util.client_time(wdj.date_closed) closed_date,
+xxen_util.client_time(wdj.last_update_date) last_update_date,
 decode(row_number() over (partition by we.wip_entity_id order by wo.operation_seq_num, wor.resource_seq_num),1,wdj.start_quantity) start_quantity,
 decode(row_number() over (partition by we.wip_entity_id order by wo.operation_seq_num, wor.resource_seq_num),1,nullif(wdj.quantity_scrapped,0)) quantity_scrapped,
 decode(row_number() over (partition by we.wip_entity_id order by wo.operation_seq_num, wor.resource_seq_num),1,nullif(wdj.quantity_completed,0)) quantity_completed,
@@ -107,6 +114,7 @@ wo.last_updated_by
 from
 wip_operations wo
 where
+nvl(:show_operations,'Y')='Y' and
 2=2
 ) wo,
 bom_departments bd,
@@ -147,6 +155,7 @@ wo.operation_seq_num=wor.operation_seq_num(+) and
 wor.resource_id=br.resource_id(+) and 
 wdj.source_line_id=oola.line_id(+) and
 oola.header_id=ooha.header_id(+) 
+/*&item_catalog_list*/
 order by
 mp.organization_code,
 we.creation_date desc,

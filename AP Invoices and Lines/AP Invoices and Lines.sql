@@ -334,7 +334,7 @@ decode(ap_inv.first_invoice,'Y',(select ap_invoices_utility_pkg.get_freight_tota
 decode(ap_inv.first_invoice,'Y',(select ap_invoices_utility_pkg.get_misc_total(ap_inv.invoice_id, ap_inv.org_id) from dual)) miscellaneous_total_
 from
 (
-select
+select /*+ push_pred(il_tax) */
 gl.name ledger,
 haouv.name operating_unit,
 nvl(aps.vendor_name,hp.party_name) supplier,

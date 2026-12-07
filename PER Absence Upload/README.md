@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-10-26
+last_modified_at: 2026-12-07
 title: 'PER Absence Upload | Oracle EBS SQL Report'
 description: 'Upload to create, update and delete person absences as in the Absence Detail window: absence type and reason, notification, projected and actual dates and…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, R12 only, Upload, PER, Absence, per_abs_attendance_reasons, per_all_people_f, per_absence_attendances'
@@ -32,7 +32,7 @@ Upload Mode, Business Group, Employee Number, Absence Type, Start Date From, Sta
 [Enginatics](https://www.enginatics.com/library/?pg=1&category%5B%5D=Enginatics&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=per-absence-upload), [R12 only](https://www.enginatics.com/library/?pg=1&category%5B%5D=R12%20only&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=per-absence-upload), [Upload](https://www.enginatics.com/library/?pg=1&category%5B%5D=Upload&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=per-absence-upload)
 
 ## Related Reports
-[PER Employee Absences](/PER%20Employee%20Absences/ "PER Employee Absences Oracle EBS SQL Report"), [PER Person Upload](/PER%20Person%20Upload/ "PER Person Upload Oracle EBS SQL Report"), [PAY Employee Payroll History](/PAY%20Employee%20Payroll%20History/ "PAY Employee Payroll History Oracle EBS SQL Report")
+[PER Employee Absences](/PER%20Employee%20Absences/ "PER Employee Absences Oracle EBS SQL Report"), [PER Absences](/PER%20Absences/ "PER Absences Oracle EBS SQL Report"), [PER Person Upload](/PER%20Person%20Upload/ "PER Person Upload Oracle EBS SQL Report"), [PAY Employee Payroll History](/PAY%20Employee%20Payroll%20History/ "PAY Employee Payroll History Oracle EBS SQL Report")
 
 ## Running This SQL Without Blitz Report
 The [SQL source](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/PER%20Absence%20Upload/PER%20Absence%20Upload.sql) can be run in any SQL client. Some Oracle EBS SQL reports in this library use functions from the utility package [xxen_util](https://www.enginatics.com/xxen_util/true?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=per-absence-upload) – install it first. Blitz Report™ adds parameters, Excel output with pivots, scheduling and security on top.

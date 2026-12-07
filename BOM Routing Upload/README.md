@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-07
 title: 'BOM Routing Upload | Oracle EBS SQL Report'
 description: 'Creates and updates manufacturing or, with Assembly Type Engineering, engineering routings - standard, flow and lot based (network) routings - through the…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, Upload, BOM, Routing, mtl_item_locations_kfv, mtl_system_items_vl, bom_operational_routings'
@@ -23,6 +23,8 @@ Set Delete Routing, Delete Revision, Delete Operation, Delete Resource or Delete
 Common Routing Item assigns a common routing to a routing that has no operations of its own; the Common Routing Assignments template downloads and uploads these assignments.
 
 With End Date Matching Op Seq? set to Yes, creating an operation end-dates the active operation with the same sequence number.
+
+The attachment columns attach a file, a short text or a web page to the operation of the row, or to the routing on a row without an operation, unless it already has the same one. They are in the All Columns excluding DFFs template and in the (with attachment) variant of the Standard, Flow, Lot Based and Routing Headers Only templates. Enter the Attachment Category, the Attachment Type and, in Attachment Content, the text, the web address or the file; for a file, click Upload Attachments before uploading. Existing attachments are not downloaded.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=bom-routing-upload) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

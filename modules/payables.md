@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-07
 title: 'Oracle EBS Payables Reports | 31 SQL reports'
 description: '31 free Oracle E-Business Suite Payables SQL reports for Excel: AP 1099 Payments, AP Accounted Invoice Aging, AP Cash Requirement, AP Distribution Set…'
 keywords: 'Oracle EBS Payables reports, Oracle Payables SQL, Oracle E-Business Suite, Blitz Report, ap_invoices_all, gl_ledgers, ap_suppliers, ap_supplier_sites_all, ap_invoice_payments_all'
@@ -31,7 +31,7 @@ module_page: true
 | [AP Invoice Payments](/AP%20Invoice%20Payments/) | Supplier invoice payment details. There can be multiple payments per invoice and one document/check can be used to pay different payments and invoices. To… |
 | [AP Invoice Payments 11g](/AP%20Invoice%20Payments%2011g/) | 11g-compatible version of AP Invoice Payments. Supplier invoice payment details. There can be multiple payments per invoice and one document/check can be used… |
 | [AP Invoice and Payment Audit by Voucher Number](/AP%20Invoice%20and%20Payment%20Audit%20by%20Voucher%20Number/) | Lists every voucher number of the Payables invoice and payment document sequences with its status: Entered, Deleted (the number was issued, but the invoice or… |
-| [AP Invoice on Hold](/AP%20Invoice%20on%20Hold/) | Based on Oracle standard Invoice on Hold report Source: Invoice on Hold Report (XML) Short Name: APXINROHXML When India Localization is installed, the… |
+| [AP Invoice on Hold](/AP%20Invoice%20on%20Hold/) | Based on Oracle standard Invoice on Hold report Source: Invoice on Hold Report (XML) Short Name: APXINROHXML For holds on a purchase order shipment, such as… |
 | [AP Invoices and Lines](/AP%20Invoices%20and%20Lines/) | Detail Invoice Aging report with line item details and amounts Parameter explanation: - Invoice on Hold (LOV: Yes/No) Default Value = Null (Hold Status not… |
 | [AP Invoices and Lines 11i](/AP%20Invoices%20and%20Lines%2011i/) | Detail Invoice Aging report with line item details and amounts. The Approval Status column and parameter show and filter the status of the invoice in the… |
 | [AP Invoices with PO, Intercompany and SLA Details](/AP%20Invoices%20with%20PO-%20Intercompany%20and%20SLA%20Details/) | AP Invoices with PO, Intercompany and SLA Details When India Localization is installed, the following GST columns are also included: GST Registration No, GST… |
@@ -39,7 +39,7 @@ module_page: true
 | [AP Negative Supplier Balance](/AP%20Negative%20Supplier%20Balance/) | Application: Payables Source: Accounts Payable Negative Supplier Balance Short Name: APXNVBAL DB package: XLATBAPREPORTPVT |
 | [AP Open Balances Revaluation](/AP%20Open%20Balances%20Revaluation/) | Description: AP Open Balances Revaluation Report This report is in the same format as the AP Open Balances Revaluation Report which is no longer supported and… |
 | [AP Open Items Revaluation](/AP%20Open%20Items%20Revaluation/) | Imported from BI Publisher Description: Open Items Revaluation Report Application: Payables Source: Open Items Revaluation Report (XML) Short Name: APOPITRN DB… |
-| [AP Period Close Exceptions](/AP%20Period%20Close%20Exceptions/) | Based on Oracle standard Period Close Exceptions Report Source: Period Close Exceptions Report (XML) Short Name: APXPCER DB package: apperiodclosepkg |
+| [AP Period Close Exceptions](/AP%20Period%20Close%20Exceptions/) | Based on Oracle standard Period Close Exceptions Report Source: Period Close Exceptions Report (XML) Short Name: APXPCER |
 | [AP Posted Invoice Register](/AP%20Posted%20Invoice%20Register/) | Application: Payables Description: Payables Posted Invoice Register This report provides equivalent functionality to the Oracle standard Payables Posted… |
 | [AP Posted Payment Register](/AP%20Posted%20Payment%20Register/) | Application: Payables Description: Payables Posted Payment Register This report provides equivalent functionality to the Oracle standard Payables Posted… |
 | [AP Prepayments Status](/AP%20Prepayments%20Status/) | Prepayments with an unapplied amount and the open, that is unpaid or partially paid, invoices, credit and debit memos of the suppliers holding such a… |

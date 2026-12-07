@@ -14,6 +14,7 @@
 -- The functionality supports the creation and update of Alternate Bills.
 -- The functionality does not support the creation and update of Common Bills.
 -- Parameter Assembly Type selects manufacturing or engineering bills. Engineering bills accept engineering items as assembly and as components.
+-- The template BOM Upload Template (with attachment) adds the attachment columns, which attach a file, a short text or a web page to the bill, unless it already has the same one. Enter the Attachment Category, the Attachment Type and, in Attachment Content, the text, the web address or the file; for a file, click Upload Attachments before uploading. Existing attachments are not downloaded.
 -- Excel Example Output: https://www.enginatics.com/example/bom-bill-of-materials-upload/
 -- Library Link: https://www.enginatics.com/reports/bom-bill-of-materials-upload/
 -- Run Report: https://demo.enginatics.com/
@@ -454,6 +455,12 @@ select /*+ push_pred(bom_subst) */
  bom_subst.substitute_component_id,
  :p_assembly_type assembly_type,
  to_char(null) row_id,
+ null attachment_category_,
+ null attachment_title_,
+ null attachment_description_,
+ null attachment_type_,
+ null attachment_content_,
+ null attachment_file_id_,
  to_number(null) upload_row
 from
  bom,

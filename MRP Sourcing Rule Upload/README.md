@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-02
+last_modified_at: 2026-12-07
 title: 'MRP Sourcing Rule Upload | Oracle EBS SQL Report'
 description: 'MRP Sourcing Rule Upload ======================== - Upload new Sourcing Rules and Bills of Distribution - Download, update and delete existing Sourcing…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, Upload, MRP, Sourcing, Rule, mrp_sourcing_rules, mtl_parameters, mrp_sr_receipt_org_v'

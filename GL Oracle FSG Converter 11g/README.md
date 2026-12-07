@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-10-16
+last_modified_at: 2026-12-07
 title: 'GL Oracle FSG Converter 11g | Oracle EBS SQL Report'
 description: 'This report is used by the GL Financial Statement and Drilldown report, to migrate financial statement reports from Oracle FSG. The GL Oracle FSG…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, General Ledger, Enginatics, Oracle, FSG, Converter, 11g, rg_report_calculations, rg_reports_v, rg_report_axes_v'
@@ -29,7 +29,7 @@ For a quick demonstration of GL Financial Statement and Drilldown (FSG), refer t
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=gl-oracle-fsg-converter-11g) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 
 ## Report Parameters
-Report Name, Ledger
+Ledger, Report Name
 
 ## Oracle EBS Tables Used
 [rg_report_calculations](https://www.enginatics.com/library/?pg=1&find=rg_report_calculations&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=gl-oracle-fsg-converter-11g), [rg_reports_v](https://www.enginatics.com/library/?pg=1&find=rg_reports_v&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=gl-oracle-fsg-converter-11g), [rg_report_axes_v](https://www.enginatics.com/library/?pg=1&find=rg_report_axes_v&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=gl-oracle-fsg-converter-11g), [rg_report_axis_contents](https://www.enginatics.com/library/?pg=1&find=rg_report_axis_contents&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=gl-oracle-fsg-converter-11g), [rg_report_axis_sets_v](https://www.enginatics.com/library/?pg=1&find=rg_report_axis_sets_v&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=gl-oracle-fsg-converter-11g), [rg_report_content_overrides](https://www.enginatics.com/library/?pg=1&find=rg_report_content_overrides&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=gl-oracle-fsg-converter-11g)

@@ -1,9 +1,9 @@
 ---
 layout: default
-last_modified_at: 2026-10-16
-title: 'Oracle EBS Human Resources Reports | 15 SQL reports'
-description: '15 free Oracle E-Business Suite Human Resources SQL reports for Excel: PER Employee Absences, PER Employee Assignments, PER Employee Contacts and…'
-keywords: 'Oracle EBS Human Resources reports, Oracle Human Resources SQL, Oracle E-Business Suite, Blitz Report, per_all_assignments_f, hr_all_organization_units_vl, hr_locations_all, per_all_people_f, per_jobs_vl'
+last_modified_at: 2026-12-07
+title: 'Oracle EBS Human Resources Reports | 19 SQL reports'
+description: '19 free Oracle E-Business Suite Human Resources SQL reports for Excel: PER Absences, PER Accrual Balances, PER Assignment History, PER Employee Absences…'
+keywords: 'Oracle EBS Human Resources reports, Oracle Human Resources SQL, Oracle E-Business Suite, Blitz Report, per_all_assignments_f, hr_all_organization_units_vl, per_all_people_f, per_jobs_vl, per_grades_vl'
 permalink: /modules/human-resources/
 module: 'Human Resources'
 module_page: true
@@ -11,7 +11,7 @@ module_page: true
 
 # Oracle EBS Human Resources Reports
 
-15 ready-to-run SQL reports for **Oracle E-Business Suite Human Resources**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Human Resources tables in these reports are `per_all_assignments_f`, `hr_all_organization_units_vl`, `hr_locations_all`, `per_all_people_f`, `per_jobs_vl`, `per_grades_vl`.
+19 ready-to-run SQL reports for **Oracle E-Business Suite Human Resources**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Human Resources tables in these reports are `per_all_assignments_f`, `hr_all_organization_units_vl`, `per_all_people_f`, `per_jobs_vl`, `per_grades_vl`, `hr_locations_all`.
 
 > **Run any of these reports in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=module-human-resources) – your first 30 reports are free.
 
@@ -19,6 +19,9 @@ module_page: true
 
 | Report | Description |
 |---|---|
+| [PER Absences](/PER%20Absences/) | Absences that overlap the reporting period, one row per absence. An absence without an actual start date is listed by its projected dates, and an absence… |
+| [PER Accrual Balances](/PER%20Accrual%20Balances/) | Leave balances of the employees enrolled in an accrual plan at the Effective Date, one row per assignment and plan. The figures are those of Oracle's accrual… |
+| [PER Assignment History](/PER%20Assignment%20History/) | Changes of employee and contingent worker assignments within the change date range. One row per date-tracked assignment record that differs from the record… |
 | [PER Employee Absences](/PER%20Employee%20Absences/) | Employee absence and attendance records showing absence type, category, dates, duration in days and hours, reason, authorizing person, replacement person, and… |
 | [PER Employee Assignments](/PER%20Employee%20Assignments/) | Master data report showing the employee demographic information including name, gender SSN, birthdate, age, nationality, effective start date, and additional… |
 | [PER Employee Contacts and Dependents](/PER%20Employee%20Contacts%20and%20Dependents/) | Employee contact relationships including dependents, beneficiaries, and emergency contacts. Shows contact person details (name, phone, email, address)… |
@@ -32,6 +35,7 @@ module_page: true
 | [PER Organization Hierarchy](/PER%20Organization%20Hierarchy/) | Master data report showing hierarchical list of human resource organization structures including subordinate orgs. |
 | [PER Organizations](/PER%20Organizations/) | Master data report showing organizations, classifications, address details and additional information attributes. |
 | [PER Position Hierarchy](/PER%20Position%20Hierarchy/) | Position hierarchy showing the reporting structure of positions with hierarchy level, organization, job, grade, location, budgeted vs actual headcount, vacancy… |
+| [PER Salary History](/PER%20Salary%20History/) | Salary proposals of employee assignments, each with the proposal before it. One row per salary proposal. With Latest Salary Only, the report lists one row per… |
 | [PER Security Profiles](/PER%20Security%20Profiles/) | Security profiles and operating units that they give access to. |
 | [PER Terminations and Separations](/PER%20Terminations%20and%20Separations/) | Terminated employees within a specified date range, showing termination date, leaving reason, length of service, last organization, job, position, grade, and… |
 

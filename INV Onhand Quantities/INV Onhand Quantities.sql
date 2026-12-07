@@ -6,7 +6,9 @@
 /*************************************************************************/
 -- Report Name: INV Onhand Quantities
 -- Description: Detail report inventory item quantities by org, sub inventory, location, unit of measure, quantity on hand, quantity reserved, quantity unpacked, lot number, lot expiration, planning information, serial control, availability type, date received, list price, min / max and safety stock.
+-- Planner and Planner Description show the item planner code and its description from the item planning attributes.
 -- Show Serial Numbers adds one row per serial number resident in the on-hand location; the quantity and value columns are those of the location and repeat on every serial row.
+-- Include Empty Locators also lists the empty locators that are enabled and in an active subinventory where locator control is on at organization, subinventory or item level: one row per locator with zero quantity and the item columns blank. It applies to the Organization Code, Subinventory and Nettable only selections, lists no empty locators when an Item is entered, and is ignored by the dashboard templates.
 -- Excel Example Output: https://www.enginatics.com/example/inv-onhand-quantities/
 -- Library Link: https://www.enginatics.com/reports/inv-onhand-quantities/
 -- Run Report: https://demo.enginatics.com/
@@ -24,6 +26,7 @@ when x.aging_days<=365 then '5. 181-365 Days'
 when x.aging_days>365 then '6. Over 365 Days'
 end "Aging Band",
 case
+&empty_guard
 when :p_show_trx_hist is null then null
 when nvl(x.stock_out_3m,0)<>0 then '1. Under 3 Months'
 when nvl(x.stock_out_6m,0)<>0 then '2. 3-6 Months'
@@ -33,6 +36,7 @@ when nvl(x.stock_out_36m,0)<>0 then '5. 24-36 Months'
 else '6. No Issues in 36 Months'
 end "Last Issue Band",
 case
+&empty_guard
 when nvl(x.min_minmax_quantity,0)=0 and nvl(x.max_minmax_quantity,0)=0 then '4. No Min-Max Defined'
 when x.on_hand_org_sum<x.min_minmax_quantity then '1. Below Min'
 when x.max_minmax_quantity>0 and x.on_hand_org_sum>x.max_minmax_quantity then '3. Above Max'
@@ -54,6 +58,8 @@ msiv.description item_description,
 to_char(msiv.creation_date,'DD-Mon-YYYY HH24:MI:SS') item_creation_date,
 xxen_util.meaning(msiv.item_type,'ITEM_TYPE',3) user_item_type,
 (select misv.inventory_item_status_code_tl from mtl_item_status_vl misv where msiv.inventory_item_status_code=misv.inventory_item_status_code) item_status,
+msiv.planner_code planner,
+(select mpl.description from mtl_planners mpl where msiv.planner_code=mpl.planner_code and msiv.organization_id=mpl.organization_id) planner_description,
 xxen_util.meaning(msiv.wip_supply_type,'WIP_SUPPLY',700) wip_supply_type,
 (
 select listagg(mac.abc_class_name, ',') within group (order by mac.abc_class_name)
@@ -323,13 +329,15 @@ nvl(moqd.planning_tp_type,-1)=nvl(mmt.planning_tp_type(+),-1) and
 nvl(moqd.planning_organization_id,-1)=nvl(mmt.planning_organization_id(+),-1) and
 moqd.organization_id=cic.organization_id(+)and
 moqd.inventory_item_id=cic.inventory_item_id(+)
+&empty_arm
 ) x
 &serial_from
 where
 4=4
 order by
 x.organization_code,
+&empty_rank
 x.on_hand_sum desc,
 x.item,
-x.on_hand desc
+x.on_hand desc&empty_order
 &serial_order

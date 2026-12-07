@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-07
 title: 'PO Purchasing Document Upload | Oracle EBS SQL Report'
 description: 'Upload to create and update purchase documents The buyer of an existing standard purchase order can be changed. An approved order then requires…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, Upload, Purchasing, Document, po_document_types_all_vl, hr_all_organization_units_vl, po_lines_all'
@@ -21,6 +21,8 @@ The buyer of an existing standard purchase order can be changed. An approved ord
 Cancel Line removes a standard purchase order line as the purchase order form does: a line that was never approved and has no reserved funds is deleted, any other line is cancelled. Cancelled lines are downloaded with Cancel Line Yes and cannot be changed.
 
 The item of an existing standard purchase order line cannot be changed. A changed item creates a new line with the row's values at the next free line number, and once the new line is imported the old line is deleted or cancelled by the same rule. Change the item on every row of the line.
+
+A changed quotation line is imported again with all its price breaks, which get new ids. A row is rejected when the import would reject one of the line's existing price breaks, which it would otherwise delete.
 
 India Localization
 With Oracle Financials for India installed, the India Tax Category and HSN or SAC Code of a standard purchase order shipment are changed as in the India tax details form. A new purchase order takes them after the import, so it is imported with Approval Status INCOMPLETE and approved afterwards; an existing one only while it is not approved.

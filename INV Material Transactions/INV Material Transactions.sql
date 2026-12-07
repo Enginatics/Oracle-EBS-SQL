@@ -23,6 +23,7 @@ msiv.description item_desc,
 &category_columns
 xxen_util.meaning(msiv.item_type,'ITEM_TYPE',3) user_item_type,
 misv.inventory_item_status_code_tl item_status,
+msiv.planner_code,
 xxen_util.meaning(msiv.wip_supply_type,'WIP_SUPPLY',700) wip_supply_type,
 nvl(mtln.transaction_quantity,mmt.transaction_quantity) transaction_quantity,
 mmt.transaction_uom,
@@ -32,6 +33,13 @@ nvl(mtln.secondary_transaction_quantity,mmt.secondary_transaction_quantity) seco
 mmt.secondary_uom_code secondary_uom,
 mmt.actual_cost,
 mmt.actual_cost*abs(nvl(mtln.primary_quantity,mmt.primary_quantity)) transaction_value,
+cic.cost_type,
+cic.item_cost,
+cic.material_cost,
+cic.material_overhead_cost,
+cic.outside_processing_cost,
+cic.resource_cost,
+cic.overhead_cost,
 mmt.subinventory_code subinventory,
 coalesce(inv_project.get_locator(mmt.locator_id,mmt.organization_id),(select milk.concatenated_segments from mtl_item_locations_kfv milk where mmt.locator_id=milk.inventory_location_id and mmt.organization_id=milk.organization_id)) locator,
 decode(inv_check_product_install.check_cse_install,'Y',nvl(hl.clli_code,substr(hl.city,1,10)||substr(hl.location_id,1,10)),substr(hl.city,1,10)||substr(hl.location_id,1,10)) location,
@@ -57,6 +65,8 @@ when mmt.transaction_source_type_id=7 then prha.segment1 --Requisition
 when mmt.transaction_source_type_id=5 then we.wip_entity_name --WIP Job or Schedule
 when mmt.transaction_source_type_id=4 then mtrh.request_number --Move Order
 end source,
+wmt.fm_operation_seq_num from_operation,
+wmt.to_operation_seq_num to_operation,
 aps.vendor_name,
 aps.segment1 vendor_number,
 mtt.transaction_type_name transaction_type,
@@ -92,6 +102,27 @@ mtl_transaction_types mtt,
 mtl_txn_source_types mtst,
 mtl_system_items_vl msiv,
 mtl_item_status_vl misv,
+wip_move_transactions wmt,
+(
+select
+mp.organization_id,
+cic.inventory_item_id,
+cct.cost_type,
+cic.item_cost,
+cic.material_cost,
+cic.material_overhead_cost,
+cic.outside_processing_cost,
+cic.resource_cost,
+cic.overhead_cost
+from
+mtl_parameters mp,
+cst_cost_types cct,
+cst_item_costs cic
+where
+cic.organization_id=mp.cost_organization_id and
+cic.cost_type_id=mp.primary_cost_method and
+cic.cost_type_id=cct.cost_type_id
+) cic,
 mtl_parameters mp2,
 hz_locations hl,
 mtl_parameters mp3,
@@ -129,6 +160,9 @@ mmt.transaction_source_type_id=mtst.transaction_source_type_id(+) and
 mmt.organization_id=msiv.organization_id(+) and
 mmt.inventory_item_id=msiv.inventory_item_id(+) and
 msiv.inventory_item_status_code=misv.inventory_item_status_code(+) and
+mmt.move_transaction_id=wmt.transaction_id(+) and
+mmt.organization_id=cic.organization_id(+) and
+mmt.inventory_item_id=cic.inventory_item_id(+) and
 mmt.transfer_organization_id=mp2.organization_id(+) and
 mmt.ship_to_location_id=hl.location_id(+) and
 mmt.owning_organization_id=mp3.organization_id(+) and

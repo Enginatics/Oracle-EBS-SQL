@@ -5,7 +5,7 @@
 /*                                                                       */
 /*************************************************************************/
 -- Report Name: DBA ORDS Configuration Validation
--- Description: Validates the Oracle REST Data Services (ORDS) configuration for Blitz Report webservices. Checks: ORDS schema enablement and URL mapping, REST module status, PL/SQL package validity, all 27 expected endpoint handlers and their ORDS template registrations, execute grants, URL-pattern privileges that intercept xxenwebservices calls and the OAuth client's role grants (catches HTTP 401 caused by pre-existing catch-all privileges), ORDS URL profile configuration with token endpoint validation, OAuth2 clientid/secret availability, and ORDS connection pool sessions. Use this report to diagnose ORDS connectivity issues including OAuth token 404 and 401 errors.
+-- Description: Validates the Oracle REST Data Services (ORDS) configuration for Blitz Report webservices. Checks: ORDS schema enablement and URL mapping, REST module status, PL/SQL package validity, all 27 expected endpoint handlers and their ORDS template registrations, execute grants, URL-pattern privileges that intercept xxenwebservices calls and the OAuth client's role grants (catches HTTP 401 caused by pre-existing catch-all privileges), ORDS URL profile configuration with token endpoint validation, OAuth2 clientid/secret availability, and whether the ORDS of the ORDS URL host holds database sessions. Use this report to diagnose ORDS connectivity issues including OAuth token 404 and 401 errors.
 -- Excel Example Output: https://www.enginatics.com/example/dba-ords-configuration-validation/
 -- Library Link: https://www.enginatics.com/reports/dba-ords-configuration-validation/
 -- Run Report: https://demo.enginatics.com/
@@ -358,14 +358,46 @@ union all
 select
 '7. Middleware',
 'ORDS Connection Pool',
-case when y.session_count>0 then 'Active ('||y.session_count||' sessions)' else 'Not Connected' end,
-'ORDS_PUBLIC_USER sessions in gv$session',
-case when y.session_count>0 then 'OK'
+case
+when y.session_count=0 then 'Not Connected'
+when y.url_host_session_count=0 then 'Not connected from '||y.url_host
+else 'Active ('||y.url_host_session_count||' sessions)'
+end,
+case
+when y.session_count=0 then 'No ORDS_PUBLIC_USER sessions in gv$session'
+when y.url_host_session_count=0 then 'ORDS_PUBLIC_USER sessions come only from '||y.machines||', none from '||y.url_host||', the host of the ORDS URL. The ORDS serving Blitz Report is not running, unless the URL points to a load balancer or an alias of another host'
+else 'ORDS_PUBLIC_USER sessions in gv$session: '||y.machines
+end,
+case
 when xxen_webservices.connection_type<>'ORDS' then 'OK'
-else 'Error' end,
+when y.session_count=0 then 'Error'
+when y.url_host_session_count=0 then 'Warning'
+else 'OK'
+end,
 7
 from
-(select count(*) session_count from gv$session vs where vs.username='ORDS_PUBLIC_USER') y
+(
+select
+nvl(sum(x.session_count),0) session_count,
+nvl(sum(case when x.machine_host=u.url_host then x.session_count end),0) url_host_session_count,
+max(u.url_host) url_host,
+listagg(x.machine||' ('||x.session_count||decode(x.session_count,1,' session',' sessions')||', idle '||xxen_util.time(x.idle_seconds)||')',', ') within group (order by x.machine) machines
+from
+(select lower(regexp_substr(xxen_webservices.webservice_url,'//([^.:/]+)',1,1,null,1)) url_host from dual) u,
+(
+select
+gs.machine,
+count(*) session_count,
+min(gs.last_call_et) idle_seconds,
+lower(regexp_substr(regexp_substr(gs.machine,'[^\]+$'),'^[^.]+')) machine_host
+from
+gv$session gs
+where
+gs.username='ORDS_PUBLIC_USER'
+group by
+gs.machine
+) x
+) y
 ) x
 where
 1=1

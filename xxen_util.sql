@@ -698,9 +698,9 @@ function bcp47_language(p_language_code in varchar2) return varchar result_cache
 function geolocation(p_service_url in varchar2, p_ip_address in varchar2, p_path in varchar2, p_wallet_path in varchar2 default null) return varchar2 result_cache;
 
 /***********************************************************************************************/
-/*  Value of a parameter of the Blitz Report running in the current concurrent request, for PL/SQL in a before report trigger,  */
+/*  Value of a parameter of the Blitz Report run executing in the session, from a concurrent request or the Excel add-in, for PL/SQL the run calls,  */
 /*  for example xxen_util.parameter_value('Operating Unit'), with the English parameter name, or by bind name with p_parameter_bind.  */
-/*  Multiple values are returned as <multiple_values>A;B. Returns null outside a concurrent request.  */
+/*  Multiple values are returned as <multiple_values>A;B.  */
 /***********************************************************************************************/
 function parameter_value(p_parameter_name in varchar2 default null, p_parameter_bind in varchar2 default null) return varchar2;
 
@@ -1426,7 +1426,7 @@ begin
       if c.flex_value_set_name='PER_BUDGET_MEASUREMENT_TYPE' then
         l_additional_where_clause:='where lookup_type=''BUDGET_MEASUREMENT_TYPE''';
       else
-        l_additional_where_clause:=trim(c.additional_where_clause);
+        l_additional_where_clause:=ltrim(rtrim(c.additional_where_clause,' '||chr(9)||chr(10)||chr(13)),' '||chr(9)||chr(10)||chr(13));
       end if;
       if p_business_group_id is not null then
         l_additional_where_clause:=regexp_replace(l_additional_where_clause,':\$PROFILES\$\.per_business_group_id(:null)*',':p_business_group_id',1,0,'i');
@@ -3200,7 +3200,18 @@ begin
       set_optimizer_features(c_optimizer_features);
     end loop;
   end if;
-  dbms_sql.parse(l_cursor, p_sql, dbms_sql.native);
+  begin
+    dbms_sql.parse(l_cursor, p_sql, dbms_sql.native);
+  exception
+    when others then
+      if l_optimizer_features is null then
+        raise;
+      end if;
+      --sql valid at the session's level can fail at the older one, e.g. ORA-00979 for a scalar subquery correlated to group by columns
+      set_optimizer_features(l_optimizer_features);
+      l_optimizer_features:=null;
+      dbms_sql.parse(l_cursor, p_sql, dbms_sql.native);
+  end;
   if p_skip_binding is null then
     for c in (select xrrbv.parameter_type, xrrbv.bind from xxen_report_run_bind_values xrrbv where xrrbv.parameter_type like 'Date%' or xrrbv.parameter_type='Number') loop
       begin
@@ -4600,19 +4611,18 @@ end geolocation;
 
 
 function parameter_value(p_parameter_name in varchar2 default null, p_parameter_bind in varchar2 default null) return varchar2 is
+l_run_id number:=xxen_xdo.run_id;
 l_value varchar2(32767);
 begin
   for c in (
   select
   dbms_lob.substr(clob_substrb(xrrpv.value,4000,1)) value
   from
-  xxen_report_runs xrr,
   xxen_report_run_param_values xrrpv,
   xxen_report_parameters xrp,
   xxen_report_parameters_tl xrpt
   where
-  xrr.request_id=fnd_global.conc_request_id and
-  xrr.run_id=xrrpv.run_id and
+  xrrpv.run_id=l_run_id and
   xrrpv.parameter_id=xrp.parameter_id and
   xrrpv.parameter_id=xrpt.parameter_id and
   xrpt.language='US' and

@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-07
 title: 'FA CIP Assets and Invoices | Oracle EBS SQL Report'
 description: 'CIP (Construction in Progress) and capitalized assets with invoice details. The Asset Type parameter defaults to both; clear it to include expensed and…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Assets, Enginatics, CIP, Invoices, fa_book_controls, gl_ledgers, fa_additions_b'

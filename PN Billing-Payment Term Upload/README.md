@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-02
+last_modified_at: 2026-12-07
 title: 'PN Billing/Payment Term Upload | Oracle EBS SQL Report'
 description: 'Create, update or copy the billing and payment terms of Property Manager leases. Lease Class selects revenue (billing) or expense (payment) leases, and…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, R12 only, Upload, Billing/Payment, Term, ap_suppliers, po_headers_all, ra_terms_vl'

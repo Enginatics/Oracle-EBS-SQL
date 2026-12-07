@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-16
+last_modified_at: 2026-12-07
 title: 'AR Customers and Sites | Oracle EBS SQL Report'
 description: 'Master data report of customer master data including address, sites, site uses, payment terms, Salesperson, price list and other profile information…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Receivables, Enginatics, R12 only, Customers, Sites, fnd_territories_vl, hz_role_responsibility, hz_cust_account_roles'

@@ -6,6 +6,7 @@
 /*************************************************************************/
 -- Report Name: AP Invoice Upload
 -- Description: Creates Payables invoices through Payables Open Interface Import. Rows with the same Operating Unit, Supplier, Supplier Site and Invoice Number form one invoice, and an error on any of its rows keeps the whole invoice out of the import.
+-- Entering a Project defaults Expenditure Organization to the project's carrying out organization, when that organization is set up for expenditures.
 -- To split a line across several distributions, enter it on several rows with the same Line Number and line details, each with its own Distribution Line Number, and either a Distribution Percent on every row, adding up to 100, or a Distribution Amount on every row, adding up to the Line Amount. A rounding difference goes to the largest distribution, as with distribution sets. The distributions are created after the import and before invoice validation, as the Invoices window enters them.
 -- Each row of a split line carries its own Distribution Account or its own project details. For a row with project details the Projects account generator derives the account, unless the row has a Distribution Account and profile PA: Allow Override of PA Distributions in AP/PO is Yes, as for a line that is not split. Project Quantity is the quantity of that distribution. The line keeps the project details only when all its rows share them.
 -- A line matched to a purchase order or receipt, using a Distribution Set or prorated cannot be split.
@@ -71,7 +72,6 @@ aia.payment_cross_rate,
 (select iprv.meaning from iby_payment_reasons_vl iprv where iprv.payment_reason_code = aia.payment_reason_code) payment_reason,
 aia.payment_reason_comments,
 (select flvv.meaning from fnd_lookup_values_vl flvv where flvv.lookup_type='PAY GROUP' and flvv.view_application_id = 201 and flvv.lookup_code = aia.pay_group_lookup_code) payment_group,
---apsa.payment_priority,  -- only applicable for payment request invoice type
 (select aag.name from ap_awt_groups aag where aag.group_id = aia.awt_group_id) invoice_awt_group,
 (select aag.name from ap_awt_groups aag where aag.group_id = aia.awt_group_id) payment_awt_group,
 --aia.ussgl_transaction_code, -- not imported by the Payables Import process
@@ -330,7 +330,6 @@ to_number(null) upload_row
 &il_columns
 from
 ap_invoices_all aia,
-ap_payment_schedules_all apsa,
 ap_invoice_lines_all aila,
 ap_invoice_distributions_all aida,
 financials_system_parameters fsp,
@@ -340,23 +339,22 @@ ap_supplier_sites_all assa,
 gl_code_combinations_kfv gcck,
 ap_lookup_codes alc
 where
-aia.invoice_id = apsa.invoice_id (+) and
-aia.invoice_id = aila.invoice_id and
-aila.invoice_id = aida.invoice_id (+) and
-aila.line_number = aida.invoice_line_number (+) and
-aia.vendor_id = asu.vendor_id and
-aia.vendor_site_id = assa.vendor_site_id and
-aia.org_id = haouv.organization_id and
-aia.org_id = fsp.org_id and
-aila.default_dist_ccid = gcck.code_combination_id (+) and
-alc.lookup_type = 'SOURCE' and
-alc.lookup_code = aia.source and
-haouv.name = :p_operating_unit and
-alc.displayed_field = :p_source and
-:p_batch_name = :p_batch_name and
-nvl(:p_tax_inclusive_flag,'?') = nvl(:p_tax_inclusive_flag,'?') and
-nvl(:p_calulate_tax_flag,'?') = nvl(:p_calulate_tax_flag,'?') and
-nvl(:p_gl_date,sysdate) = nvl(:p_gl_date,sysdate) and
-nvl(:p_submit_validation,'N') = nvl(:p_submit_validation,'N') and
-nvl(:p_dflt_line_amount,'N') = nvl(:p_dflt_line_amount,'N') and
+aia.invoice_id=aila.invoice_id and
+aila.invoice_id=aida.invoice_id(+) and
+aila.line_number=aida.invoice_line_number(+) and
+aia.vendor_id=asu.vendor_id and
+aia.vendor_site_id=assa.vendor_site_id and
+aia.org_id=haouv.organization_id and
+aia.org_id=fsp.org_id and
+aila.default_dist_ccid=gcck.code_combination_id(+) and
+alc.lookup_type='SOURCE' and
+alc.lookup_code=aia.source and
+haouv.name=:p_operating_unit and
+alc.displayed_field=:p_source and
+:p_batch_name=:p_batch_name and
+nvl(:p_tax_inclusive_flag,'?')=nvl(:p_tax_inclusive_flag,'?') and
+nvl(:p_calulate_tax_flag,'?')=nvl(:p_calulate_tax_flag,'?') and
+nvl(:p_gl_date,sysdate)=nvl(:p_gl_date,sysdate) and
+nvl(:p_submit_validation,'N')=nvl(:p_submit_validation,'N') and
+nvl(:p_dflt_line_amount,'N')=nvl(:p_dflt_line_amount,'N') and
 1=0

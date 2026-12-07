@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-02
+last_modified_at: 2026-12-07
 title: 'EAM Asset Number Upload | Oracle EBS SQL Report'
 description: 'Create and update Oracle Enterprise Asset Management asset numbers (maintenance assets). Parent Asset Number places the asset in the asset hierarchy…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, R12 only, Upload, EAM, Asset, Number, mtl_system_items_b_kfv, csi_item_instances, mtl_eam_asset_numbers_all_v'
@@ -16,7 +16,7 @@ report_web_name: eam-asset-number-upload
 ## Overview
 Create and update Oracle Enterprise Asset Management asset numbers (maintenance assets). Parent Asset Number places the asset in the asset hierarchy; clearing it on an existing asset removes the parent. Parent Asset Serial Number and Parent Asset Id follow the parent asset number and are read only.
 
-An existing asset is identified by its Asset Id, so its Asset Number can be changed. Current Location Address lists the addresses of the TCA locations, as the Update Asset page does; an address that exists more than once carries the location id in brackets.
+An existing asset is identified by its Asset Id, so its Asset Number can be changed. Current Location Address lists the addresses of the TCA locations and of the HR locations, where Installed Base places assets issued from inventory; an address that exists more than once carries the location id in brackets. A new asset at an HR location is created at its organization's location and then moved there.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=eam-asset-number-upload) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

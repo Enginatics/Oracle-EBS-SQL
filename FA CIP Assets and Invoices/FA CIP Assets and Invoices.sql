@@ -74,6 +74,7 @@ fdh.location_id=flk.location_id and
 fab.asset_key_ccid=fakk.code_combination_id(+) and
 fab.asset_category_id=fcbk.category_id and
 fab.asset_id=fai.asset_id(+) and
+fai.date_ineffective(+) is null and
 fai.po_vendor_id=aps.vendor_id(+) and
 1=1
 order by

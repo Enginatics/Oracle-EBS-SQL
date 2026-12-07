@@ -16,6 +16,9 @@
 -- ===========
 -- Create – In this mode the user starts with a blank Excel. Use this mode to create new customers.
 -- Create, Update – In this mode the existing customer information is first downloaded into the excel based on the other parameters specified. Use this mode to update existing customer information, or to add/update additional supplementary information to the Customers and or Customer Sites (like customer profile information, customer profile amounts, bank accounts, contacts). This mode can also be used to create new Customers.
+-- Update on Create Null Handling
+-- ==========================
+-- With Allow Update on Create, a Create row matching an existing customer, site or child record updates it. Null means No Change keeps the stored value of every blank cell, so the file needs only the values to change. Null means Clear clears them.
 -- Update Level
 -- ===========
 -- This parameter determines if you want to download the Customer Profiles, Bank Accounts, and Contacts at the Customer Level, Customer Site Level or Both
@@ -40,10 +43,11 @@
 -- For the creation of new Customers/Customer Sites, these parameters also default the operating unit and profile class of the new rows. With Operating Unit blank, new rows default the user's default operating unit.
 -- Default Assign. Level
 -- ========================
--- For the creation of new Customers/Customer Sites, these parameters can be used to explicitly specify the level (Account or Site) to which the Profile Class, Tax Registration, Bank Accounts, Contacts, and Attachments should be assigned to respectively.
--- Normally the upload will determine the level based on the existence of site level identifying data in the excel row being uploaded. If no site level identifying data is present, then it will be associated the entity with the Account, otherwise the entity will be associated with the site.
--- This would require a separate excel row to be specified for the customer account and a separate row for the customer site if some entities are to be associated with the customer account and some with the customer site.
--- These parameters allow you to create the customer account and customer site in a single excel row and explicitly specify for each entity at what level the entity should be associated with.
+-- For new Customers/Customer Sites, these parameters set the level (Account or Site) of the Profile Class, Tax Registration, Bank Accounts, Contacts and Attachments.
+-- Without them, a row with site details assigns these entities to the site, otherwise to the account, so entities of both levels take separate rows. With them, account and site can be created in a single row.
+-- Existing Party, New Account
+-- ===========================
+-- A Create row of an existing party uses its account with the row's Acct Number, else Acct Orig Sys Ref, else Acct Description. If none matches, a new account is created, numbered automatically when automatic customer numbering is enabled. A row with none of the three uses the party's only account and is rejected when the party has several.
 -- Excel Example Output: https://www.enginatics.com/example/ar-customer-upload/
 -- Library Link: https://www.enginatics.com/reports/ar-customer-upload/
 -- Run Report: https://demo.enginatics.com/
@@ -506,6 +510,7 @@ null request_id_,
 null modified_columns_,
 :p_upload_mode upload_mode_,
 :p_allow_update_on_create allow_update_on_create,
+:p_upd_on_cre_null_mode upd_on_cre_null_mode,
 :p_validate_address validate_address,
 :p_disable_tca_events disable_tca_events,
 to_number(null) cust_account_row_id,

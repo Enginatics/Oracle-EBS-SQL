@@ -9,7 +9,7 @@
 -- Source: Cancelled Requisition Report (XML)
 -- Short Name: POXRQCRQXML
 -- DB package: POPOXRQCRQXMLPPKG
--- Purchasing document security (Setup > Purchasing > Document Types) applies to the listed requisitions, so users see the documents the Requisition Summary form shows them. Profile Blitz Report Disable PO Document Security switches it off.
+-- Purchasing document security (Setup > Purchasing > Document Types) applies to the listed requisitions, so users see the documents the Requisition Summary form shows them. Profile Blitz Report Disable PO Document Security switches it off. It needs a Blitz Report version of 13-Nov-2026 or later.
 -- Excel Example Output: https://www.enginatics.com/example/po-cancelled-requisitions/
 -- Library Link: https://www.enginatics.com/reports/po-cancelled-requisitions/
 -- Run Report: https://demo.enginatics.com/

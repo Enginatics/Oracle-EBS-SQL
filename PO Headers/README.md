@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-07
 title: 'PO Headers | Oracle EBS SQL Report'
 description: 'PO headers or releases with corresponding invoices and their payment status. Example: To show all POs or releases which have an invoice but no receiving…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Purchasing, Enginatics, Headers, rcv_transactions, hr_all_organization_units_vl, po_headers_all'
@@ -22,7 +22,7 @@ Example: To show all POs or releases which have an invoice but no receiving TRX 
 Invoice exists=Yes
 Receiving TRX exists=No
 
-Purchasing document security (Setup > Purchasing > Document Types) applies to the listed purchase orders and releases, so users see the documents the Purchase Order Summary form shows them. Profile Blitz Report Disable PO Document Security switches it off.
+Purchasing document security (Setup > Purchasing > Document Types) applies to the listed purchase orders and releases, so users see the documents the Purchase Order Summary form shows them. Profile Blitz Report Disable PO Document Security switches it off. It needs a Blitz Report version of 13-Nov-2026 or later.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=po-headers) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

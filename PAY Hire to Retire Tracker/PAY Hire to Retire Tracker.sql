@@ -15,6 +15,10 @@
 -- Run Report: https://demo.enginatics.com/
 
 select
+w.*
+from
+(
+select
 x.business_group,
 x.employee_number,
 x.employee_name,
@@ -146,7 +150,7 @@ pml.line_sequence>(select min(pml2.line_sequence) from pay_message_lines pml2 wh
 (select min(pra.reprocess_date) from pay_retro_assignments pra where paaf.assignment_id=pra.assignment_id and pra.retro_assignment_action_id is null and pra.superseding_retro_asg_id is null) retro_pending_date,
 ppos.actual_termination_date termination_date,
 case when ppos.actual_termination_date<trunc(:date_to)+1 then 'Y' end leaver,
-xxen_util.meaning(ppos.leaving_reason,'LEAVING_REASON',3) leaving_reason,
+xxen_util.meaning(ppos.leaving_reason,'LEAV_REAS',3) leaving_reason,
 ppos.last_standard_process_date,
 ppos.final_process_date,
 paaf.assignment_id,
@@ -245,7 +249,10 @@ ppos.as_of_date between paaf.effective_start_date and paaf.effective_end_date an
 paaf.assignment_id=y.assignment_id(+) and
 paaf.payroll_id=z.payroll_id(+)
 ) x
+) w
+where
+3=3
 order by
-x.business_group,
-x.employee_name,
-x.hire_date
+w.business_group,
+w.employee_name,
+w.hire_date

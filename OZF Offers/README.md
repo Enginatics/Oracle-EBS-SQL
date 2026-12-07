@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-07
 title: 'OZF Offers | Oracle EBS SQL Report'
 description: 'Trade Management offers with their type, status, dates, owner, market eligibility and budget source, and the amounts of the offer checkbook in the offer…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Trade Management, Enginatics, OZF, Offers, hr_operating_units, ams_user_statuses_vl, jtf_rs_resource_extns_vl'
@@ -32,8 +32,6 @@ Operating Unit, Offer Type, Status, Offer Code, Active On
 ## Report Categories
 [Enginatics](https://www.enginatics.com/library/?pg=1&category%5B%5D=Enginatics&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ozf-offers)
 
-## Related Reports
-[OZF Claims and Deductions](/OZF%20Claims%20and%20Deductions/ "OZF Claims and Deductions Oracle EBS SQL Report"), [OZF Accrual Balance Reconciliation](/OZF%20Accrual%20Balance%20Reconciliation/ "OZF Accrual Balance Reconciliation Oracle EBS SQL Report"), [AR Customer Upload](/AR%20Customer%20Upload/ "AR Customer Upload Oracle EBS SQL Report"), [AR Customers and Sites](/AR%20Customers%20and%20Sites/ "AR Customers and Sites Oracle EBS SQL Report"), [ONT Orders and Lines](/ONT%20Orders%20and%20Lines/ "ONT Orders and Lines Oracle EBS SQL Report"), [ONT Orders](/ONT%20Orders/ "ONT Orders Oracle EBS SQL Report"), [OZF Budget Utilization](/OZF%20Budget%20Utilization/ "OZF Budget Utilization Oracle EBS SQL Report"), [ASO Quotes and Lines](/ASO%20Quotes%20and%20Lines/ "ASO Quotes and Lines Oracle EBS SQL Report"), [GL Account Analysis](/GL%20Account%20Analysis/ "GL Account Analysis Oracle EBS SQL Report")
 
 ## Running This SQL Without Blitz Report
 The [SQL source](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/OZF%20Offers/OZF%20Offers.sql) can be run in any SQL client. Some Oracle EBS SQL reports in this library use functions from the utility package [xxen_util](https://www.enginatics.com/xxen_util/true?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ozf-offers) – install it first. Blitz Report™ adds parameters, Excel output with pivots, scheduling and security on top.

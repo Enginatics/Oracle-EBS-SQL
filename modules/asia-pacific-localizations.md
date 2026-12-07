@@ -1,9 +1,9 @@
 ---
 layout: default
-last_modified_at: 2026-10-16
-title: 'Oracle EBS Asia/Pacific Localizations Reports | 4 SQL reports'
-description: '4 free Oracle E-Business Suite Asia/Pacific Localizations SQL reports for Excel: JA India - TDS Certificates, JA India GSTR-1 Return, JA India GSTR-2…'
-keywords: 'Oracle EBS Asia/Pacific Localizations reports, Oracle Asia/Pacific Localizations SQL, Oracle E-Business Suite, Blitz Report, jai_party_reg_lines_v, jai_party_regs_v, jai_gst_rep_trx_detail_t, hr_all_organization_units_vl, hr_locations'
+last_modified_at: 2026-12-07
+title: 'Oracle EBS Asia/Pacific Localizations Reports | 5 SQL reports'
+description: '5 free Oracle E-Business Suite Asia/Pacific Localizations SQL reports for Excel: JA India - TDS Certificates, JA India GSTR-1 Return, JA India GSTR-2…'
+keywords: 'Oracle EBS Asia/Pacific Localizations reports, Oracle Asia/Pacific Localizations SQL, Oracle E-Business Suite, Blitz Report, jai_party_reg_lines_v, jai_party_regs_v, ap_suppliers, ap_supplier_sites_all, ap_invoices_all'
 permalink: /modules/asia-pacific-localizations/
 module: 'Asia/Pacific Localizations'
 module_page: true
@@ -11,7 +11,7 @@ module_page: true
 
 # Oracle EBS Asia/Pacific Localizations Reports
 
-4 ready-to-run SQL reports for **Oracle E-Business Suite Asia/Pacific Localizations**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Asia/Pacific Localizations tables in these reports are `jai_party_reg_lines_v`, `jai_party_regs_v`, `jai_gst_rep_trx_detail_t`, `hr_all_organization_units_vl`, `hr_locations`, `ap_suppliers`.
+5 ready-to-run SQL reports for **Oracle E-Business Suite Asia/Pacific Localizations**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Asia/Pacific Localizations tables in these reports are `jai_party_reg_lines_v`, `jai_party_regs_v`, `ap_suppliers`, `ap_supplier_sites_all`, `ap_invoices_all`, `ap_invoice_payments_all`.
 
 > **Run any of these reports in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=module-asia-pacific-localizations) – your first 30 reports are free.
 
@@ -23,6 +23,7 @@ module_page: true
 | [JA India GSTR-1 Return](/JA%20India%20GSTR-1%20Return/) | Imported from BI Publisher Description: India GSTR-1 Return Report in XML format Application: Asia/Pacific Localizations Source: India GSTR-1 Return… |
 | [JA India GSTR-2 Return](/JA%20India%20GSTR-2%20Return/) | Imported from BI Publisher Description: India GSTR-2 Return Report with XML Format Application: Asia/Pacific Localizations Source: India GSTR-2 Return… |
 | [JA India GSTR-3B Return](/JA%20India%20GSTR-3B%20Return/) | Imported from BI Publisher Description: GSTR-3B Return Report Application: Asia/Pacific Localizations Source: India GSTR-3B Return Report Short Name: JAIGSTR3B… |
+| [JA India TDS Register](/JA%20India%20TDS%20Register/) | One row per invoice, TDS section and TDS event of Oracle Financials for India: the TDS deducted (taxable amount, rate, amount), the TDS invoice raised to the… |
 
 [← All Oracle EBS modules](/)
 

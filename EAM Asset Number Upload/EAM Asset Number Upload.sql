@@ -6,7 +6,7 @@
 /*************************************************************************/
 -- Report Name: EAM Asset Number Upload
 -- Description: Create and update Oracle Enterprise Asset Management asset numbers (maintenance assets). Parent Asset Number places the asset in the asset hierarchy; clearing it on an existing asset removes the parent. Parent Asset Serial Number and Parent Asset Id follow the parent asset number and are read only.
--- An existing asset is identified by its Asset Id, so its Asset Number can be changed. Current Location Address lists the addresses of the TCA locations, as the Update Asset page does; an address that exists more than once carries the location id in brackets.
+-- An existing asset is identified by its Asset Id, so its Asset Number can be changed. Current Location Address lists the addresses of the TCA locations and of the HR locations, where Installed Base places assets issued from inventory; an address that exists more than once carries the location id in brackets. A new asset at an HR location is created at its organization's location and then moved there.
 -- Excel Example Output: https://www.enginatics.com/example/eam-asset-number-upload/
 -- Library Link: https://www.enginatics.com/reports/eam-asset-number-upload/
 -- Run Report: https://demo.enginatics.com/
@@ -41,7 +41,7 @@ meanv.active_start_date,
 meanv.active_end_date,
 xxen_util.meaning(to_char(meanv.eam_item_type),'MTL_EAM_ASSET_TYPE',700) asset_type,
 cis.name asset_status,
-meanv.current_location current_location_address,
+xxen_eam_upload.location_address(meanv.location_type_code,meanv.location_id,meanv.current_location) current_location_address,
 meanv.parent_instance_number parent_asset_number,
 meanv.parent_serial_number parent_asset_serial_number,
 (select cii.instance_id from csi_item_instances cii where meanv.parent_instance_number=cii.instance_number) parent_asset_id,

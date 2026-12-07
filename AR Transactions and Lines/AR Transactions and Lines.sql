@@ -10,12 +10,13 @@
 -- Display Level Lines and Sales Credits lists each line once per salesperson credit, with the revenue and non-revenue split. Transaction and line amounts are shown on the first row of a transaction or line only, so they can be summed.
 -- Revenue As Of Date adds the accounting rule and the deferred revenue position of each line: Revenue Recognized is the sum of the revenue distributions with a GL date up to that date, and Unearned Balance is the line amount less that, for lines with an accounting rule or with revenue deferred by Revenue Management.
 -- Optionally include special columns for service contracts (OKS) and lease contracts (OKL) data
+-- The ship-to salesperson, sales territory and descriptive flexfield columns are those of the ship-to site use of the transaction header.
 -- When India Localization is installed, the following GST columns are also included: IGST Amount, CGST Amount, SGST Amount, CESS Amount, Custom Amount, Unclassified Tax Amount, HSN SAC Code, HSN Length Warning, GST State Tax Mismatch, CGST Recoverable, CGST Non-Recoverable, SGST Recoverable, SGST Non-Recoverable, IGST Recoverable, IGST Non-Recoverable, GST Registration No, GST PAN No, Reverse Charge Flag, Place of Supply, Ship From State, GST Warehouse Registration No, Taxable Value.
 -- Excel Example Output: https://www.enginatics.com/example/ar-transactions-and-lines/
 -- Library Link: https://www.enginatics.com/reports/ar-transactions-and-lines/
 -- Run Report: https://demo.enginatics.com/
 
-select /*+ push_pred(rctlgda) push_pred(rctla2) */
+select /*+ push_pred(rctlgda) push_pred(rctla2) push_pred(il_tax) */
 gl.name ledger,
 haouv.name operating_unit,
 acia.cons_billing_number invoice_number,
@@ -59,7 +60,9 @@ coalesce(hcsua1.tax_reference,hp1.tax_reference,hp1.jgzz_fiscal_code) bill_to_ta
 hp3.party_name ship_to_customer,
 hca3.account_number ship_to_customer_number,
 nvl(hcsua2.location,hcsua3.location) ship_to_location,
+nvl(hps2.party_site_number,hps3.party_site_number) ship_to_site_number,
 nvl(hl2.city,hl3.city) ship_to_city,
+nvl(hl2.state,hl3.state) ship_to_state,
 hz_format_pub.format_address(nvl(hps2.location_id,hps3.location_id),null,null,' , ') ship_to_address,
 nvl(ftv2.territory_short_name,ftv3.territory_short_name) ship_to_country,
 coalesce(hcsua2.tax_reference,hcsua3.tax_reference,hp2.tax_reference,hp3.tax_reference,hp2.jgzz_fiscal_code,hp3.jgzz_fiscal_code) ship_to_tax_reference,
@@ -96,10 +99,14 @@ rcta.comments,
 jrrev.resource_name salesperson,
 rtk.concatenated_segments sales_region,
 rtk.name sales_region_name,
+(select jrrev3.resource_name from jtf_rs_salesreps jrs3, jtf_rs_resource_extns_vl jrrev3 where hcsua3.primary_salesrep_id=jrs3.salesrep_id and hcsua3.org_id=jrs3.org_id and jrs3.resource_id=jrrev3.resource_id) ship_to_salesperson,
+rtk2.concatenated_segments ship_to_sales_territory,
+&ship_to_territory_columns
 xxen_util.concatenated_segments(axclv0.code_combination_id) receivables_account,
 xxen_util.segments_description(axclv0.code_combination_id) receivables_account_desc,
 axclv0.gl_date receivables_account_gl_date,
 &category_columns
+&cross_reference_columns
 &line_columns
 &line_columns_il
 &revenue_columns
@@ -108,6 +115,7 @@ axclv0.gl_date receivables_account_gl_date,
 &segment_columns
 &contracts_columns
 &dff_columns
+&ship_to_dff_columns
 xxen_util.user_name(rcta.created_by) trx_created_by,
 xxen_util.client_time(rcta.creation_date) trx_creation_date,
 xxen_util.user_name(rcta.last_updated_by) trx_last_updated_by,
@@ -209,6 +217,7 @@ fnd_territories_vl ftv1,
 fnd_territories_vl ftv2,
 fnd_territories_vl ftv3,
 ra_territories_kfv rtk,
+ra_territories_kfv rtk2,
 jtf_rs_salesreps jrs,
 jtf_rs_resource_extns_vl jrrev,
 oe_order_lines_all oola,
@@ -278,6 +287,7 @@ hl1.country=ftv1.territory_code(+) and
 hl2.country=ftv2.territory_code(+) and
 hl3.country=ftv3.territory_code(+) and
 hcsua1.territory_id=rtk.territory_id(+) and
+hcsua3.territory_id=rtk2.territory_id(+) and
 rcta.primary_salesrep_id=jrs.salesrep_id(+) and
 rcta.org_id=jrs.org_id(+) and
 jrs.resource_id=jrrev.resource_id(+) and

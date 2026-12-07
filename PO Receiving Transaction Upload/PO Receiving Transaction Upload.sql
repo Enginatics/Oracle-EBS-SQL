@@ -42,6 +42,7 @@
 -- - Deliver To Location: Optional. Override the deliver-to location.
 -- - Country of Origin: Optional. Country of origin for trade compliance.
 -- - Vendor Lot Num: Optional. Supplier lot number for lot tracking.
+-- - Packing Slip: Optional. The supplier's packing slip number, stored on the receipt header and line. Rows of one purchase order with different packing slips create separate receipts.
 -- - Comments: Optional. Receipt comments.
 -- - Receipt Attribute Category, Receipt Attribute1-15: Optional. Descriptive flexfield of the receipt header, taken from the first row of each receipt.
 -- - Line Attribute Category, Line Attribute1-15: Optional. Descriptive flexfield of the receipt line.
@@ -84,6 +85,7 @@ cast(null as varchar2(30)) to_serial_number,
 (select hla.location_code from hr_locations_all hla where hla.location_id=(select pda.deliver_to_location_id from po_distributions_all pda where plla.line_location_id=pda.line_location_id and rownum=1)) deliver_to_location,
 (select ft.territory_short_name from fnd_territories_vl ft where plla.country_of_origin_code=ft.territory_code) country_of_origin,
 cast(null as varchar2(30)) vendor_lot_num,
+cast(null as varchar2(25)) packing_slip,
 cast(null as varchar2(240)) comments,
 cast(null as varchar2(80)) receipt_attribute_category,
 cast(null as varchar2(150)) receipt_attribute1,

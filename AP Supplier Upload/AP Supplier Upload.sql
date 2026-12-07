@@ -7,6 +7,7 @@
 -- Report Name: AP Supplier Upload
 -- Description: This upload can be used to create and/or update Suppliers, Supplier Sites, Supplier Bank Accounts, and Supplier Contacts
 -- Upload Mode Update only allows changes to existing Suppliers, Sites, Contacts and Bank Accounts. A row that would create any of them is rejected, including a bank or bank branch.
+-- Update on Create Null Handling applies when Allow Update on Create turns a Create row into an update of an existing supplier, site, contact or bank account. Null means No Change keeps the stored value of every blank cell, so a file holding only the cells to change can be uploaded, and the Default parameters do not replace stored values. Null means Clear clears the blank cells.
 -- Add Existing Bank Acct assigns a bank account the supplier already owns to another level, as the Add button on the supplier Banking Details page does. The account is assigned exactly as it stands, so the bank, branch and bank account columns are left blank on that row.
 -- The bank and branch columns are enterable. On a row that already has a bank account assignment, a changed bank or branch needs Bank Branch Change: Move to another Bank/Branch points the account at the bank and branch named, creating them if they do not exist; Rename this Bank/Branch changes the bank and branch the account is on, and so for every supplier using them. Bank Branch Type, BIC and the alternate names can only be changed by renaming. Banks and branches can also be maintained in the CE Bank and Branch Upload.
 -- Bank Acct Name and Bank Acct Currency are optional, as in Oracle, which allows a bank account without them.
@@ -26,6 +27,7 @@ null request_id_,
 null modified_columns_,
 :p_upload_mode upload_mode_,
 :p_allow_update_on_create allow_update_on_create,
+:p_upd_on_cre_null_mode upd_on_cre_null_mode,
 :p_disable_tca_events disable_tca_events,
 to_char(null) vend_row_id,
 to_char(null) site_row_id,
@@ -157,11 +159,11 @@ xxen_util.meaning(aps.allow_awt_flag,'YES_NO',0) allow_withholding_tax,
 (select aag.name from ap_awt_groups aag where aag.group_id = aps.pay_awt_group_id) pay_withholding_tax_group,
 -- ## Vendor Tax Details - Transaction Tax
 xxen_util.meaning(zptp0.rounding_level_code,'ZX_ROUNDING_LEVEL',0) tax_rounding_level,
-nvl(xxen_util.meaning(zptp0.rounding_rule_code,'ZX_ROUNDING_RULE',0),xxen_util.meaning(:p_default_tax_rounding_rule,'AP_TAX_ROUNDING_RULE',200)) tax_rounding_rule,
-xxen_util.meaning(nvl(zptp0.inclusive_tax_flag,:p_default_inclusive_tax),'YES_NO',0) inclusive_tax,
-xxen_util.meaning(nvl(zptp0.process_for_applicability_flag,'Y'),'YES_NO',0) allow_tax_applicability,
+xxen_util.meaning(zptp0.rounding_rule_code,'ZX_ROUNDING_RULE',0) tax_rounding_rule,
+xxen_util.meaning(zptp0.inclusive_tax_flag,'YES_NO',0) inclusive_tax,
+xxen_util.meaning(zptp0.process_for_applicability_flag,'YES_NO',0) allow_tax_applicability,
 xxen_util.meaning(nvl(zptp0.self_assess_flag,'N'),'YES_NO',0) self_assessment,
-xxen_util.meaning(nvl(zptp0.allow_offset_tax_flag,:p_default_allow_offset_taxes),'YES_NO',0) allow_offset_taxes,
+xxen_util.meaning(zptp0.allow_offset_tax_flag,'YES_NO',0) allow_offset_taxes,
 zptp0.tax_classification_code tax_classification,
 aps.offset_vat_code,
 -- ########
@@ -203,7 +205,7 @@ aps.tax_verification_date tax_reporting_verif_date,
  ieppm.ext_pmt_party_id = iepa0.ext_payee_id and
  rownum <= 1
 ) default_payment_method,
-xxen_util.meaning(nvl(iepa0.exclusive_payment_flag,:p_default_pay_document_alone),'YES_NO',0) pay_each_document_alone,
+xxen_util.meaning(iepa0.exclusive_payment_flag,'YES_NO',0) pay_each_document_alone,
 xxen_util.meaning(iepa0.bank_charge_bearer,'IBY_BANK_CHARGE_BEARER',0) bank_charge_bearer,
 (select iprv.meaning from iby_payment_reasons_vl iprv where iprv.payment_reason_code = iepa0.payment_reason_code) payment_reason,
 iepa0.payment_reason_comments,
@@ -385,11 +387,11 @@ assa.hold_reason site_payments_hold_reason,
 xxen_util.meaning(assa.allow_awt_flag,'YES_NO',0) site_allow_withholding_tax,
 (select aag.name from ap_awt_groups aag where aag.group_id = assa.awt_group_id) site_inv_withholding_tax_group,
 (select aag.name from ap_awt_groups aag where aag.group_id = assa.pay_awt_group_id) site_pay_withholding_tax_group,
-xxen_util.meaning(nvl(zptp1.rounding_level_code,zptp0.rounding_level_code),'ZX_ROUNDING_LEVEL',0) site_tax_rounding_level,
-nvl(xxen_util.meaning(nvl(zptp1.rounding_rule_code,zptp0.rounding_rule_code),'ZX_ROUNDING_RULE',0),xxen_util.meaning(:p_default_tax_rounding_rule,'AP_TAX_ROUNDING_RULE',200)) site_tax_rounding_rule,
-xxen_util.meaning(nvl(zptp1.inclusive_tax_flag,nvl(zptp0.inclusive_tax_flag,:p_default_inclusive_tax)),'YES_NO',0) site_inclusive_tax,
-xxen_util.meaning(nvl(zptp1.process_for_applicability_flag,nvl(zptp0.process_for_applicability_flag,'Y')),'YES_NO',0) site_calculate_tax,
-xxen_util.meaning(nvl(zptp1.allow_offset_tax_flag,nvl(zptp0.allow_offset_tax_flag,:p_default_allow_offset_taxes)),'YES_NO',0) site_allow_offset_taxes,
+xxen_util.meaning(zptp1.rounding_level_code,'ZX_ROUNDING_LEVEL',0) site_tax_rounding_level,
+xxen_util.meaning(zptp1.rounding_rule_code,'ZX_ROUNDING_RULE',0) site_tax_rounding_rule,
+xxen_util.meaning(zptp1.inclusive_tax_flag,'YES_NO',0) site_inclusive_tax,
+xxen_util.meaning(zptp1.process_for_applicability_flag,'YES_NO',0) site_calculate_tax,
+xxen_util.meaning(zptp1.allow_offset_tax_flag,'YES_NO',0) site_allow_offset_taxes,
 assa.vat_code site_tax_classification,
 -- ########
 -- Site Tax Registrations
@@ -426,7 +428,7 @@ xxen_util.meaning(zr1.inclusive_tax_flag,'YES_NO',0) site_tax_reg_tax_inclusive,
  ieppm.ext_pmt_party_id = iepa1.ext_payee_id and
  rownum <= 1
 ) site_default_payment_method,
-xxen_util.meaning(nvl(iepa1.exclusive_payment_flag,nvl(iepa0.exclusive_payment_flag,:p_default_pay_document_alone)),'YES_NO',0) site_pay_each_document_alone,
+xxen_util.meaning(iepa1.exclusive_payment_flag,'YES_NO',0) site_pay_each_document_alone,
 xxen_util.meaning(assa.bank_charge_bearer,'BANK CHARGE BEARER',200) site_deduct_charge_from_bank,
 xxen_util.meaning(iepa1.bank_charge_bearer,'IBY_BANK_CHARGE_BEARER',0) site_bank_charge_bearer,
 (select iprv.meaning from iby_payment_reasons_vl iprv where iprv.payment_reason_code = iepa1.payment_reason_code) site_payment_reason,
@@ -571,7 +573,7 @@ case when hpr.primary_phone_line_type='GEN' then hpr.primary_phone_extension els
   hcp2.status = 'A'
  )
 ) contact_fax_number,
-(select hr.end_date from hz_relationships hr where hr.relationship_id = asco.relationship_id and hr.directional_flag = 'F' and trunc(hr.end_date) != to_date('31/12/4712','DD/MM/YYYY')) contact_inactive_date,
+(select case when trunc(hr.end_date)<>to_date('31/12/4712','DD/MM/YYYY') then least(hr.end_date,nvl(asco.inactive_date,hr.end_date)) else asco.inactive_date end from hz_relationships hr where asco.relationship_id=hr.relationship_id and hr.directional_flag='F') contact_inactive_date,
 -- # Contacts DFF
 xxen_util.display_flexfield_context(200,'AP_SUPPLIER_CONTACTS',asco.attribute_category) contact_attribute_category,
 xxen_util.display_flexfield_value(200,'AP_SUPPLIER_CONTACTS',asco.attribute_category,'ATTRIBUTE1',asco.rowid,asco.attribute1) contact_attribute1,

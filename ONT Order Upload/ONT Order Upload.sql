@@ -9,6 +9,7 @@
 -- Supports creating new orders, updating existing orders, adding new lines to existing orders, splitting lines, booking orders and cancelling orders.
 -- To split a line, add a row for the order with the line to split in Split From Line and the new shipment's quantity in Ordered Quantity. The original line is reduced by that quantity unless its own row sets its new quantity. As in the Split Line window, the new shipment copies all other values from the original line, only Request Date, Warehouse and Ship To can differ.
 -- A return line can reference the sales order, invoice, customer PO or serial number it returns, as on the Returns tab (Return Reference Type, Return Reference, Return Reference Line). Oracle then takes the item, unit of measure and price from the referenced line: Item defaults to the referenced item, and a different Item is rejected.
+-- A new line can be entered with the customer's own item number in Customer Item, as in the Sales Orders form. Item then defaults to the internal item it is cross-referenced to, chosen as Order Management does: the customer item defined for the ship-to address, else for its address category, else for the customer, and of its cross-references the one with the lowest rank.
 -- Ship Set assigns a line to a ship set of its order: a new name creates the set, an existing name adds the line to it and a blank removes it. Oracle schedules the lines of a set together and rejects a line that cannot be scheduled with the set, for example one that is already pick confirmed.
 -- India Localization
 -- With Oracle Financials for India installed, the India Tax Category and HSN or SAC Code of a line are changed as in the India tax details form once the order is processed, until the line is shipped, closed or cancelled.
@@ -81,6 +82,7 @@ xxen_util.meaning(ooha.order_category_code,'ORDER_CATEGORY',660) order_category,
 rtrim(oola.line_number||'.'||oola.shipment_number||'.'||oola.option_number||'.'||oola.component_number||'.'||oola.service_number,'.') line,
 to_char(null) split_from_line,
 ottt2.name line_type,
+decode(oola.item_identifier_type,'CUST',oola.ordered_item) customer_item,
 msiv.concatenated_segments item,
 msiv.description,
 oola.ordered_quantity,

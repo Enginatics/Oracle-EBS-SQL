@@ -88,7 +88,7 @@ q_contacts as
   nvl(hcp.primary_flag,'N')<>'Y'
  ) hcp
  where
- :show_contacts='Y' and
+ (:show_contacts='Y' or :show_contacts='A' and hcar.status='A' and hr.status='A') and
  hcar.role_type='CONTACT' and
  hcar.party_id=hr.party_id and
  hr.party_id=hprel.party_id and
@@ -147,7 +147,8 @@ q_bank_accounts as
  iby_ext_bank_accounts ieba,
  ce_bank_branches_v cbbv
  where
- :show_bank_accts='Y' and
+ :show_bank_accts in ('Y','A') and
+ (:show_bank_accts='Y' or trunc(sysdate) between nvl(ipiua.start_date,trunc(sysdate)) and nvl(ipiua.end_date,trunc(sysdate))) and
  iepa.ext_payer_id=ipiua.ext_pmt_party_id and
  ipiua.instrument_id=ieba.ext_bank_account_id and
  ieba.branch_id=cbbv.branch_party_id and
@@ -168,7 +169,7 @@ q_zx_registrations as
  hz_parties hp,
  hz_party_sites hps
  where
- :show_tax_registrations='Y' and
+ (:show_tax_registrations='Y' or :show_tax_registrations='A' and trunc(sysdate) between nvl(zr.effective_from,trunc(sysdate)) and nvl(zr.effective_to,trunc(sysdate))) and
  decode(zptp.party_type_code,'THIRD_PARTY',zptp.party_id,null)=hp.party_id(+) and
  decode(zptp.party_type_code,'THIRD_PARTY_SITE',zptp.party_id,null)=hps.party_site_id(+) and
  zptp.party_tax_profile_id=zr.party_tax_profile_id
@@ -623,39 +624,39 @@ case when hcsua.site_use_code = 'BILL_TO' and hcsua.gl_id_unearned is not null t
 -- Profile Class
 case
 when hcp2.cust_account_profile_id is not null then xxen_util.meaning('SITE','HZ_CONS_BILL_LEVEL',222)
-when hcp1.cust_account_id=-1 then xxen_util.meaning('PARTY','REQUESTED_BY',222)
-when hcp1.cust_account_profile_id is not null then xxen_util.meaning('ACCOUNT','HZ_CONS_BILL_LEVEL',222)
+when case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.cust_account_id end=-1 then xxen_util.meaning('PARTY','REQUESTED_BY',222)
+when case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.cust_account_profile_id end is not null then xxen_util.meaning('ACCOUNT','HZ_CONS_BILL_LEVEL',222)
 end profile_level,
-hcpc1.name profile_class,
+case when :detail_level='Customer' or hcsua.prof_su='Y' then hcpc1.name end profile_class,
 hcpc2.name site_profile_class,
-xxen_util.meaning(hcpc1.credit_classification,'AR_CMGT_CREDIT_CLASSIFICATION',222) credit_classification,
+xxen_util.meaning(case when :detail_level='Customer' or hcsua.prof_su='Y' then hcpc1.credit_classification end,'AR_CMGT_CREDIT_CLASSIFICATION',222) credit_classification,
 xxen_util.meaning(hcpc2.credit_classification,'AR_CMGT_CREDIT_CLASSIFICATION',222) site_credit_classification,
-xxen_util.meaning(hcp1.credit_checking,'YES_NO',0) credit_check,
+xxen_util.meaning(case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.credit_checking end,'YES_NO',0) credit_check,
 xxen_util.meaning(hcp2.credit_checking,'YES_NO',0) site_credit_check,
-xxen_util.meaning(hcp1.credit_hold,'YES_NO',0) credit_hold,
+xxen_util.meaning(case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.credit_hold end,'YES_NO',0) credit_hold,
 xxen_util.meaning(hcp2.credit_hold,'YES_NO',0) site_credit_hold,
-xxen_util.meaning(hcp1.credit_rating,'CREDIT_RATING',222) credit_rating,
+xxen_util.meaning(case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.credit_rating end,'CREDIT_RATING',222) credit_rating,
 xxen_util.meaning(hcp2.credit_rating,'CREDIT_RATING',222) site_credit_rating,
-hcp1.last_credit_review_date,
+case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.last_credit_review_date end last_credit_review_date,
 hcp2.last_credit_review_date site_last_credit_review_date,
-hcp1.next_credit_review_date,
+case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.next_credit_review_date end next_credit_review_date,
 hcp2.next_credit_review_date site_next_credit_review_date,
-(select rtv.name from ra_terms_vl rtv where hcp1.standard_terms=rtv.term_id) account_profile_payment_term,
+(select rtv.name from ra_terms_vl rtv where case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.standard_terms end=rtv.term_id) account_profile_payment_term,
 (select rtv.name from ra_terms_vl rtv where hcp2.standard_terms=rtv.term_id) site_profile_payment_term,
 (select rtv.name from ra_terms_vl rtv where hcsua.payment_term_id=rtv.term_id) site_use_payment_term,
-xxen_util.meaning(hcp1.send_statements,'YES_NO',0) send_statement,
+xxen_util.meaning(case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.send_statements end,'YES_NO',0) send_statement,
 xxen_util.meaning(hcp2.send_statements,'YES_NO',0) site_send_statement,
-(select ascl.name from ar_statement_cycles ascl where hcp1.statement_cycle_id=ascl.statement_cycle_id) statement_cycle,
+(select ascl.name from ar_statement_cycles ascl where case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.statement_cycle_id end=ascl.statement_cycle_id) statement_cycle,
 (select ascl.name from ar_statement_cycles ascl where hcp2.statement_cycle_id=ascl.statement_cycle_id) site_statement_cycle,
-xxen_util.meaning(hcp1.credit_balance_statements,'YES_NO',0) send_credit_balance,
+xxen_util.meaning(case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.credit_balance_statements end,'YES_NO',0) send_credit_balance,
 xxen_util.meaning(hcp2.credit_balance_statements,'YES_NO',0) site_send_credit_balance,
-xxen_util.meaning(hcp1.dunning_letters,'YES_NO',0) send_dunning_letters,
+xxen_util.meaning(case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.dunning_letters end,'YES_NO',0) send_dunning_letters,
 xxen_util.meaning(hcp2.dunning_letters,'YES_NO',0) site_send_dunning_letters,
-(select adls.name from ar_dunning_letter_sets adls where hcp1.dunning_letter_set_id=adls.dunning_letter_set_id) dunning_letter,
+(select adls.name from ar_dunning_letter_sets adls where case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.dunning_letter_set_id end=adls.dunning_letter_set_id) dunning_letter,
 (select adls.name from ar_dunning_letter_sets adls where hcp2.dunning_letter_set_id=adls.dunning_letter_set_id) site_dunning_letter,
-(select ac.name from ar_collectors ac where hcp1.collector_id=ac.collector_id) collector_name,
+(select ac.name from ar_collectors ac where case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.collector_id end=ac.collector_id) collector_name,
 (select ac.name from ar_collectors ac where hcp2.collector_id=ac.collector_id) site_collector_name,
-hcp1.credit_classification credit_class_code,
+case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.credit_classification end credit_class_code,
 hcp2.credit_classification site_credit_class_code,
 -- audit
 xxen_util.user_name(hp.created_by) created_by,
@@ -670,22 +671,22 @@ xxen_util.user_name(hcasa.created_by) site_created_by,
 xxen_util.client_time(hcasa.creation_date) site_creation_date,
 xxen_util.user_name(hcasa.last_updated_by) site_last_updated_by,
 xxen_util.client_time(hcasa.last_update_date) site_last_update_date,
-xxen_util.user_name(hcp1.created_by) profile_created_by,
-xxen_util.client_time(hcp1.creation_date) profile_creation_date,
-xxen_util.user_name(hcp1.last_updated_by) profile_last_updated_by,
-xxen_util.client_time(hcp1.last_update_date) profile_last_update_date,
+xxen_util.user_name(case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.created_by end) profile_created_by,
+xxen_util.client_time(case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.creation_date end) profile_creation_date,
+xxen_util.user_name(case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.last_updated_by end) profile_last_updated_by,
+xxen_util.client_time(case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.last_update_date end) profile_last_update_date,
 xxen_util.user_name(hcp2.created_by) site_profile_created_by,
 xxen_util.client_time(hcp2.creation_date) site_profile_creation_date,
 xxen_util.user_name(hcp2.last_updated_by) site_profile_last_updated_by,
 xxen_util.client_time(hcp2.last_update_date) site_profile_last_update_date,
 nvl(hcsua.org_id,hcasa.org_id) org_id,
-hcp1.cust_account_profile_id,
-hcp1.cust_account_id profile_cust_account_id,
+case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.cust_account_profile_id end cust_account_profile_id,
+case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.cust_account_id end profile_cust_account_id,
 hcp2.cust_account_profile_id site_cust_account_profile_id,
 case :profile_amt_level
-when 'ACCOUNT' then case when hcp1.cust_account_id<>-1 then hcp1.cust_account_profile_id end
+when 'ACCOUNT' then case when case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.cust_account_id end<>-1 then case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.cust_account_profile_id end end
 when 'SITE' then hcp2.cust_account_profile_id
-else nvl(hcp2.cust_account_profile_id,hcp1.cust_account_profile_id)
+else nvl(hcp2.cust_account_profile_id,case when :detail_level='Customer' or hcsua.prof_su='Y' then hcp1.cust_account_profile_id end)
 end prof_amt_profile_id,
 hp.party_id,
 hca.cust_account_id,
@@ -714,7 +715,7 @@ hz_cust_accounts hca,
 hz_party_sites hps,
 hz_locations hl,
 fnd_territories_tl ftt,
-(select hcsua.* from hz_cust_site_uses_all hcsua where :detail_level='Site Use') hcsua,
+(select hcsua.*,case when hcsua.site_use_code in ('BILL_TO','STMTS','DUN') then 'Y' end prof_su from hz_cust_site_uses_all hcsua where :detail_level='Site Use') hcsua,
 (
 select
 hcp.cust_account_id join_cust_account_id,
@@ -782,7 +783,7 @@ hps.location_id=hl.location_id(+) and
 hl.country=ftt.territory_code(+) and
 ftt.language(+)=userenv('lang') and
 hcasa.cust_acct_site_id=hcsua.cust_acct_site_id(+) and
-case when :detail_level='Customer' or hcsua.site_use_code in ('BILL_TO','STMTS','DUN') then hca.cust_account_id end=hcp1.join_cust_account_id(+) and
+hca.cust_account_id+0=hcp1.join_cust_account_id(+) and
 case when hcsua.site_use_code in ('BILL_TO','STMTS','DUN') then hcsua.site_use_id end=hcp2.site_use_id(+) and
 hcp1.profile_class_id=hcpc1.profile_class_id(+) and
 hcp2.profile_class_id=hcpc2.profile_class_id(+) and
@@ -822,10 +823,10 @@ hcpa.currency_code not in (select hcpa0.currency_code from hz_cust_profile_amts 
 zx_party_tax_profile zptp1,
 zx_party_tax_profile zptp2,
 q_zx_registrations zr,
-ra_cust_receipt_methods rcrm,
+(select rcrm.* from ra_cust_receipt_methods rcrm where :show_receipt_methods in ('Y','A') and (:show_receipt_methods='Y' or trunc(sysdate) between nvl(rcrm.start_date,trunc(sysdate)) and nvl(rcrm.end_date,trunc(sysdate)))) rcrm,
 ar_receipt_methods arm,
 q_bank_accounts ba,
-iby_debit_authorizations ida,
+(select ida.* from iby_debit_authorizations ida where :show_debit_auth in ('Y','A') and (:show_debit_auth='Y' or nvl(ida.debit_auth_end,sysdate+1)>sysdate and nvl(ida.auth_cancel_date,sysdate+1)>sysdate)) ida,
 q_contacts ctct,
 q_fc_assignments fca
 &il_from
@@ -839,7 +840,6 @@ x.party_site_id=zptp2.party_id(+) and
 zptp2.party_type_code(+)='THIRD_PARTY_SITE' and
 nvl2(:show_tax_registrations,x.party_id,null)=zr.party_id(+) and
 nvl(x.party_site_id,-99)=nvl(zr.party_site_id(+),nvl(x.party_site_id,-99)) and
-(:show_tax_registrations='Y' or zr.party_tax_profile_id is null or trunc(sysdate) between nvl(zr.effective_from,trunc(sysdate)) and nvl(zr.effective_to,trunc(sysdate))) and
 --
 nvl2(:show_fiscal_classifications,x.party_id,null)=fca.party_id(+) and
 nvl(x.party_site_id,-99)=nvl(fca.party_site_id(+),nvl(x.party_site_id,-99)) and
@@ -849,18 +849,14 @@ x.prof_amt_profile_id=hcpa.join_profile_id(+) and
 nvl2(:show_receipt_methods,x.cust_account_id,0)=rcrm.customer_id(+) and
 nvl(x.site_use_id,-99)=nvl(rcrm.site_use_id(+),nvl(x.site_use_id,-99)) and
 rcrm.receipt_method_id=arm.receipt_method_id(+) and
-(:show_receipt_methods='Y' or rcrm.receipt_method_id is null or trunc(sysdate) between nvl(rcrm.start_date,trunc(sysdate)) and nvl(rcrm.end_date,trunc(sysdate))) and
 --
 nvl2(:show_bank_accts,x.cust_account_id,null)=ba.cust_account_id(+) and
 nvl(x.site_use_id,-99)=nvl(ba.site_use_id(+),nvl(x.site_use_id,-99)) and
-(:show_bank_accts='Y' or ba.instrument_payment_use_id is null or trunc(sysdate) between nvl(ba.bank_acct_assignmt_start_date,trunc(sysdate)) and nvl(ba.bank_acct_assignmt_end_date,trunc(sysdate))) and
 nvl2(:show_debit_auth,ba.party_id,null)=ida.debtor_party_id(+) and
 nvl2(:show_debit_auth,ba.bank_account_id,null)=ida.external_bank_account_id(+) and
-(:show_debit_auth='Y' or ida.debit_authorization_id is null or nvl(ida.debit_auth_end,sysdate+1)>sysdate and nvl(ida.auth_cancel_date,sysdate+1)>sysdate) and
 --
 nvl2(:show_contacts,x.cust_account_id,0)=ctct.cust_account_id(+) and
 nvl(x.cust_acct_site_id,-99)=nvl(ctct.cust_acct_site_id(+),nvl(x.cust_acct_site_id,-99)) and
-(:show_contacts='Y' or ctct.cust_account_role_id is null or ctct.status='A') and
 2=2
 &il_where
 order by

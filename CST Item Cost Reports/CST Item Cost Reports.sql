@@ -25,6 +25,7 @@
 -- Sub-Element by Department - Report item costs by sub-element and department.
 -- Sub-Element by Flexfield Segment Value - Report item costs by the descriptive flexfield segment you enter.
 -- Sub-Element by Operation - Report item costs by sub-element and operation sequence number.
+-- For the two flexfield report types choose the descriptive flexfield segment in the parameter Flexfield Option; the report shows its values under the segment name. Without a Flexfield Option these two report types run with a blank flexfield column.
 -- Excel Example Output: https://www.enginatics.com/example/cst-item-cost-reports/
 -- Library Link: https://www.enginatics.com/reports/cst-item-cost-reports/
 -- Run Report: https://demo.enginatics.com/

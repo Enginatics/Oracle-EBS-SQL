@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-07
 title: 'OZF Claims and Deductions | Oracle EBS SQL Report'
 description: 'Trade Management claims, deductions and overpayments with their type, reason, status, customer, amounts, owner, source transaction and settlement. Days…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Trade Management, Enginatics, OZF, Claims, Deductions, hr_operating_units, ozf_claim_types_all_vl, ozf_reason_codes_all_vl'
@@ -35,7 +35,7 @@ Operating Unit, Claim Class, Status, Open Only, Customer, Claim Date From, Claim
 [Enginatics](https://www.enginatics.com/library/?pg=1&category%5B%5D=Enginatics&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ozf-claims-and-deductions)
 
 ## Related Reports
-[AR Aging](/AR%20Aging/ "AR Aging Oracle EBS SQL Report"), [OZF Offers](/OZF%20Offers/ "OZF Offers Oracle EBS SQL Report"), [AR Transaction Upload](/AR%20Transaction%20Upload/ "AR Transaction Upload Oracle EBS SQL Report"), [AR Customers and Sites](/AR%20Customers%20and%20Sites/ "AR Customers and Sites Oracle EBS SQL Report"), [AR Customer Upload](/AR%20Customer%20Upload/ "AR Customer Upload Oracle EBS SQL Report"), [GL Account Analysis](/GL%20Account%20Analysis/ "GL Account Analysis Oracle EBS SQL Report"), [AR Transactions and Lines 11i](/AR%20Transactions%20and%20Lines%2011i/ "AR Transactions and Lines 11i Oracle EBS SQL Report"), [GL Account Distribution Analysis](/GL%20Account%20Distribution%20Analysis/ "GL Account Distribution Analysis Oracle EBS SQL Report")
+[AR Transactions and Payments](/AR%20Transactions%20and%20Payments/ "AR Transactions and Payments Oracle EBS SQL Report")
 
 ## Running This SQL Without Blitz Report
 The [SQL source](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/OZF%20Claims%20and%20Deductions/OZF%20Claims%20and%20Deductions.sql) can be run in any SQL client. Some Oracle EBS SQL reports in this library use functions from the utility package [xxen_util](https://www.enginatics.com/xxen_util/true?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ozf-claims-and-deductions) – install it first. Blitz Report™ adds parameters, Excel output with pivots, scheduling and security on top.

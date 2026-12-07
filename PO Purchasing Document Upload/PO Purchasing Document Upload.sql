@@ -9,6 +9,7 @@
 -- The buyer of an existing standard purchase order can be changed. An approved order then requires reapproval, which the upload submits with the new buyer as preparer.
 -- Cancel Line removes a standard purchase order line as the purchase order form does: a line that was never approved and has no reserved funds is deleted, any other line is cancelled. Cancelled lines are downloaded with Cancel Line Yes and cannot be changed.
 -- The item of an existing standard purchase order line cannot be changed. A changed item creates a new line with the row's values at the next free line number, and once the new line is imported the old line is deleted or cancelled by the same rule. Change the item on every row of the line.
+-- A changed quotation line is imported again with all its price breaks, which get new ids. A row is rejected when the import would reject one of the line's existing price breaks, which it would otherwise delete.
 -- India Localization
 -- With Oracle Financials for India installed, the India Tax Category and HSN or SAC Code of a standard purchase order shipment are changed as in the India tax details form. A new purchase order takes them after the import, so it is imported with Approval Status INCOMPLETE and approved afterwards; an existing one only while it is not approved.
 -- Excel Example Output: https://www.enginatics.com/example/po-purchasing-document-upload/
@@ -19,7 +20,8 @@ with document_types_ as
 (
 select /*+ inline */
 case when pdtav.document_type_code='QUOTATION' then pdtav.document_type_code else pdtav.document_subtype end document_type,
-pdtav.type_name document_type_name
+pdtav.type_name document_type_name,
+pdtav.org_id
 from
 po_document_types_all_vl pdtav,
 hr_all_organization_units_vl haouv
@@ -315,6 +317,7 @@ nvl(:p_create_empty_file,'N')<>'Y' and
 pha.org_id=haouv.organization_id and
 pha.rate_type=gdct.conversion_type(+) and
 pha.type_lookup_code=pt.document_type and
+pha.org_id=pt.org_id and
 papf.person_id=pha.agent_id and
 trunc(sysdate) between papf.effective_start_date and papf.effective_end_date and
 pha.vendor_id=pv.vendor_id(+) and
