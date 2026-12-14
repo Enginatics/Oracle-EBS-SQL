@@ -13,7 +13,7 @@
 
 with gcck as (select &materialize_hint gcck.* from gl_code_combinations_kfv gcck where 2=2)
 select /*+ &leading_hint push_pred(msiv) */
-case when count(distinct gp.period_num) over ()>1 then lpad(gp.period_num,2,'0')||' ' end||gjh.period_name period_name,
+gjh.period_name,
 lpad(gp.period_num,2,'0')||' '||gjh.period_name period_name_label,
 gl.name ledger,
 (

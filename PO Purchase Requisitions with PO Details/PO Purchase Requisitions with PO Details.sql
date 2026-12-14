@@ -10,6 +10,7 @@
 -- Set the Show Possible Split Shipments parameter to Yes to additionally list PO shipments that the buyer may have split off a requisition shipment after creating the PO, for example to deliver the remaining quantity on a later promised date. Oracle keeps no requisition reference on such a shipment, so the link is inferred: when a requisition shipment orders less than the requisition lines it was created from, every shipment without a requisition on the same PO line and release is listed against each of these requisition lines, at distribution level against the last distribution, and marked in the Possible Split Shipment column.
 -- As the link is inferred, a shipment the buyer added for another reason is listed too, and a shipment on a PO line with several short requisition shipments is listed against each of them, so PO quantities summed across requisition lines can be overstated. Such rows follow the row of the requisition's own shipment and leave the requisition quantities and amounts blank, so these can be summed. PO Quantity Ordered Total, shown on the requisition's own shipment row, adds up all shipments listed against the requisition line, and the requisition's received and delivered quantities exclude the split shipments, as in Oracle.
 -- Set the Show Invoice and Payment Details parameter to Yes to additionally return the supplier invoices and payments matched to each purchase order shipment: invoice numbers, invoice date, invoiced amount, invoice amount paid, payment status, payment numbers, payment date and payment method. These columns are omitted by default because they add an Accounts Payable lookup to every row.
+-- Set the Show Approval Details parameter to Yes to additionally return, from the requisition's action history, the approval path, the pending approver of a requisition in process or pre-approved, the last approver, and the last action with the person who took it and its date. Incomplete requisitions are listed only when the Requisition Approval Status parameter selects them.
 -- Purchasing document security (Setup > Purchasing > Document Types) applies to the listed requisitions, so users see the documents the Requisition Summary form shows them. Profile Blitz Report Disable PO Document Security switches it off. It needs a Blitz Report version of 13-Nov-2026 or later.
 -- Excel Example Output: https://www.enginatics.com/example/po-purchase-requisitions-with-po-details/
 -- Library Link: https://www.enginatics.com/reports/po-purchase-requisitions-with-po-details/
@@ -24,8 +25,20 @@ trunc(prha.creation_date) creation_date,
 xxen_util.user_name(prha.created_by) created_by_user,
 ppx.full_name preparer_name,
 prha.description description,
-nvl(xxen_util.meaning(prha.authorization_status,'AUTHORIZATION STATUS',201) ,prha.authorization_status) req_auth_status,
+(
+select
+sum(round(decode(prla5.quantity,null,decode(prla5.cancel_flag,'Y',0,prla5.amount),(prla5.quantity-nvl(prla5.quantity_cancelled,0))*prla5.unit_price),fc.precision))
+from
+po_requisition_lines_all prla5,
+fnd_currencies fc
+where
+prha.requisition_header_id=prla5.requisition_header_id and
+nvl(prla5.modified_by_agent_flag,'N')='N' and
+gl.currency_code=fc.currency_code
+) req_total_amount,
+nvl(xxen_util.meaning(nvl(prha.authorization_status,'INCOMPLETE'),'AUTHORIZATION STATUS',201),prha.authorization_status) req_auth_status,
 trunc(prha.approved_date) req_approved_date,
+&approval_cte_columns
 prha.note_to_authorizer,
 prha.agent_return_flag agent_return_flag,
 xxen_util.meaning(prha.closed_code,'DOCUMENT STATE',201) req_closure_status,
@@ -124,24 +137,26 @@ hz_locations hzl,
 mtl_system_items_vl msiv,
 (
 select
-ppx.full_name cancelled_by,
-pah.action_date cancelled_date,
-pah.note cancelled_note,
+max(ppx.full_name) keep (dense_rank last order by pah.sequence_num) cancelled_by,
+max(pah.action_date) keep (dense_rank last order by pah.sequence_num) cancelled_date,
+max(pah.note) keep (dense_rank last order by pah.sequence_num) cancelled_note,
 pah.object_id requisition_header_id
-from 
+from
 po_action_history pah,
 per_people_x ppx
 where
-pah.employee_ID=ppx.person_id(+) and 
+pah.employee_id=ppx.person_id(+) and
 pah.object_type_code='REQUISITION' and
 pah.action_code='CANCEL'
+group by
+pah.object_id
 ) pah
 where
 &po_document_security
 1=1 and
 prha.type_lookup_code='PURCHASE' and
 nvl(prha.contractor_requisition_flag,'N')<>'Y' and
-prha.authorization_status<>'INCOMPLETE' and
+('&req_status_selected' is not null or prha.authorization_status<>'INCOMPLETE') and
 prha.requisition_header_id=prla.requisition_header_id and 
 &req_dist_joins
 fspa.org_id=prha.org_id and
@@ -154,7 +169,7 @@ prla.deliver_to_location_id=hzl.location_id(+) and
 prla.parent_req_line_id=prla2.requisition_line_id(+) and
 prla.line_location_id=y.req_line_location_id(+) and
 prla.item_id=msiv.inventory_item_id(+) and
-nvl(prla.destination_organization_id,fspa.inventory_organization_id)=nvl(msiv.organization_id,fspa.inventory_organization_id) and
+prla.destination_organization_id=msiv.organization_id(+) and
 prha.requisition_header_id=pah.requisition_header_id(+)
 ),
 po as (
@@ -293,8 +308,10 @@ req.creation_date,
 req.created_by_user,
 req.preparer_name,
 req.description,
+req.req_total_amount,
 req.req_auth_status,
 req.req_approved_date,
+&approval_columns
 req.req_closure_status,
 req.cancelled_flag,
 req.cancelled_date,

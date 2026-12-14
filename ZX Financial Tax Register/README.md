@@ -1,9 +1,9 @@
 ---
 layout: default
-last_modified_at: 2026-10-16
+last_modified_at: 2026-12-14
 title: 'ZX Financial Tax Register | Oracle EBS SQL Report'
 description: 'Imported from Concurrent Program Description: Rx-only: Financial Tax Register Application: E-Business Tax Source: RX-only: Financial Tax Register Report…'
-keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, E-Business Tax, Enginatics, R12 only, Financial, Tax, Register, zx_rep_extract_v'
+keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, E-Business Tax, Enginatics, R12 only, Financial, Tax, Register, zx_rep_extract_v, dual'
 permalink: /ZX%20Financial%20Tax%20Register/
 report_name: 'ZX Financial Tax Register'
 report_web_name: zx-financial-tax-register
@@ -29,7 +29,7 @@ Short Name: RXZXPTEX
 Reporting Level, Reporting Context, Company Name, Set of Books Currency, Register Type, Summary Level, Product, GL Date Low, GL Date High, Transaction Date Low, Transaction Date High, VAT Tax Transaction Type, Tax Type Low, Tax Type High, Tax Regime Code, Tax, Tax Jurisdiction, Tax Status Code, Tax Code Low, Tax Code High, Currency Code Low, Currency Code High, Transfer to GL, Accounting Status, AR Exemption Status, Transaction Number, Include Standard Invoices, Include Debit Memos, Include Credit Memos, Include Prepayments, Include Mixed Invoices, Include Expense Reports, Include Invoices, Include Applications, Include Adjustments, Include Miscellaneous receipts, Include Bills Receivables, Include Accounting Segments, Include Discounts, Include Referenced Source
 
 ## Oracle EBS Tables Used
-[zx_rep_extract_v](https://www.enginatics.com/library/?pg=1&find=zx_rep_extract_v&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=zx-financial-tax-register)
+[zx_rep_extract_v](https://www.enginatics.com/library/?pg=1&find=zx_rep_extract_v&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=zx-financial-tax-register), [dual](https://www.enginatics.com/library/?pg=1&find=dual&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=zx-financial-tax-register)
 
 ## Report Categories
 [Enginatics](https://www.enginatics.com/library/?pg=1&category%5B%5D=Enginatics&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=zx-financial-tax-register), [R12 only](https://www.enginatics.com/library/?pg=1&category%5B%5D=R12%20only&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=zx-financial-tax-register)

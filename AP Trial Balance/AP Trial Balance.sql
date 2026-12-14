@@ -46,6 +46,7 @@ aptb_trx as
  aia.exchange_rate invoice_exchange_rate,         
  aia.exchange_rate_type invoice_exchange_rate_type, 
  aia.exchange_date invoice_exchange_date,
+ aia.invoice_date,
  aia.gl_date,
  xtb.user_trx_identifier_value_7 payment_status,
  xtb.user_trx_identifier_value_9 cancelled_date,
@@ -86,6 +87,7 @@ aptb_acc as
  null invoice_exchange_rate,         
  null invoice_exchange_rate_type, 
  null invoice_exchange_date,
+ to_date(null) invoice_date,
  to_date(null) gl_date,
  null payment_status,
  null cancelled_date,
@@ -130,6 +132,7 @@ aptb.invoice_description,
 aptb.invoice_exchange_rate,         
 aptb.invoice_exchange_rate_type, 
 aptb.invoice_exchange_date,
+aptb.invoice_date,
 aptb.gl_date,
 aptb.payment_status,
 aptb.cancelled_date,
@@ -152,10 +155,10 @@ from
 gl_code_combinations_kfv gcck
 where
 1=1
-and nvl(:p_report_code,'?') = nvl(:p_report_code,'?')
-and nvl(:p_operating_unit,'?') = nvl(:p_operating_unit,'?')
-and nvl(:p_relative_period,'?') = nvl(:p_relative_period,'?')
-and gcck.code_combination_id (+) = aptb.code_combination_id 
+and nvl(:p_report_code,'?')=nvl(:p_report_code,'?')
+and nvl(:p_operating_unit,'?')=nvl(:p_operating_unit,'?')
+and nvl(:p_relative_period,'?')=nvl(:p_relative_period,'?')
+and aptb.code_combination_id=gcck.code_combination_id(+)
 order by 
 aptb.ledger_name,
 aptb.account nulls last,

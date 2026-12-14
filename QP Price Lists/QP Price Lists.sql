@@ -6,6 +6,7 @@
 /*************************************************************************/
 -- Report Name: QP Price Lists
 -- Description: Master data report showing the setup of price lists including item prices, calculation methods, terms and dates.
+-- Display Price Breaks shows each quantity or amount break of a price break line in a row of its own.
 -- Excel Example Output: https://www.enginatics.com/example/qp-price-lists/
 -- Library Link: https://www.enginatics.com/reports/qp-price-lists/
 -- Run Report: https://demo.enginatics.com/
@@ -28,6 +29,10 @@ xxen_util.meaning(qllv.list_line_type_code,'LIST_LINE_TYPE_CODE',661) line_type,
 xxen_util.meaning(qllv.arithmetic_operator,'ARITHMETIC_OPERATOR',661) application_method,
 xxen_util.meaning(qllv.price_break_type_code,'PRICE_BREAK_TYPE_CODE',661) price_break_type,
 qllv.operand value,
+fnd_number.canonical_to_number(qpbv.pricing_attr_value_from) price_break_value_from,
+fnd_number.canonical_to_number(qpbv.pricing_attr_value_to) price_break_value_to,
+xxen_util.meaning(qpbv.arithmetic_operator,'ARITHMETIC_OPERATOR',661) price_break_application_method,
+qpbv.operand price_break_value,
 qllv.product_precedence precedence,
 qlhv.pte_code pricing_transaction_entity,
 qlhv.source_system_code,
@@ -60,12 +65,13 @@ ra_terms_tl rtt,
 hz_cust_accounts hca,
 hz_parties hp,
 hr_all_organization_units_vl haouv,
-qp_price_formulas_vl qpfv
+qp_price_formulas_vl qpfv,
+qp_price_breaks_v qpbv
 where
 1=1 and
 qlhv.list_header_id=qllv.list_header_id and
 (qllv.product_attribute<>'PRICING_ATTRIBUTE1' or msiv.inventory_item_id is not null) and
-case when qllv.product_attribute_context='ITEM' and qllv.product_attribute='PRICING_ATTRIBUTE1' then qllv.product_attr_value end=msiv.inventory_item_id(+) and
+case when qllv.product_attribute_context='ITEM' and qllv.product_attribute='PRICING_ATTRIBUTE1' and translate(qllv.product_attr_value,'x0123456789','x') is null then qllv.product_attr_value end=msiv.inventory_item_id(+) and
 msiv.organization_id(+)=fnd_profile.value('QP_ORGANIZATION_ID') and
 qlhv.currency_header_id=qclv.currency_header_id(+) and
 qlhv.currency_code=fcv.currency_code(+) and
@@ -74,8 +80,11 @@ rtt.language(+)=userenv('lang') and
 qlhv.sold_to_org_id=hca.cust_account_id(+) and
 hca.party_id=hp.party_id(+) and
 qlhv.orig_org_id=haouv.organization_id(+) and
-qllv.price_by_formula_id=qpfv.price_formula_id(+)
+qllv.price_by_formula_id=qpfv.price_formula_id(+) and
+decode(:show_price_breaks,'Y',qllv.list_line_id)=qpbv.parent_list_line_id(+)
 order by
 qlhv.name,
 qllv.product_attr_val_disp,
-qllv.start_date_active desc
+qllv.start_date_active desc,
+qllv.list_line_id,
+price_break_value_from

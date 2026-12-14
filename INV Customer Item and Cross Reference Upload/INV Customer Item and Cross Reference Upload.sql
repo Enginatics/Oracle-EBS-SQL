@@ -7,6 +7,7 @@
 -- Report Name: INV Customer Item and Cross Reference Upload
 -- Description: Creates and updates customer items and their cross references to inventory items, as the Customer Items and Customer Item Cross References forms do.
 -- A row holds one cross reference. The customer item columns repeat on each cross reference row of a customer item and are applied from the first of them. A row without Item and Rank maintains the customer item only.
+-- As in the forms, the cross references are those of the item master organization of the inventory organization that the upload is run for, and the containers of a new customer item belong to it.
 -- Customer, Definition Level, Address Category and Site Number identify a customer item and cannot be changed afterwards. Site Number is the address of a customer item defined at Address level.
 -- Nothing can be deleted, as in the forms: clear Customer Item Active or Cross Reference Active instead. A customer item can only be inactivated once all its cross references are inactive, and the cross references of an inactive customer item cannot be changed.
 -- A Model must exist before the rows that refer to it are uploaded.
@@ -61,7 +62,7 @@ xxen_util.display_flexfield_value(401,'MTL_CUSTOMER_ITEMS',mci.attribute_categor
 xxen_util.display_flexfield_value(401,'MTL_CUSTOMER_ITEMS',mci.attribute_category,'ATTRIBUTE13',mci.rowid,mci.attribute13) ci_attribute13,
 xxen_util.display_flexfield_value(401,'MTL_CUSTOMER_ITEMS',mci.attribute_category,'ATTRIBUTE14',mci.rowid,mci.attribute14) ci_attribute14,
 xxen_util.display_flexfield_value(401,'MTL_CUSTOMER_ITEMS',mci.attribute_category,'ATTRIBUTE15',mci.rowid,mci.attribute15) ci_attribute15,
-mp.organization_code master_organization,
+(select mp.organization_code from mtl_parameters mp where mp.organization_id=:p_master_organization_id) master_organization,
 msiv.concatenated_segments item,
 msiv.description item_description,
 mcix.preference_number rank,
@@ -106,9 +107,8 @@ from
 mtl_customer_item_xrefs mcix
 where
 :p_show_cross_references='Y' and
-mcix.master_organization_id in (select mp2.master_organization_id from mtl_parameters mp2 where mp2.organization_id in (select xroa.id from xxen_report_org_access xroa where xroa.access_type='INV'))
+mcix.master_organization_id=:p_master_organization_id
 ) mcix,
-mtl_parameters mp,
 mtl_system_items_vl msiv
 where
 1=1 and
@@ -125,6 +125,5 @@ mci.container_item_org_id=msiv_mc.organization_id(+) and
 mci.detail_container_item_id=msiv_dc.inventory_item_id(+) and
 mci.container_item_org_id=msiv_dc.organization_id(+) and
 mci.customer_item_id=mcix.customer_item_id(+) and
-mcix.master_organization_id=mp.organization_id(+) and
 mcix.inventory_item_id=msiv.inventory_item_id(+) and
 mcix.master_organization_id=msiv.organization_id(+)

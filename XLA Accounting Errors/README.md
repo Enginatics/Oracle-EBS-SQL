@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-09
+last_modified_at: 2026-12-14
 title: 'XLA Accounting Errors | Oracle EBS SQL Report'
 description: 'Errors and warnings of the subledger accounting program (Create Accounting) for each ledger, application, accounting event and transaction, as the Create…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Subledger Accounting, Enginatics, R12 only, XLA, Accounting, Errors, xla_accounting_errors, fnd_application_vl, xla_events'

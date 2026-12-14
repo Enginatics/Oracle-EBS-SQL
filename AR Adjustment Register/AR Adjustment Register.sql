@@ -39,7 +39,7 @@ from
   ar_adjustments_rep_itf rx
 where
     1=1
-and rx.request_id = fnd_global.conc_request_id 
+and rx.request_id=(select xxen_ar.rx_request_id from dual)
 order by
   rx.organization_name,
   rx.functional_currency_code,

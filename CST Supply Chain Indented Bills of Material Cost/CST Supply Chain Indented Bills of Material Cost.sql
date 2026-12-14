@@ -52,7 +52,7 @@ from
  fnd_currencies               fc_assm,
  bom_parameters               bp
 where
- csbs.rollup_id             = :p_rollup_id and
+ csbs.rollup_id             = :p_rollup_id_out and
  csbs.sort_order            = 1 and
  msi_assm.inventory_item_id = csbs.top_inventory_item_id and
  msi_assm.organization_id   = csbs.top_organization_id and
@@ -151,7 +151,7 @@ from
  mtl_parameters              mp
 where
 2=2 and
- csbs.rollup_id = decode(:p_report_type_type, 1, :p_rollup_id, -1*:p_rollup_id) and
+ csbs.rollup_id = decode(:p_report_type_type, 1, :p_rollup_id_out, -1*:p_rollup_id_out) and
  csbs.bom_level <= :p_report_level_out and
  bp.organization_id (+) = csbs.component_organization_id and
  bic.component_sequence_id(+) = csbs.component_sequence_id and
@@ -251,7 +251,7 @@ from
  bom_departments          bd,
  mtl_parameters           mp2
 where
- csbs.rollup_id = decode(:p_report_type_type,1,:p_rollup_id,-1*:p_rollup_id) and
+ csbs.rollup_id = decode(:p_report_type_type,1,:p_rollup_id_out,-1*:p_rollup_id_out) and
  csbs.bom_level <= :p_report_level_out and
  bp.organization_id (+) = csbs.component_organization_id and
  bic.component_sequence_id(+) = csbs.component_sequence_id and
@@ -376,7 +376,7 @@ from
  cst_item_costs        frozen,
  cst_cost_elements     cce
 where
- csbs.rollup_id = :p_rollup_id and
+ csbs.rollup_id = :p_rollup_id_out and
  csbs.assembly_item_id = -1 and
  csbs.sort_order = 1 and
  cic.cost_type_id (+) = :p_cost_type_id and
@@ -419,11 +419,11 @@ from
  fnd_currencies              fc,
  cst_sc_bom_structures       csbs
 where
- cssr.rollup_id = :p_rollup_id and
+ cssr.rollup_id = :p_rollup_id_out and
  csbs.rollup_id = cssr.rollup_id and
  csbs.component_item_id = cssr.inventory_item_id and
  csbs.component_organization_id = cssr.organization_id and
- cssr.assignment_set_id = :p_assignment_set_id  and 
+ cssr.assignment_set_id = :p_assignment_set_id_out  and 
  msiv.inventory_item_id = cssr.inventory_item_id and
  msiv.organization_id   = cssr.organization_id   and
  hoi.organization_id    = cssr.organization_id   and
@@ -476,7 +476,7 @@ from
  mfg_lookups                  lu,
  cst_item_cost_details        cicd
 where
- cssr.rollup_id = :p_rollup_id
+ cssr.rollup_id = :p_rollup_id_out
  and ood.organization_id (+) = cssr.source_organization_id
  and pv.vendor_id (+) = cssr.vendor_id
  and pvs.vendor_site_id (+) = cssr.vendor_site_id

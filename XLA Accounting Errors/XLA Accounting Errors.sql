@@ -37,7 +37,7 @@ from
 xla_accounting_errors xae,
 fnd_application_vl fav,
 xla_events xe,
-xla_transaction_entities xte,
+xla.xla_transaction_entities xte,
 gl_ledgers gl,
 xla_event_types_vl xetv,
 xla_event_classes_vl xecv

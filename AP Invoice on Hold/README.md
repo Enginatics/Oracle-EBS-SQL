@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-14
 title: 'AP Invoice on Hold | Oracle EBS SQL Report'
 description: 'Based on Oracle standard Invoice on Hold report Source: Invoice on Hold Report (XML) Short Name: APXINROHXML For holds on a purchase order shipment, such…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Payables, Enginatics, Invoice, Hold, ap_lookup_codes, ap_invoice_lines, ap_invoice_distributions'
@@ -46,7 +46,7 @@ The [SQL source](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/AP%20I
 
 | Resource | Link |
 |---|---|
-| Excel Example Output | [AP Invoice on Hold 30-Sep-2020 221341.xlsx](https://www.enginatics.com/example/ap-invoice-on-hold/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ap-invoice-on-hold) |
+| Excel Example Output | [AP Invoice on Hold - Invoice Holds Dashboard 09-Dec-2026 162057.xlsx](https://www.enginatics.com/example/ap-invoice-on-hold/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ap-invoice-on-hold) |
 | Blitz Report™ XML Import | [AP_Invoice_on_Hold.xml](https://www.enginatics.com/xml/ap-invoice-on-hold/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ap-invoice-on-hold) |
 | SQL Source | [AP Invoice on Hold.sql](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/AP%20Invoice%20on%20Hold/AP%20Invoice%20on%20Hold.sql) |
 | Full Report on Enginatics | [www.enginatics.com/reports/ap-invoice-on-hold/](https://www.enginatics.com/reports/ap-invoice-on-hold/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ap-invoice-on-hold) |

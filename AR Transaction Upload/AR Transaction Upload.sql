@@ -6,6 +6,7 @@
 /*************************************************************************/
 -- Report Name: AR Transaction Upload
 -- Description: This upload can be used to create Invoices, Debit Memos and Credit Memos. Credit memos can be created On Account, or created and applied directly to an existing transaction (an applied credit memo).
+-- Leave the Operating Unit parameter blank to upload transactions of several operating units in one file.
 -- The 'Upload Trx Identifier' column is used to uniquely identify each individual transaction (invoice, credit memo, debit memo) to be uploaded.
 -- If the selected batch source uses manual transaction numbering, the Upload Trx Identifier will be copied to the Transaction Number column (the Oracle Transaction Number), but this can be overridden in the upload excel.
 -- If the selected transaction type uses a Manual Document Sequence, the Upload Trx Identifier will be used as the Document Sequence Value in Oracle.
@@ -15,7 +16,7 @@
 -- - Header Level Freight Lines (if permitted) – identified by leaving the Link to Line Number null
 -- - Line Level Freight Lines (if permitted) – identified by populating the Link to Line Number column
 -- For Tax Lines, and Line level Freight Lines, use the Link to Line Number to identify the Invoice Line to which the Tax Line or Freight Line should be linked. Tax Lines must be linked to a standard invoice line.
--- Note. Tax Lines and Line level Freight Lines must occur after the row containing the invoice line to which they will be linked, although it does not need to be immediately following.
+-- Note. Tax Lines and Line level Freight Lines must occur after the invoice line they are linked to, not necessarily immediately.
 -- - A Quantity and Unit Price must be specified for standard invoice lines. The upload will calculate the line amount.
 -- - You can specify a quantity and unit price for a freight line in which case the upload will calculate the line amount, or you enter the line amount directly. Only the amount is uploaded to Oracle.
 -- - For manual Tax Lines, you can enter the line amount directly. If left blank, the upload will calculate the amount based on the selected Tax Rate and the line amount from the linked standard invoice.

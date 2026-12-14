@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-10-26
+last_modified_at: 2026-12-14
 title: 'AP Trial Balance | Oracle EBS SQL Report'
 description: 'Application: Payables Source: Accounts Payable Trial Balance Short Name: APTBRPT DB package: XLATBAPREPORTPVT For scheduling the report to run…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Payables, Enginatics, R12 only, Trial, Balance, gl_daily_conversion_types'
@@ -47,7 +47,7 @@ The [SQL source](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/AP%20T
 
 | Resource | Link |
 |---|---|
-| Excel Example Output | [AP Trial Balance - Pivot Default Template 17-Jan-2023 235141.xlsx](https://www.enginatics.com/example/ap-trial-balance/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ap-trial-balance) |
+| Excel Example Output | [AP Trial Balance - Trial Balance Dashboard 09-Dec-2026 162554.xlsx](https://www.enginatics.com/example/ap-trial-balance/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ap-trial-balance) |
 | Blitz Report™ XML Import | [AP_Trial_Balance.xml](https://www.enginatics.com/xml/ap-trial-balance/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ap-trial-balance) |
 | SQL Source | [AP Trial Balance.sql](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/AP%20Trial%20Balance/AP%20Trial%20Balance.sql) |
 | Full Report on Enginatics | [www.enginatics.com/reports/ap-trial-balance/](https://www.enginatics.com/reports/ap-trial-balance/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ap-trial-balance) |

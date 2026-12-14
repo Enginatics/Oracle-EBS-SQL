@@ -79,7 +79,7 @@ count(*) over (partition by aipa.invoice_id) payments_per_invoice,
 count(*) over (partition by aipa.check_id) payments_per_check,
 (
 select
-rtrim(xmlagg(xmlelement(e,gcck.concatenated_segments||','||chr(10))).extract('//text()').getclobval(),','||chr(10)) dist_acct
+rtrim(xmlagg(xmlelement(e,gcck.concatenated_segments||','||chr(10)) order by gcck.concatenated_segments).extract('//text()').getclobval(),','||chr(10)) dist_acct
 from
 (select distinct aida.dist_code_combination_id from ap_invoice_distributions_all aida where aipa.invoice_id=aida.invoice_id) aida,
 gl_code_combinations_kfv gcck
@@ -88,7 +88,7 @@ aida.dist_code_combination_id=gcck.code_combination_id
 ) distribution_account,
 (
 select
-rtrim(xmlagg(xmlelement(e,pha.segment1||','||chr(10))).extract('//text()').getclobval(),','||chr(10)) po_number
+rtrim(xmlagg(xmlelement(e,pha.segment1||','||chr(10)) order by pha.segment1).extract('//text()').getclobval(),','||chr(10)) po_number
 from
 (select distinct pda.po_header_id from ap_invoice_distributions_all aida, po_distributions_all pda where aipa.invoice_id=aida.invoice_id and aida.po_distribution_id=pda.po_distribution_id) x,
 po_headers_all pha
@@ -97,7 +97,7 @@ x.po_header_id=pha.po_header_id
 ) po_number,
 (
 select
-rtrim(xmlagg(xmlelement(e,rsh.receipt_num||','||chr(10))).extract('//text()').getclobval(),','||chr(10)) receipt_number
+rtrim(xmlagg(xmlelement(e,rsh.receipt_num||','||chr(10)) order by rsh.receipt_num).extract('//text()').getclobval(),','||chr(10)) receipt_number
 from
 (select distinct rt.shipment_header_id from ap_invoice_distributions_all aida, rcv_transactions rt where aipa.invoice_id=aida.invoice_id and aida.rcv_transaction_id=rt.transaction_id) x,
 rcv_shipment_headers rsh

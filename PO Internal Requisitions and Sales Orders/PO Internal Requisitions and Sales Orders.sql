@@ -23,7 +23,7 @@ mp.organization_code ship_from_org,
 mp2.organization_code ship_to_org,
 msiv.concatenated_segments item,
 msiv.description item_description,
-muomv.uom_code uom_code,
+muomv.uom_code,
 xxen_util.meaning(msiv.item_type,'ITEM_TYPE',3) user_item_type,
 misv.inventory_item_status_code item_status,
 xxen_util.meaning(msiv.planning_make_buy_code,'MTL_PLANNING_MAKE_BUY',700) make_or_buy,
@@ -100,6 +100,19 @@ decode(row_number() over (partition by prla.requisition_line_id order by oola.li
 decode(row_number() over (partition by prla.requisition_line_id order by oola.line_id),1,ms.not_shipped_quantity) ir_not_shipped_quantity,
 gl.currency_code,
 &item_cost unit_cost,
+(
+select listagg(x.shipment_num,', ') within group(order by x.shipment_num)
+from
+(select distinct rsl.requisition_line_id,
+rsh.shipment_num
+from
+rcv_shipment_lines rsl,
+rcv_shipment_headers rsh
+where
+rsl.shipment_header_id=rsh.shipment_header_id) x
+where
+x.requisition_line_id=prla.requisition_line_id
+) receiving_shipment_number,
 (
 select listagg(x.receipt_num,', ')  
 within group(order by x.receipt_num) receipt_number

@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-14
 title: 'CST Supply Chain Indented Bills of Material Cost | Oracle EBS SQL Report'
 description: 'This report is based on the (static) Oracle Supply Chain Indented Bills of Material Cost Report and merely sums up the available information from the Cost…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Cost Management, BI Publisher, Enginatics, R12 only, CST, Supply, Chain, Indented, cst_sc_bom_structures, mtl_system_items_vl, mtl_item_categories'

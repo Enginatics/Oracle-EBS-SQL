@@ -87,7 +87,7 @@ where
   and rx.batch_id = ba.batch_id(+)
   and rx.batch_source_id = bas.batch_source_id(+)
   and nvl(rx.org_id, -99) = nvl(bas.org_id, -99)
-  and rx.request_id = fnd_global.conc_request_id
+  and rx.request_id=(select xxen_ar.rx_request_id from dual)
   and rx.org_id = haouv.organization_id (+)
 &il_where
 order by

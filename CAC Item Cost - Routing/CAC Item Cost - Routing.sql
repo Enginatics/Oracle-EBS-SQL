@@ -15,7 +15,7 @@
 -- Make or Buy: enter Buy, Make or leave blank to get all items (optional).
 -- Based on Rollup: enter Yes to get the rolled up items, No to get the non-rolled-up items (optional).
 -- Basis Type: enter the basis type you wish to report, such as Item, Lot, Res Units, Res Value, or Ttl Value (optional).
--- Item Status to Exclude: enter the item number status you want to exclude. Defaulted to 'Inactive' (optional).
+-- Item Status to Exclude: enter the item statuses you want to exclude. Defaulted to 'Inactive' (optional).
 -- Item Number: enter the item numbers you wish to report (optional).
 -- Organization Code: enter the specific inventory organization(s) you wish to report (optional).
 -- Operating Unit: enter the specific operating unit(s) you wish to report (optional).

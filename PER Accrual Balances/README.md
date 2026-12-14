@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-14
 title: 'PER Accrual Balances | Oracle EBS SQL Report'
 description: 'Leave balances of the employees enrolled in an accrual plan at the Effective Date, one row per assignment and plan. The figures are those of Oracle''s…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Human Resources, Enginatics, PER, Accrual, Balances, dual, per_jobs_vl, hr_all_positions_f_tl'
@@ -37,7 +37,7 @@ Business Group, Effective Date, Accrual Plan, Accrual Category, Organization, Em
 [Enginatics](https://www.enginatics.com/library/?pg=1&category%5B%5D=Enginatics&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=per-accrual-balances)
 
 ## Related Reports
-[PER Absences](/PER%20Absences/ "PER Absences Oracle EBS SQL Report"), [PER Salary History](/PER%20Salary%20History/ "PER Salary History Oracle EBS SQL Report"), [PER Payroll Element Link Upload](/PER%20Payroll%20Element%20Link%20Upload/ "PER Payroll Element Link Upload Oracle EBS SQL Report"), [PER Employee Assignments](/PER%20Employee%20Assignments/ "PER Employee Assignments Oracle EBS SQL Report"), [PAY Gross to Net Summary](/PAY%20Gross%20to%20Net%20Summary/ "PAY Gross to Net Summary Oracle EBS SQL Report"), [PAY Element Entries](/PAY%20Element%20Entries/ "PAY Element Entries Oracle EBS SQL Report"), [PAY Payroll to GL Reconciliation](/PAY%20Payroll%20to%20GL%20Reconciliation/ "PAY Payroll to GL Reconciliation Oracle EBS SQL Report"), [PER Assignment History](/PER%20Assignment%20History/ "PER Assignment History Oracle EBS SQL Report"), [PER Position Upload](/PER%20Position%20Upload/ "PER Position Upload Oracle EBS SQL Report")
+[PER Absences](/PER%20Absences/ "PER Absences Oracle EBS SQL Report"), [PER Salary History](/PER%20Salary%20History/ "PER Salary History Oracle EBS SQL Report"), [PER Payroll Element Link Upload](/PER%20Payroll%20Element%20Link%20Upload/ "PER Payroll Element Link Upload Oracle EBS SQL Report"), [PAY Gross to Net Summary](/PAY%20Gross%20to%20Net%20Summary/ "PAY Gross to Net Summary Oracle EBS SQL Report"), [PER Employee Assignments](/PER%20Employee%20Assignments/ "PER Employee Assignments Oracle EBS SQL Report"), [PAY Element Entries](/PAY%20Element%20Entries/ "PAY Element Entries Oracle EBS SQL Report"), [PAY Payroll to GL Reconciliation](/PAY%20Payroll%20to%20GL%20Reconciliation/ "PAY Payroll to GL Reconciliation Oracle EBS SQL Report"), [PER Assignment History](/PER%20Assignment%20History/ "PER Assignment History Oracle EBS SQL Report"), [PER Position Upload](/PER%20Position%20Upload/ "PER Position Upload Oracle EBS SQL Report")
 
 ## Running This SQL Without Blitz Report
 The [SQL source](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/PER%20Accrual%20Balances/PER%20Accrual%20Balances.sql) can be run in any SQL client. Some Oracle EBS SQL reports in this library use functions from the utility package [xxen_util](https://www.enginatics.com/xxen_util/true?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=per-accrual-balances) – install it first. Blitz Report™ adds parameters, Excel output with pivots, scheduling and security on top.

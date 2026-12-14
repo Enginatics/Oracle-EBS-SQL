@@ -1,9 +1,9 @@
 ---
 layout: default
-last_modified_at: 2026-10-16
+last_modified_at: 2026-12-14
 title: 'AR Adjustment Register | Oracle EBS SQL Report'
 description: 'Application: Receivables Source: Adjustment Register Short Name: ARRXARPB The report has now been enhanced to allow multiple accessible Ledgers or…'
-keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Receivables, Enginatics, R12 only, Adjustment, Register, ar_adjustments_rep_itf'
+keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Receivables, Enginatics, R12 only, Adjustment, Register, ar_adjustments_rep_itf, dual'
 permalink: /AR%20Adjustment%20Register/
 report_name: 'AR Adjustment Register'
 report_web_name: ar-adjustment-register
@@ -29,7 +29,7 @@ The report has now been enhanced to allow multiple accessible Ledgers or Operati
 Reporting Level, Reporting Context, Company Segment Low, Company Segment High, GL Date From, GL Date To, Entered Currency Low, Entered Currency High, Transaction Date Low, Transaction Date High, Transaction Due Date Low, Transaction Due Date High, Transaction Type Low, Transaction Type High, Adjustment Type Low, Adjustment Type High, Document Sequence Name, Document Sequence Number From, Document Sequence Number To
 
 ## Oracle EBS Tables Used
-[ar_adjustments_rep_itf](https://www.enginatics.com/library/?pg=1&find=ar_adjustments_rep_itf&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ar-adjustment-register)
+[ar_adjustments_rep_itf](https://www.enginatics.com/library/?pg=1&find=ar_adjustments_rep_itf&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ar-adjustment-register), [dual](https://www.enginatics.com/library/?pg=1&find=dual&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ar-adjustment-register)
 
 ## Report Categories
 [Enginatics](https://www.enginatics.com/library/?pg=1&category%5B%5D=Enginatics&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ar-adjustment-register), [R12 only](https://www.enginatics.com/library/?pg=1&category%5B%5D=R12%20only&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ar-adjustment-register)

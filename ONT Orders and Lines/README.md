@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-14
 title: 'ONT Orders and Lines | Oracle EBS SQL Report'
 description: 'Detail Sales Order or Quote header report with line item details including status, cost, project and shipping information. Show Sales Credits adds one row…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Order Management, Enginatics, ONT, Orders, Lines, dual, oe_order_sources, po_requisition_headers_all'
@@ -40,6 +40,8 @@ Operating Unit, Order Number, Quote Number, Sales Agreement Number, Customer Nam
 ## Report Categories
 [Enginatics](https://www.enginatics.com/library/?pg=1&category%5B%5D=Enginatics&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ont-orders-and-lines)
 
+## Related Reports
+[ONT Orders](/ONT%20Orders/ "ONT Orders Oracle EBS SQL Report"), [ONT Order Upload](/ONT%20Order%20Upload/ "ONT Order Upload Oracle EBS SQL Report"), [GL Account Analysis](/GL%20Account%20Analysis/ "GL Account Analysis Oracle EBS SQL Report"), [GL Account Distribution Analysis](/GL%20Account%20Distribution%20Analysis/ "GL Account Distribution Analysis Oracle EBS SQL Report"), [GL Account Analysis (Drilldown) (with inventory and WIP)](/GL%20Account%20Analysis%20%28Drilldown%29%20%28with%20inventory%20and%20WIP%29/ "GL Account Analysis (Drilldown) (with inventory and WIP) Oracle EBS SQL Report"), [ASO Quotes and Lines](/ASO%20Quotes%20and%20Lines/ "ASO Quotes and Lines Oracle EBS SQL Report"), [AR Customer Upload](/AR%20Customer%20Upload/ "AR Customer Upload Oracle EBS SQL Report"), [ONT Blanket Sales Agreements](/ONT%20Blanket%20Sales%20Agreements/ "ONT Blanket Sales Agreements Oracle EBS SQL Report")
 
 ## Running This SQL Without Blitz Report
 The [SQL source](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/ONT%20Orders%20and%20Lines/ONT%20Orders%20and%20Lines.sql) can be run in any SQL client. Some Oracle EBS SQL reports in this library use functions from the utility package [xxen_util](https://www.enginatics.com/xxen_util/true?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ont-orders-and-lines) – install it first. Blitz Report™ adds parameters, Excel output with pivots, scheduling and security on top.

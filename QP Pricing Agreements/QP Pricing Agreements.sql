@@ -93,7 +93,7 @@ qpa as
 ),
 qll as
 (
- select /*+ leading(qp_list_lines_v.qppr) use_nl(qp_list_lines_v.qpll) no_expand */
+ select /*+ leading(x qp_list_lines_v.qpll) use_nl(qp_list_lines_v.qpll) no_expand */
  -- agreement lines
  qllv.list_line_no,
  mciav.customer_item_number customer_item,
@@ -146,6 +146,7 @@ qll as
  qllv.pa_list_header_id,
  qllv.list_line_id
 from
+ (select distinct qpa.price_list_id from qpa) x,
  qp_list_lines_v qllv,
  mtl_system_items_vl msiv,
  qp_price_formulas_vl qpfv1,
@@ -153,11 +154,12 @@ from
  mtl_customer_items_all_v mciav
 where
  2=2 and
+ x.price_list_id=qllv.list_header_id and
  qllv.product_attribute_context = 'ITEM' and
  (qllv.product_attribute<>'PRICING_ATTRIBUTE1' or
   msiv.inventory_item_id is not null
  ) and
- case when qllv.product_attribute_context = 'ITEM' and qllv.product_attribute = 'PRICING_ATTRIBUTE1' then qllv.product_attr_value end = msiv.inventory_item_id(+) and
+ case when qllv.product_attribute_context = 'ITEM' and qllv.product_attribute = 'PRICING_ATTRIBUTE1' and translate(qllv.product_attr_value,'x0123456789','x') is null then qllv.product_attr_value end = msiv.inventory_item_id(+) and
  msiv.organization_id (+) = qp_util.get_item_validation_org and
  qllv.price_by_formula_id = qpfv1.price_formula_id(+) and
  qllv.generate_using_formula_id = qpfv2.price_formula_id(+) and
@@ -166,8 +168,8 @@ where
 qpb as
 (
  select
- qpbv.pricing_attr_value_from price_break_value_from,
- qpbv.pricing_attr_value_to price_break_value_to,
+ fnd_number.canonical_to_number(qpbv.pricing_attr_value_from) price_break_value_from,
+ fnd_number.canonical_to_number(qpbv.pricing_attr_value_to) price_break_value_to,
  qpbv.operand price_break_value,
  qp_qp_form_pricing_attr.Get_Formula(qpbv.price_by_formula_id) price_break_formula,
  qp_qp_form_pricing_attr.Get_Meaning (qpbv.arithmetic_operator, 'ARITHMETIC_OPERATOR') price_break_application_method,
@@ -183,6 +185,8 @@ qpb as
  qpbv.parent_list_line_id parent_list_line_id
  from
  qp_price_breaks_v qpbv
+ where
+ qpbv.parent_list_line_id in (select qll.list_line_id from qll)
 ),
 qpat as
 (
@@ -203,6 +207,7 @@ qpat as
  from
   qp_pricing_attributes qpa
  where
+ qpa.list_line_id in (select qll.list_line_id from qll) and
  nvl(qpa.pricing_attribute_context, 'VOLUME') <> 'VOLUME' and
  ( qpa.pricing_attribute_context != 'PRICING ATTRIBUTE' or
    (qpa.pricing_attribute_context = 'PRICING ATTRIBUTE' and qpa.pricing_attribute != 'PRICING_ATTRIBUTE11')

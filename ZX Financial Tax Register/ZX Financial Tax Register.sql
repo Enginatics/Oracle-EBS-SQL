@@ -314,6 +314,6 @@ to_number(to_char(zrev.gl_date,'MM'))   gl_date_month
 from
 zx_rep_extract_v zrev
 where
-request_id=fnd_global.conc_request_id
+zrev.request_id=(select xxen_zx.rx_request_id from dual)
 order by
 zrev.tax_disc_amt_funcl_curr

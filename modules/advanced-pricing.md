@@ -1,9 +1,9 @@
 ---
 layout: default
-last_modified_at: 2026-10-16
+last_modified_at: 2026-12-14
 title: 'Oracle EBS Advanced Pricing Reports | 5 SQL reports'
 description: '5 free Oracle E-Business Suite Advanced Pricing SQL reports for Excel: QP Customer Pricing Engine Request, QP Modifier Details, QP Price Lists, QP Pricing…'
-keywords: 'Oracle EBS Advanced Pricing reports, Oracle Advanced Pricing SQL, Oracle E-Business Suite, Blitz Report, mtl_system_items_vl, qp_price_breaks_v, qp_secu_list_headers_vl, mtl_parameters, hz_cust_accounts'
+keywords: 'Oracle EBS Advanced Pricing reports, Oracle Advanced Pricing SQL, Oracle E-Business Suite, Blitz Report, qp_price_breaks_v, mtl_system_items_vl, qp_secu_list_headers_vl, mtl_parameters, hz_cust_accounts'
 permalink: /modules/advanced-pricing/
 module: 'Advanced Pricing'
 module_page: true
@@ -11,7 +11,7 @@ module_page: true
 
 # Oracle EBS Advanced Pricing Reports
 
-5 ready-to-run SQL reports for **Oracle E-Business Suite Advanced Pricing**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Advanced Pricing tables in these reports are `mtl_system_items_vl`, `qp_price_breaks_v`, `qp_secu_list_headers_vl`, `mtl_parameters`, `hz_cust_accounts`, `hz_parties`.
+5 ready-to-run SQL reports for **Oracle E-Business Suite Advanced Pricing**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Advanced Pricing tables in these reports are `qp_price_breaks_v`, `mtl_system_items_vl`, `qp_secu_list_headers_vl`, `mtl_parameters`, `hz_cust_accounts`, `hz_parties`.
 
 > **Run any of these reports in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=module-advanced-pricing) – your first 30 reports are free.
 
@@ -21,7 +21,7 @@ module_page: true
 |---|---|
 | [QP Customer Pricing Engine Request](/QP%20Customer%20Pricing%20Engine%20Request/) | QP Customer Pricing Engine Request ============================== This report requests Item Selling Price information by Customer across Price Lists from the… |
 | [QP Modifier Details](/QP%20Modifier%20Details/) | Imported from BI Publisher Description: Modifier Details Report for QP Application: Advanced Pricing Source: Modifier Details (XML) Short Name: QPXPRMLSXML DB… |
-| [QP Price Lists](/QP%20Price%20Lists/) | Master data report showing the setup of price lists including item prices, calculation methods, terms and dates. |
+| [QP Price Lists](/QP%20Price%20Lists/) | Master data report showing the setup of price lists including item prices, calculation methods, terms and dates. Display Price Breaks shows each quantity or… |
 | [QP Pricing Agreements](/QP%20Pricing%20Agreements/) | Report detailing QP Pricing Agreements |
 | [QP Pricing Attribute Definitions](/QP%20Pricing%20Attribute%20Definitions/) | Lists the Pricing and Qualifiers Attributes defined for use by Advanced Pricing |
 

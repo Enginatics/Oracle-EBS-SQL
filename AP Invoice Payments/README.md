@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-14
 title: 'AP Invoice Payments | Oracle EBS SQL Report'
 description: 'Supplier invoice payment details. There can be multiple payments per invoice and one document/check can be used to pay different payments and invoices. To…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Payables, Enginatics, Invoice, Payments, iby_payment_profiles, gl_je_batches, ap_invoice_distributions_all'
@@ -43,7 +43,7 @@ The [SQL source](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/AP%20I
 
 | Resource | Link |
 |---|---|
-| Excel Example Output | [AP Invoice Payments 22-Aug-2020 224831.xlsx](https://www.enginatics.com/example/ap-invoice-payments/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ap-invoice-payments) |
+| Excel Example Output | [AP Invoice Payments - Payments Dashboard 09-Dec-2026 162057.xlsx](https://www.enginatics.com/example/ap-invoice-payments/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ap-invoice-payments) |
 | Blitz Report™ XML Import | [AP_Invoice_Payments.xml](https://www.enginatics.com/xml/ap-invoice-payments/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ap-invoice-payments) |
 | SQL Source | [AP Invoice Payments.sql](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/AP%20Invoice%20Payments/AP%20Invoice%20Payments.sql) |
 | Full Report on Enginatics | [www.enginatics.com/reports/ap-invoice-payments/](https://www.enginatics.com/reports/ap-invoice-payments/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ap-invoice-payments) |

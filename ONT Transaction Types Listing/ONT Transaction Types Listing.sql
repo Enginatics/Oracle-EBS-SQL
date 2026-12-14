@@ -43,11 +43,11 @@ xxen_util.meaning(otta.scheduling_level_code,'SCHEDULING_LEVEL',660) scheduling_
 otta.depot_repair_code,
 rr1.name invoicing_rule,
 rr2.name accounting_rule,
-rbs1.name invoicing_source,
-rbs2.name non_delivery_invoice_source,
+rbsa1.name invoicing_source,
+rbsa2.name non_delivery_invoice_source,
 otta.accounting_credit_method_code,
 otta.invoicing_credit_method_code,
-rctt.name receivables_transaction_type,
+rctta.name receivables_transaction_type,
 otta.cost_of_goods_sold_account,
 fcv.name currency_code,
 gdct.user_conversion_type,
@@ -74,9 +74,9 @@ org_organization_definitions ood,
 org_freight orf,
 ra_rules rr1,
 ra_rules rr2,
-ra_batch_sources rbs1,
-ra_batch_sources rbs2,
-ra_cust_trx_types rctt,
+ra_batch_sources_all rbsa1,
+ra_batch_sources_all rbsa2,
+ra_cust_trx_types_all rctta,
 fnd_currencies_vl fcv,
 gl_daily_conversion_types gdct,
 gl_code_combinations_kfv gcck
@@ -97,9 +97,12 @@ otta.shipping_method_code=orf.freight_code(+) and
 otta.org_id=orf.organization_id(+) and
 otta.invoicing_rule_id=rr1.rule_id(+) and
 otta.accounting_rule_id=rr2.rule_id(+) and
-otta.invoice_source_id=rbs1.batch_source_id(+) and
-otta.non_delivery_invoice_source_id=rbs2.batch_source_id(+) and
-otta.cust_trx_type_id=rctt.cust_trx_type_id(+) and
+otta.invoice_source_id=rbsa1.batch_source_id(+) and
+otta.org_id=rbsa1.org_id(+) and
+otta.non_delivery_invoice_source_id=rbsa2.batch_source_id(+) and
+otta.org_id=rbsa2.org_id(+) and
+otta.cust_trx_type_id=rctta.cust_trx_type_id(+) and
+otta.org_id=rctta.org_id(+) and
 otta.currency_code=fcv.currency_code(+) and
 otta.conversion_type_code=gdct.conversion_type(+) and
 otta.cost_of_goods_sold_account=gcck.code_combination_id(+) and

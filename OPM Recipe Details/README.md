@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-14
 title: 'OPM Recipe Details | Oracle EBS SQL Report'
 description: 'OPM (Process Manufacturing) recipe details combining recipe status, validity rules, preferences, formula product quantity and routing step / resource…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Process Manufacturing, Enginatics, R12 only, OPM, Recipe, Details, gmd_recipe_routing_steps, fm_matl_dtl, gmd_recipes_vl'
@@ -20,6 +20,8 @@ module_url: /modules/process-manufacturing/
 OPM (Process Manufacturing) recipe details combining recipe status, validity rules, preferences, formula product quantity and routing step / resource quantities. Supports data cleaning before cost roll up. Optionally shows an item category code via the Category Set parameter.
 
 Step Qty and Total Output Qty are the values of the Recipe Details form: the step quantity is the recipe's own where the recipe sets one, otherwise the routing step quantity scaled by the formula's total output over the routing quantity.
+
+Each validity rule is shown under its own organization, a global validity rule under the recipe owner organization. Organization Code can also be a cost organization: the report then also shows the validity rules of the organizations assigned to it in the OPM Financials Cost Organizations setup, as effective today.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=opm-recipe-details) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

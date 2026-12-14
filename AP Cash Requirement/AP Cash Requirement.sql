@@ -6,6 +6,7 @@
 /*************************************************************************/
 -- Report Name: AP Cash Requirement
 -- Description: Detail cash requirement report showing all unpaid or partially paid amounts, where the invoice is neither on hold nor cancelled, including invoice currency amount, exchange rate, and currency code
+-- Amount is the remaining amount less the discount available on the payment date: the Payment Date parameter or, when that is empty, the current date plus the additional payment days of the template. For supplier sites with Always Take Discount, the first discount is deducted regardless of the date. With a template set to Pay Only When Due, no discount is deducted for supplier sites that have Always Take Discount set to No.
 -- When India Localization is installed, the following GST columns are also included: CGST Amount, SGST Amount, IGST Amount, Custom Amount, Unclassified Tax Amount, Taxable Value, HSN SAC Code, CGST Rate, SGST Rate, IGST Rate, GST Supplier Registration No, GST Registration No, GST PAN No, GST TAN No.
 -- Excel Example Output: https://www.enginatics.com/example/ap-cash-requirement/
 -- Library Link: https://www.enginatics.com/reports/ap-cash-requirement/
@@ -20,7 +21,15 @@ apsa.due_date,
 hp.party_name trading_partner,
 aia.invoice_num,
 aia.invoice_date,
-ap_apxcrrcr_xmlp_pkg.c_amountformula(assa.always_take_disc_flag, apsa.discount_amount_available, apsa.discount_date, apsa.second_discount_date, apsa.second_disc_amt_available, apsa.third_discount_date, apsa.third_disc_amt_available, apsa.gross_amount, apsa.amount_remaining) amount,
+nvl(apsa.amount_remaining,0)-
+case when apt.pay_only_when_due_flag='Y' and assa.always_take_disc_flag='N' or apsa.gross_amount=0 then 0 else
+case
+when assa.always_take_disc_flag='Y' or apt.payment_date<=apsa.discount_date then nvl(apsa.discount_amount_available,0)
+when apt.payment_date<=apsa.second_discount_date then nvl(apsa.second_disc_amt_available,0)
+when apt.payment_date<=apsa.third_discount_date then nvl(apsa.third_disc_amt_available,0)
+else 0
+end*(apsa.amount_remaining/apsa.gross_amount)
+end amount,
 aia.payment_currency_code payment_currency,
 aia.pay_group_lookup_code pay_group,
 xxen_util.ap_invoice_status(aia.invoice_id,aia.invoice_amount,aia.payment_status_flag,aia.invoice_type_lookup_code,aia.validation_request_id) invoice_status,
@@ -44,20 +53,17 @@ apsa.discount_amount_remaining,
 apsa.inv_curr_gross_amount,
 aia.exchange_rate,
 aia.payment_cross_rate,
-ap_apxcrrcr_xmlp_pkg.c_base_currency_amountformula(
-assa.always_take_disc_flag,
-apsa.discount_amount_available,
-apsa.discount_date,
-apsa.second_discount_date,
-apsa.second_disc_amt_available,
-apsa.third_discount_date,
-apsa.third_disc_amt_available,
-apsa.gross_amount,
-apsa.amount_remaining,
-fc.minimum_accountable_unit,
-aia.exchange_rate,
-aia.payment_cross_rate,
-fc.precision) functional_currency_amount,
+round((
+nvl(apsa.amount_remaining,0)-
+case when apt.pay_only_when_due_flag='Y' and assa.always_take_disc_flag='N' or apsa.gross_amount=0 then 0 else
+case
+when assa.always_take_disc_flag='Y' or apt.payment_date<=apsa.discount_date then nvl(apsa.discount_amount_available,0)
+when apt.payment_date<=apsa.second_discount_date then nvl(apsa.second_disc_amt_available,0)
+when apt.payment_date<=apsa.third_discount_date then nvl(apsa.third_disc_amt_available,0)
+else 0
+end*(apsa.amount_remaining/apsa.gross_amount)
+end
+)*nvl(aia.exchange_rate,1)/nvl(aia.payment_cross_rate,1)/nvl(fc.minimum_accountable_unit,power(10,-fc.precision)))*nvl(fc.minimum_accountable_unit,power(10,-fc.precision)) functional_currency_amount,
 aspa.base_currency_code functional_currency_code,
 fc.minimum_accountable_unit base_min_unit,
 fc.precision functional_precision,
@@ -84,8 +90,20 @@ ap_invoices_all aia
 fnd_currencies fc,
 hz_parties hp,
 ap_suppliers aps,
-ap_supplier_sites_all assa
-&apt_table
+ap_supplier_sites_all assa,
+(
+select
+nvl(:payment_date,trunc(sysdate)+nvl(decode(apt.payment_date_option,'EXTRADAYS',apt.addl_payment_days),0)) payment_date,
+nvl(:pay_through_date,sysdate+apt.addl_pay_thru_days) pay_through_date,
+sysdate-apt.addl_pay_from_days pay_from_date,
+decode(apt.pay_only_when_due_flag,'Y',to_date('01/01/80','MM/DD/RR'),nvl(:pay_through_date,sysdate+apt.addl_pay_thru_days)) disc_pay_thru_date,
+apt.*
+from
+(select :template_id template_id from dual) x,
+ap_payment_templates apt
+where
+x.template_id=apt.template_id(+)
+) apt
 &il_from
 where
 1=1 and

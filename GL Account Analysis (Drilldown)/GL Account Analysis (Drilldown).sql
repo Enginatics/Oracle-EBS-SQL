@@ -25,7 +25,7 @@ coalesce(x.vendor_or_customer,(select hp.party_name from hz_cust_accounts hca, h
 from
 (
 select /*+ push_pred(aida)*/
-case when count(distinct gp.period_num) over ()>1 then lpad(gp.period_num,2,'0')||' ' end||gjh.period_name period_name,
+gjh.period_name,
 gl.name ledger,
 (
 select haouv.name from hr_all_organization_units_vl haouv where

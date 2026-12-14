@@ -6,6 +6,7 @@
 /*************************************************************************/
 -- Report Name: CAC ICP PII Material Account Detail
 -- Description: Report to get the Material accounting distributions, in detail, for each item, organization and individual transaction. Including profit in inventory amounts based on your PII cost type. With the Show SLA Accounting parameter you can choose to use the Release 12 Subledger Accounting (Create Accounting) account setups by selecting Yes. And if you have not modified your SLA accounting rules, select No to allow this report to run a bit faster. Use Show Projects to display or not display the project information (project number, name, task and project cost collection status) and use Show WIP Job to display or not display the WIP job information (WIP class, class type, WIP job, description, assembly number and assembly description). To get all positive and negative amounts above a threshold value, use the Absolute Transaction Amount parameter. For Discrete, Flow and Workorderless WIP (but not Repetitive Schedules). Both Flow and Workorderless show up as the WIP Type "Flow schedule".
+-- Show Customer and Shipment adds the order line, customer PO, delivery and the sold-to customer of the order for sales order, internal order and RMA transactions. Rows not linked to a shipment, such as COGS Recognition and RMA receipts, have no delivery. The template Cost of Sales shows one row per transaction and account with the cost element amounts summed; its Quantity (Max) is the transaction quantity and its Item Cost (Sum) the unit cost.
 -- Note: The SQL logic and code for this report is identical to the CAC Material Account Summary report.
 -- Hidden Parameters:
 -- ================
@@ -145,6 +146,7 @@ mtr.reason_name reason,
 mtr.description reason_description,
 &show_document_number
 case when x.transaction_source_type_id in (2,8,12,101) then (select ottt.name from oe_order_lines_all oola, oe_order_headers_all ooha, oe_transaction_types_tl ottt where x.trx_source_line_id=oola.line_id and oola.header_id=ooha.header_id and ooha.order_type_id=ottt.transaction_type_id and ottt.language=userenv('lang')) end order_type,
+&p_show_customer
 br.resource_code sub_element,
 x.transaction_id,
 x.transfer_transaction_id,
@@ -198,6 +200,7 @@ mmt.transaction_id,
 mmt.transfer_transaction_id,
 mmt.parent_transaction_id,
 mmt.trx_source_line_id,
+mmt.picking_line_id,
 mmt.cost_update_id,
 mta.transaction_date,
 mta.creation_date,
@@ -298,6 +301,7 @@ wpii,
 gl_code_combinations gcc,
 &mtl_sla_tables
 &project_tables
+&customer_tables
 mtl_secondary_inventories msub,
 mtl_transaction_reasons mtr,
 cst_cost_groups ccg,
@@ -336,6 +340,7 @@ x.transfer_cost_group_id=ccg_xfer.cost_group_id(+) and
 x.cost_element_id=cce.cost_element_id(+) and
 x.resource_id=br.resource_id(+)
 &project_table_joins
+&customer_table_joins
 &mtl_sla_table_joins
 &mtl_non_sla_table_joins
 order by

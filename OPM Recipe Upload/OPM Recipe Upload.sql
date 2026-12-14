@@ -15,6 +15,7 @@
 -- Org Operation: the activity factor of an operation activity in an organization.
 -- Org Resource: the usage, process quantity, capacities and process parameters of an operation resource in an organization.
 -- Sub Organization Code is required on Process Loss, Org Operation and Org Resource rows. Each template shows the columns of one row type.
+-- As in the Recipes window, the rows of an existing recipe are rejected while its status does not allow changes (Request Approval, On Hold, Frozen, Obsolete/Archived) or it is marked for purge. The download leaves such recipes out unless Include Non-Updatable Recipes is Yes.
 -- Excel Example Output: https://www.enginatics.com/example/opm-recipe-upload/
 -- Library Link: https://www.enginatics.com/reports/opm-recipe-upload/
 -- Run Report: https://demo.enginatics.com/
@@ -1320,4 +1321,5 @@ grcv.owner_organization_id in (select xroa.id from xxen_report_org_access xroa w
 :p_upload_mode like '%'||xxen_upload.action_update
 ) x
 where
-1=1
+1=1 and
+(:p_include_non_updatable is not null or x.recipe_id in (select grb.recipe_id from gmd_recipes_b grb, gmd_status_b gsb where grb.recipe_status=gsb.status_code and gsb.updateable='Y'))

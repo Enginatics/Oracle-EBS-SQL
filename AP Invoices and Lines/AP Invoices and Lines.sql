@@ -23,6 +23,7 @@
 -- When India Localization is installed, the following GST columns are also included: GST Supplier Registration No, GST PAN No, GST TAN No, Supplier GSTIN (Invoice Date), CGST Amount, SGST Amount, IGST Amount, CESS Amount, CGST Rate, SGST Rate, IGST Rate, CESS Rate, CGST Recoverable, CGST Non-Recoverable, SGST Recoverable, SGST Non-Recoverable, IGST Recoverable, IGST Non-Recoverable, Reverse Charge Flag, Place of Supply, Ship From State, Custom Amount, Unclassified Tax Amount, Unclassified Tax Rate Codes, Receipt Tax Not On Invoice, Taxable Value, HSN SAC Code.
 -- The Approval Status column and parameter show and filter the status of the invoice in the Invoice Approval Workflow.
 -- On withholding tax distributions, the withholding columns show the withholding tax and rate, the tax authority supplier and site of the tax, the gross amount subject to withholding, the payment that created the withholding when it was calculated at payment, and the invoice raised to the tax authority.
+-- On a prepayment invoice, Prepayments Applied Total shows the amount of the prepayment applied to invoices and Prepay Amount Remaining the amount still available to apply.
 -- Excel Example Output: https://www.enginatics.com/example/ap-invoices-and-lines/
 -- Library Link: https://www.enginatics.com/reports/ap-invoices-and-lines/
 -- Run Report: https://demo.enginatics.com/
@@ -171,7 +172,8 @@ ap_inv.payment_currency_code,
 decode(ap_inv.first_invoice,'Y',ap_inv.invoice_amount) invoice_amount,
 ap_inv.items_total_ items_total,
 ap_inv.retainage_total_ retainage_total,
-ap_inv.prepayments_applied_total_ prepayments_applied_total,
+nvl(ap_inv.prepay_amount_applied_,ap_inv.prepayments_applied_total_) prepayments_applied_total,
+ap_inv.prepay_amount_remaining_ prepay_amount_remaining,
 ap_inv.witholding_total_ witholding_total,
 decode(ap_inv.first_invoice,'Y',
 nvl(ap_inv.items_total_,0)
@@ -329,6 +331,8 @@ ap_inv.*,
 decode(ap_inv.first_invoice,'Y',(select ap_invoices_utility_pkg.get_item_total(ap_inv.invoice_id, ap_inv.org_id) from dual)) items_total_,
 decode(ap_inv.first_invoice,'Y',(select ap_invoices_utility_pkg.get_retained_total(ap_inv.invoice_id, ap_inv.org_id) from dual)) retainage_total_,
 decode(ap_inv.first_invoice,'Y',(select ap_invoices_utility_pkg.get_prepaid_amount(ap_inv.invoice_id) from dual)) prepayments_applied_total_,
+decode(ap_inv.first_invoice||ap_inv.invoice_type_lookup_code,'YPREPAYMENT',(select ap_invoices_utility_pkg.get_prepay_amount_applied(ap_inv.invoice_id) from dual)) prepay_amount_applied_,
+decode(ap_inv.first_invoice||ap_inv.invoice_type_lookup_code,'YPREPAYMENT',(select ap_invoices_utility_pkg.get_prepay_amount_remaining(ap_inv.invoice_id) from dual)) prepay_amount_remaining_,
 decode(ap_inv.first_invoice,'Y',(select ap_invoices_utility_pkg.get_amount_withheld(ap_inv.invoice_id) from dual)) witholding_total_,
 decode(ap_inv.first_invoice,'Y',(select ap_invoices_utility_pkg.get_freight_total(ap_inv.invoice_id, ap_inv.org_id) from dual)) freight_total_,
 decode(ap_inv.first_invoice,'Y',(select ap_invoices_utility_pkg.get_misc_total(ap_inv.invoice_id, ap_inv.org_id) from dual)) miscellaneous_total_
@@ -384,6 +388,7 @@ xe.event_type_code like '%VALIDATED%'
 apsa.due_date,
 ceil(sysdate-apsa.due_date) days_due,
 xxen_util.meaning(aia.invoice_type_lookup_code,'INVOICE TYPE',200) invoice_type,
+aia.invoice_type_lookup_code,
 aia.source invoice_source,
 aia.description invoice_description,
 (select xxen_util.meaning('Y','YES_NO',0) from fnd_attached_documents fad where to_char(aia.invoice_id)=fad.pk1_value and fad.entity_name='AP_INVOICES' and rownum=1) has_attachment,
@@ -507,8 +512,8 @@ xxen_util.concatenated_segments(aida.price_var_code_combination_id) price_varian
 xxen_util.meaning(aida.dist_match_type,'MATCH_STATUS',200) dist_match_type,
 decode(aida.match_status_flag,'A','Validated','T','Tested','S','Stopped','Never Validated') dist_match_status,
 (select pha.segment1 from po_headers_all pha where nvl((select pda.po_header_id from po_distributions_all pda where nvl(aida.po_distribution_id,aila.po_distribution_id)=pda.po_distribution_id),aia.quick_po_header_id)=pha.po_header_id) po_number,
-nvl((select max(rt.transaction_date) from rcv_transactions rt where rt.transaction_id = nvl(aida.rcv_transaction_id,aila.rcv_transaction_id) and rt.transaction_type in ('RECEIVE','DELIVER')),
-    (select max(rt.transaction_date) from rcv_transactions rt where rt.po_line_id = aila.po_line_id and rt.po_line_location_id = aila.po_line_location_id and rt.transaction_type in ('RECEIVE','DELIVER'))
+nvl((select max(rt.transaction_date) from rcv_transactions rt where rt.transaction_id=nvl(aida.rcv_transaction_id,aila.rcv_transaction_id) and rt.transaction_type in ('RECEIVE','DELIVER')),
+    (select max(rt.transaction_date) from rcv_transactions rt where rt.po_line_id=aila.po_line_id and rt.po_line_location_id=aila.po_line_location_id and rt.transaction_type in ('RECEIVE','DELIVER'))
 ) receipt_date,
 (select listagg(x.receipt_num,',') within group (order by x.receipt_num) receipt_num
 from
@@ -764,12 +769,12 @@ select distinct
  fdt.title,
  fdt.description,
  case fd.datatype_id
- when 1 then (select fdst.short_text from fnd_documents_short_text fdst where fdst.media_id = fd.media_id)
+ when 1 then (select fdst.short_text from fnd_documents_short_text fdst where fdst.media_id=fd.media_id)
  when 5 then fd.url
- when 6 then (select fl.file_name from fnd_lobs fl where fl.file_id = fd.media_id)
+ when 6 then (select fl.file_name from fnd_lobs fl where fl.file_id=fd.media_id)
  else null
  end content,
- case when fd.datatype_id = 6 then fd.media_id else null end file_id
+ case when fd.datatype_id=6 then fd.media_id else null end file_id
  from
  fnd_attached_documents fad,
  fnd_documents fd,
@@ -777,13 +782,13 @@ select distinct
  fnd_document_datatypes fdd,
  fnd_document_categories_tl fdct
  where
- fad.document_id = fd.document_id and
- fd.document_id = fdt.document_id and
- fdt.language = userenv('lang') and
- fd.datatype_id = fdd.datatype_id and
- fdd.language = userenv('lang') and
- fd.category_id = fdct.category_id and
- fdct.language = userenv('lang') and
+ fad.document_id=fd.document_id and
+ fd.document_id=fdt.document_id and
+ fdt.language=userenv('lang') and
+ fd.datatype_id=fdd.datatype_id and
+ fdd.language=userenv('lang') and
+ fd.category_id=fdct.category_id and
+ fdct.language=userenv('lang') and
  fd.datatype_id in (1,5,6)
 ) attchmt,
 gl_code_combinations_kfv gcck

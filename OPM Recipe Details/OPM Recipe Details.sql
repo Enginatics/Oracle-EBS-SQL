@@ -7,6 +7,7 @@
 -- Report Name: OPM Recipe Details
 -- Description: OPM (Process Manufacturing) recipe details combining recipe status, validity rules, preferences, formula product quantity and routing step / resource quantities. Supports data cleaning before cost roll up. Optionally shows an item category code via the Category Set parameter.
 -- Step Qty and Total Output Qty are the values of the Recipe Details form: the step quantity is the recipe's own where the recipe sets one, otherwise the routing step quantity scaled by the formula's total output over the routing quantity.
+-- Each validity rule is shown under its own organization, a global validity rule under the recipe owner organization. Organization Code can also be a cost organization: the report then also shows the validity rules of the organizations assigned to it in the OPM Financials Cost Organizations setup, as effective today.
 -- Excel Example Output: https://www.enginatics.com/example/opm-recipe-details/
 -- Library Link: https://www.enginatics.com/reports/opm-recipe-details/
 -- Run Report: https://demo.enginatics.com/
@@ -124,19 +125,18 @@ gor.oprn_line_id=goa.oprn_line_id
 where
 1=1 and
 ood.organization_id in (select xroa.id from xxen_report_org_access xroa where xroa.access_type='INV') and
-grv.owner_organization_id=ood.organization_id and
 grv.recipe_id=grvr.recipe_id and
-grvr.organization_id=ood.organization_id and
+nvl(grvr.organization_id,grv.owner_organization_id)=ood.organization_id and
 msiv.inventory_item_id=grvr.inventory_item_id and
-msiv.organization_id=grvr.organization_id and
+msiv.organization_id=nvl(grvr.organization_id,grv.owner_organization_id) and
 gsv_r.status_code(+)=grv.recipe_status and
 gsv_v.status_code(+)=grvr.validity_rule_status and
 grv.routing_id=frh.routing_id(+) and
 grv.formula_id=ffmb.formula_id and
 grv.formula_id=ff.formula_id(+) and
 grv.routing_id=aa.routing_id(+) and
-grvr.organization_id=cat.organization_id(+) and
-grvr.inventory_item_id=cat.inventory_item_id(+) and
+msiv.organization_id=cat.organization_id(+) and
+msiv.inventory_item_id=cat.inventory_item_id(+) and
 grv.recipe_status<>'1000'
 order by
 ood.organization_code,
