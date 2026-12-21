@@ -13,6 +13,7 @@
 -- Pivot: Transactions Available by Bank Account, Source and Type
 -- Source: Transactions Available for Reconciliation Report (CEXAVTRX)
 -- DB package: CECEXSTMRRXMLPPKG (required to initialize security)
+-- Overview of the Cash Management reports and their use cases: https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/
 -- Excel Example Output: https://www.enginatics.com/example/ce-transactions-available-for-reconciliation/
 -- Library Link: https://www.enginatics.com/reports/ce-transactions-available-for-reconciliation/
 -- Run Report: https://demo.enginatics.com/

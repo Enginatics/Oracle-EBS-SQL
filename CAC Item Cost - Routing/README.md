@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-21
 title: 'CAC Item Cost & Routing | Oracle EBS SQL Report'
 description: 'Report to show detailed item costs for buy and make items for one or any two cost types. If you enter multiple cost types you will get a row-by-row…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Cost Accounting, Enginatics, CAC, Item, Cost, Routing, cst_activities, mtl_parameters, hr_organization_information'

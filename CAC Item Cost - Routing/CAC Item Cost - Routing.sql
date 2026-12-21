@@ -80,6 +80,9 @@ msiv.std_lot_size,
 bd.department_code department,
 xxen_util.meaning(x.level_type,'CST_LEVEL',700) level_type,
 x.operation_seq_num operation_seq_number,
+bos.operation_description,
+bos.effectivity_date operation_effectivity_date,
+bos.disable_date operation_disable_date,
 x.resource_seq_num resource_seq_number,
 mp_src.organization_code source_org,
 x.allocation_percent,
@@ -120,6 +123,7 @@ cicd.cost_type_id,
 cicd.department_id,
 cicd.level_type,
 cicd.operation_seq_num,
+cicd.operation_sequence_id,
 cicd.resource_seq_num,
 cicd.source_organization_id,
 cicd.allocation_percent,
@@ -142,6 +146,7 @@ cic.cost_type_id,
 bos.department_id,
 null,
 bos.operation_seq_num,
+bos.operation_sequence_id,
 bores.resource_seq_num,
 null,
 null,
@@ -174,6 +179,7 @@ br.allow_costs_flag=2
 cst_cost_elements cce,
 bom_resources br,
 bom_departments bd,
+bom_operation_sequences bos,
 mtl_parameters mp_src
 where
 1=1 and
@@ -196,6 +202,7 @@ cic.cost_type_id=x.cost_type_id and
 x.cost_element_id=cce.cost_element_id and
 x.resource_id=br.resource_id(+) and
 x.department_id=bd.department_id(+) and
+x.operation_sequence_id=bos.operation_sequence_id(+) and
 x.source_organization_id=mp_src.organization_id(+)
 order by
 ledger,

@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-21
 title: 'CE Bank Branches | Oracle EBS SQL Report'
 description: 'This Report is the repository of all bank branches covering both internal and external bank accounts and will list the bank branches along with an…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Cash Management, Enginatics, R12 only, Bank, Branches, ce_bank_accounts, iby_ext_bank_accounts, iby_pmt_instr_uses_all'
@@ -21,6 +21,8 @@ This Report is the repository of all bank branches covering both internal and ex
 -Internal
 -Supplier
 -Customer
+
+Overview of the Cash Management reports and their use cases: <a href="https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ce-bank-branches" rel="nofollow" target="_blank">https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ce-bank-branches</a>
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ce-bank-branches) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

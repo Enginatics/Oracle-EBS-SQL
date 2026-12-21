@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-23
+last_modified_at: 2026-12-21
 title: 'Oracle EBS Inventory Reports | 54 SQL reports'
 description: '54 free Oracle E-Business Suite Inventory SQL reports for Excel: INV ABC assignments, INV Aging, INV Customer Item Cross References, INV Cycle count…'
 keywords: 'Oracle EBS Inventory reports, Oracle Inventory SQL, Oracle E-Business Suite, Blitz Report, mtl_system_items_vl, xxen_report_org_access, org_organization_definitions, mtl_parameters, mtl_item_locations_kfv'
@@ -59,7 +59,7 @@ module_page: true
 | [INV Organization Access](/INV%20Organization%20Access/) | Inventory organization access for all responsibilities, either through hr security profile or individual orgaccess assignment. |
 | [INV Organization Parameters](/INV%20Organization%20Parameters/) |  |
 | [INV Period Close Pending Transactions](/INV%20Period%20Close%20Pending%20Transactions/) | Summary report to display the pending transaction counts as found in the Inventory Account Periods Close form, checking open receipts, pending shipments… |
-| [INV Physical Inventory Adjustments](/INV%20Physical%20Inventory%20Adjustments/) | Imported from BI Publisher Description: Physical inventory adjustments report Application: Inventory Source: Physical inventory adjustments report (XML) Short… |
+| [INV Physical Inventory Adjustments](/INV%20Physical%20Inventory%20Adjustments/) | For process manufacturing (OPM) organizations, the values use the OPM item cost of the cost period that contains the physical inventory date, or of the latest… |
 | [INV Physical Inventory Locator Count Sheet](/INV%20Physical%20Inventory%20Locator%20Count%20Sheet/) | Count sheet listing every active stock locator of the quantity tracked subinventories, as an alternative to printed physical inventory tags. One row per item… |
 | [INV Physical Inventory Tags](/INV%20Physical%20Inventory%20Tags/) | Imported from BI Publisher Description: Physical Inventory Tags Application: Inventory Source: Physical Inventory Tags (XML) Short Name: INVARPTPXML DB… |
 | [INV Physical inventory accuracy analysis](/INV%20Physical%20inventory%20accuracy%20analysis/) | Imported from BI Publisher Description: Physical inventory accuracy analysis Application: Inventory Source: Physical inventory accuracy analysis (XML) Short… |

@@ -9,6 +9,7 @@
 -- Source: Bank Statement Import Execution Report
 -- Short Name: CEIMPERR
 -- DB package: CECEXINERRXMLPPKG
+-- Overview of the Cash Management reports and their use cases: https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/
 -- Excel Example Output: https://www.enginatics.com/example/ce-bank-statement-import-execution/
 -- Library Link: https://www.enginatics.com/reports/ce-bank-statement-import-execution/
 -- Run Report: https://demo.enginatics.com/

@@ -8,6 +8,8 @@
 -- Description: PO headers, lines, receiving transactions and corresponding AP invoices
 -- When India Localization is installed, the following GST columns are also included: GST Registration No, GST PAN No, GST TAN No, CGST Amount, SGST Amount, IGST Amount, CGST Rate, SGST Rate, IGST Rate, Custom Amount, Unclassified Tax Amount, Taxable Value, HSN SAC Code.
 -- Purchasing document security (Setup > Purchasing > Document Types) applies to the listed purchase orders and releases, so users see the documents the Purchase Order Summary form shows them. Profile Blitz Report Disable PO Document Security switches it off.
+-- Show Receipts and Invoices = No lists one row per shipment (one per distribution when Show Distributions is Yes), without the receiving transactions and AP invoice lines that repeat a shipment.
+-- An AP invoice line matched to a receipt is listed with that receipt. An invoice line matched to the purchase order only is listed once per shipment, with the first receipt.
 -- Excel Example Output: https://www.enginatics.com/example/po-headers-and-lines/
 -- Library Link: https://www.enginatics.com/reports/po-headers-and-lines/
 -- Run Report: https://demo.enginatics.com/
@@ -170,8 +172,8 @@ sum(decode(polla.matching_basis,'AMOUNT',
 from
 po_line_locations_all polla
 where
-polla.po_header_id = pha.po_header_id and
-polla.shipment_type != 'SCHEDULED'
+polla.po_header_id=pha.po_header_id and
+polla.shipment_type<>'SCHEDULED'
 ) po_matched_amount,
 pra.release_num release,
 pra.revision_num release_revision,
@@ -200,7 +202,7 @@ to_number(null) break_price_discount,
 decode(:p_show_distributions,'Y',pda.quantity_ordered,plla.quantity) quantity,
 decode(:p_show_distributions,'Y',pda.quantity_ordered,plla.quantity)*nvl(plla.price_override,pla.unit_price) amount,
 pha.currency_code currency,
-(select gdct.user_conversion_type from gl_daily_conversion_types gdct where gdct.conversion_type = pha.rate_type) exchange_rate_type,
+(select gdct.user_conversion_type from gl_daily_conversion_types gdct where gdct.conversion_type=pha.rate_type) exchange_rate_type,
 pha.rate_date exchange_rate_date,
 pha.rate exchange_rate,
 (
@@ -361,7 +363,8 @@ pha.po_header_id,
 pla.po_line_id,
 plla.line_location_id,
 pra.po_release_id,
-rt.transaction_id rcv_transaction_id
+rt.transaction_id rcv_transaction_id,
+min(rt.transaction_id) over (partition by plla.line_location_id,pda.po_distribution_id) first_rcv_transaction_id
 from
 po_headers_all pha,
 (
@@ -381,7 +384,7 @@ po_line_locations_all plla,
 (
 select
 pda.*,
-(select gsob.chart_of_accounts_id from gl_sets_of_books gsob where gsob.set_of_books_id = pda.set_of_books_id) chart_of_accounts_id
+(select gsob.chart_of_accounts_id from gl_sets_of_books gsob where gsob.set_of_books_id=pda.set_of_books_id) chart_of_accounts_id
 from
 po_distributions_all pda
 where
@@ -499,7 +502,7 @@ rsl.shipment_line_id=rt.shipment_line_id(+) and
 rt.transaction_type(+)='RECEIVE' and
 rt.employee_id=ppx2.person_id(+) and
 rt.location_id=hla.location_id(+) and
-rt.organization_id=mp2.organization_id(+)
+rt.organization_id=mp2.organization_id(+)&lp_receipts_off
 union all
 --Q2 Blanket and Contract Purchase Agreements
 select
@@ -523,8 +526,8 @@ sum(decode(polla.matching_basis,'AMOUNT',
 from
 po_line_locations_all polla
 where
-polla.po_header_id = pha.po_header_id and
-polla.shipment_type != 'SCHEDULED'
+polla.po_header_id=pha.po_header_id and
+polla.shipment_type<>'SCHEDULED'
 ) po_matched_amount,
 null release,
 null release_status,
@@ -553,7 +556,7 @@ plla.price_discount break_price_discount,
 null quantity,
 null amount,
 pha.currency_code currency,
-(select gdct.user_conversion_type from gl_daily_conversion_types gdct where gdct.conversion_type = pha.rate_type) exchange_rate_type,
+(select gdct.user_conversion_type from gl_daily_conversion_types gdct where gdct.conversion_type=pha.rate_type) exchange_rate_type,
 pha.rate_date exchange_rate_date,
 pha.rate exchange_rate,
 null wip_job,
@@ -577,7 +580,7 @@ from
 po_action_history pah
 where
 pha.po_header_id=pah.object_id and
-pah.object_type_code = 'PA' and
+pah.object_type_code='PA' and
 pah.object_sub_type_code=pha.type_lookup_code and
 pah.action_code='APPROVE'
 ) approved_date,
@@ -646,7 +649,8 @@ pha.po_header_id,
 pla.po_line_id,
 plla.line_location_id,
 null po_release_id,
-null rcv_transaction_id
+null rcv_transaction_id,
+null first_rcv_transaction_id
 from
 po_headers_all pha,
 (
@@ -737,8 +741,8 @@ fnd_documents_short_text fdst,
 fnd_documents_long_text fdlt
 &il_from
 where
-x.line_location_id=aila.po_line_location_id(+) and
-(x.rcv_transaction_id=aila.rcv_transaction_id or x.rcv_transaction_id is null or aila.rcv_transaction_id is null) and
+x.line_location_id=aila.po_line_location_id(+)&lp_invoices_off and
+nvl(x.rcv_transaction_id,-1)=decode(x.first_rcv_transaction_id,null,-1,nvl(aila.rcv_transaction_id(+),x.first_rcv_transaction_id)) and
 nvl(aila.discarded_flag(+),'N')='N' and
 aila.invoice_id=aia.invoice_id(+) and
 to_char(x.po_line_id)=fad.pk1_value(+) and

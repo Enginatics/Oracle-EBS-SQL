@@ -13,9 +13,11 @@
 -- - Plan Elements (collection element assignments, prompts, flags)
 -- - Element Values (value lookups per element)
 -- - Action Triggers (trigger sequences and conditions per element)
--- - Actions (action assignments per trigger, including assign type, assigned element, alert action set and action, status code)
+-- - Actions (action assignments per trigger, including assign type, assigned element, content of the alert, status code)
 -- - Action Outputs (output variable mappings per action)
--- Multiple actions of the same action type can coexist under one action trigger (e.g. two Assign value actions with different formulas, or two Send email actions with different alert sets). Actions are identified by the natural key (action trigger, action name, assign type, assigned element, alert action set, alert action, status code, action message); changing any of these fields creates a new action rather than updating an existing one. Use Delete=Yes to remove an obsolete action.
+-- Multiple actions of the same action type can coexist under one action trigger (e.g. two Assign value actions with different formulas, or two Send email actions with different alerts). Actions are identified by the natural key (action trigger, action name, assign type, assigned element, alert action, status code, action message); changing any of these fields creates a new action rather than updating an existing one. Use Delete=Yes to remove an obsolete action.
+-- The actions Send an electronic mail notification, Execute a SQL script, Execute an operating system script and Launch a concurrent request keep their recipients, text, script or program in an Oracle Alert action. The Alert columns show this content. Every uploaded action gets its own alert with the content entered, so plans can be copied to another plan, organization or instance. A new alert gets a new name; a repeated upload of the same file finds it by the original name and updates its content. Without content in the Alert columns, an action takes a copy of the existing alert named in Alert Action.
+-- Action Low Value and Action High Value take fixed values or specification limits (e.g. Lower Specification Limit and Upper Specification Limit). The two cannot be mixed in one action trigger.
 -- Result Column shows the column of the quality results table that holds the element's values. A new element takes the result column entered, so a plan copied from another instance keeps its result columns; without one it takes the next free column of its type. The result column of an element already in a plan cannot be changed.
 -- CAR (Corrective Action Request) actions are not yet supported.
 -- Upload Modes
@@ -87,6 +89,15 @@ to_char(null) assign_type,
 to_char(null) assigned_element,
 to_char(null) alert_action_set,
 to_char(null) alert_action,
+to_char(null) alert_distribution_list,
+to_char(null) alert_to,
+to_char(null) alert_cc,
+to_char(null) alert_bcc,
+to_char(null) alert_subject,
+to_char(null) alert_text,
+to_char(null) alert_file_name,
+to_char(null) alert_arguments,
+to_char(null) alert_program,
 to_char(null) status_code,
 to_char(null) action_message,
 to_char(null) output_variable,
@@ -146,6 +157,15 @@ to_char(null) assign_type,
 to_char(null) assigned_element,
 to_char(null) alert_action_set,
 to_char(null) alert_action,
+to_char(null) alert_distribution_list,
+to_char(null) alert_to,
+to_char(null) alert_cc,
+to_char(null) alert_bcc,
+to_char(null) alert_subject,
+to_char(null) alert_text,
+to_char(null) alert_file_name,
+to_char(null) alert_arguments,
+to_char(null) alert_program,
 to_char(null) status_code,
 to_char(null) action_message,
 to_char(null) output_variable,
@@ -209,6 +229,15 @@ to_char(null) assign_type,
 to_char(null) assigned_element,
 to_char(null) alert_action_set,
 to_char(null) alert_action,
+to_char(null) alert_distribution_list,
+to_char(null) alert_to,
+to_char(null) alert_cc,
+to_char(null) alert_bcc,
+to_char(null) alert_subject,
+to_char(null) alert_text,
+to_char(null) alert_file_name,
+to_char(null) alert_arguments,
+to_char(null) alert_program,
 to_char(null) status_code,
 to_char(null) action_message,
 to_char(null) output_variable,
@@ -277,6 +306,15 @@ to_char(null) assign_type,
 to_char(null) assigned_element,
 to_char(null) alert_action_set,
 to_char(null) alert_action,
+to_char(null) alert_distribution_list,
+to_char(null) alert_to,
+to_char(null) alert_cc,
+to_char(null) alert_bcc,
+to_char(null) alert_subject,
+to_char(null) alert_text,
+to_char(null) alert_file_name,
+to_char(null) alert_arguments,
+to_char(null) alert_program,
 to_char(null) status_code,
 to_char(null) action_message,
 to_char(null) output_variable,
@@ -340,6 +378,15 @@ to_char(null) assign_type,
 to_char(null) assigned_element,
 to_char(null) alert_action_set,
 to_char(null) alert_action,
+to_char(null) alert_distribution_list,
+to_char(null) alert_to,
+to_char(null) alert_cc,
+to_char(null) alert_bcc,
+to_char(null) alert_subject,
+to_char(null) alert_text,
+to_char(null) alert_file_name,
+to_char(null) alert_arguments,
+to_char(null) alert_program,
 to_char(null) status_code,
 to_char(null) action_message,
 to_char(null) output_variable,
@@ -399,13 +446,22 @@ to_char(null) value_code,
 to_char(null) value_description,
 qpcat.trigger_sequence action_trigger_seq,
 xxen_util.meaning(qpcat.operator,'QA_OPERATOR',700) action_operator,
-qpcat.low_value_other action_low_value,
-qpcat.high_value_other action_high_value,
+nvl(qpcat.low_value_other,xxen_util.meaning(qpcat.low_value_lookup,'QA_ACTION_TRIGGER_VALUE',700)) action_low_value,
+nvl(qpcat.high_value_other,xxen_util.meaning(qpcat.high_value_lookup,'QA_ACTION_TRIGGER_VALUE',700)) action_high_value,
 to_char(null) action_name,
 to_char(null) assign_type,
 to_char(null) assigned_element,
 to_char(null) alert_action_set,
 to_char(null) alert_action,
+to_char(null) alert_distribution_list,
+to_char(null) alert_to,
+to_char(null) alert_cc,
+to_char(null) alert_bcc,
+to_char(null) alert_subject,
+to_char(null) alert_text,
+to_char(null) alert_file_name,
+to_char(null) alert_arguments,
+to_char(null) alert_program,
 to_char(null) status_code,
 to_char(null) action_message,
 to_char(null) output_variable,
@@ -465,13 +521,22 @@ to_char(null) value_code,
 to_char(null) value_description,
 qpcat.trigger_sequence action_trigger_seq,
 xxen_util.meaning(qpcat.operator,'QA_OPERATOR',700) action_operator,
-qpcat.low_value_other action_low_value,
-qpcat.high_value_other action_high_value,
+nvl(qpcat.low_value_other,xxen_util.meaning(qpcat.low_value_lookup,'QA_ACTION_TRIGGER_VALUE',700)) action_low_value,
+nvl(qpcat.high_value_other,xxen_util.meaning(qpcat.high_value_lookup,'QA_ACTION_TRIGGER_VALUE',700)) action_high_value,
 qa.description action_name,
 decode(qpca.assign_type,'F','Formula','S','SQL Statement') assign_type,
 qc_assigned.name assigned_element,
 alas.name alert_action_set,
 ala.name alert_action,
+aldl.name alert_distribution_list,
+ala.to_recipients alert_to,
+ala.cc_recipients alert_cc,
+ala.bcc_recipients alert_bcc,
+ala.subject alert_subject,
+ala.body alert_text,
+ala.file_name alert_file_name,
+ala.argument_string alert_arguments,
+fcpv.user_concurrent_program_name alert_program,
 qpca.status_code,
 qpca.message action_message,
 to_char(null) output_variable,
@@ -490,7 +555,9 @@ qa_plan_char_actions qpca,
 qa_actions qa,
 qa_chars qc_assigned,
 alr_action_sets alas,
-alr_actions ala
+alr_actions ala,
+alr_distribution_lists aldl,
+fnd_concurrent_programs_vl fcpv
 where
 qp.organization_id=mp.organization_id and
 qpc.plan_id=qp.plan_id and
@@ -500,8 +567,14 @@ qpcat.char_id=qpc.char_id and
 qpca.plan_char_action_trigger_id=qpcat.plan_char_action_trigger_id and
 qpca.action_id=qa.action_id and
 qpca.assigned_char_id=qc_assigned.char_id(+) and
-qpca.alr_action_set_id=alas.action_set_id(+) and
-qpca.alr_action_id=ala.action_id(+) and
+case when qpca.action_id in (10,11,12,13) then qpca.alr_action_set_id end=alas.action_set_id(+) and
+alas.application_id(+)=250 and
+case when qpca.action_id in (10,11,12,13) then qpca.alr_action_id end=ala.action_id(+) and
+ala.application_id(+)=250 and
+ala.list_application_id=aldl.application_id(+) and
+ala.list_id=aldl.list_id(+) and
+ala.program_application_id=fcpv.application_id(+) and
+ala.concurrent_program_id=fcpv.concurrent_program_id(+) and
 1=1
 union all
 select
@@ -541,13 +614,22 @@ to_char(null) value_code,
 to_char(null) value_description,
 qpcat.trigger_sequence action_trigger_seq,
 xxen_util.meaning(qpcat.operator,'QA_OPERATOR',700) action_operator,
-qpcat.low_value_other action_low_value,
-qpcat.high_value_other action_high_value,
+nvl(qpcat.low_value_other,xxen_util.meaning(qpcat.low_value_lookup,'QA_ACTION_TRIGGER_VALUE',700)) action_low_value,
+nvl(qpcat.high_value_other,xxen_util.meaning(qpcat.high_value_lookup,'QA_ACTION_TRIGGER_VALUE',700)) action_high_value,
 qa.description action_name,
 decode(qpca.assign_type,'F','Formula','S','SQL Statement') assign_type,
 qc_assigned.name assigned_element,
 alas.name alert_action_set,
 ala.name alert_action,
+aldl.name alert_distribution_list,
+ala.to_recipients alert_to,
+ala.cc_recipients alert_cc,
+ala.bcc_recipients alert_bcc,
+ala.subject alert_subject,
+ala.body alert_text,
+ala.file_name alert_file_name,
+ala.argument_string alert_arguments,
+fcpv.user_concurrent_program_name alert_program,
 qpca.status_code,
 qpca.message action_message,
 qpcao.token_name output_variable,
@@ -568,7 +650,9 @@ qa_plan_char_action_outputs qpcao,
 qa_chars qc2,
 qa_chars qc_assigned,
 alr_action_sets alas,
-alr_actions ala
+alr_actions ala,
+alr_distribution_lists aldl,
+fnd_concurrent_programs_vl fcpv
 where
 qp.organization_id=mp.organization_id and
 qpc.plan_id=qp.plan_id and
@@ -580,6 +664,12 @@ qpca.action_id=qa.action_id and
 qpcao.plan_char_action_id=qpca.plan_char_action_id and
 qpcao.char_id=qc2.char_id and
 qpca.assigned_char_id=qc_assigned.char_id(+) and
-qpca.alr_action_set_id=alas.action_set_id(+) and
-qpca.alr_action_id=ala.action_id(+) and
+case when qpca.action_id in (10,11,12,13) then qpca.alr_action_set_id end=alas.action_set_id(+) and
+alas.application_id(+)=250 and
+case when qpca.action_id in (10,11,12,13) then qpca.alr_action_id end=ala.action_id(+) and
+ala.application_id(+)=250 and
+ala.list_application_id=aldl.application_id(+) and
+ala.list_id=aldl.list_id(+) and
+ala.program_application_id=fcpv.application_id(+) and
+ala.concurrent_program_id=fcpv.concurrent_program_id(+) and
 1=1

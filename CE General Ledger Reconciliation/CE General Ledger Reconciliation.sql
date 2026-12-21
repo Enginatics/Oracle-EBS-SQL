@@ -14,6 +14,7 @@
 -- Source: General Ledger Reconciliation Report
 -- Short Name: CEXRECRE
 -- DB package: CECEXRECREXMLPPKG
+-- Overview of the Cash Management reports and their use cases: https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/
 -- Excel Example Output: https://www.enginatics.com/example/ce-general-ledger-reconciliation/
 -- Library Link: https://www.enginatics.com/reports/ce-general-ledger-reconciliation/
 -- Run Report: https://demo.enginatics.com/

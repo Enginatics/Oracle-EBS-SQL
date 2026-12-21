@@ -22,8 +22,11 @@ we.wip_entity_name job,
 xxen_util.meaning(we.entity_type,'WIP_ENTITY',700) job_type,
 wl.line_code line,
 wrs.first_unit_start_date schedule_start_date,
+wdj.scheduled_completion_date job_due_date,
+wdj.scheduled_completion_date-wmt.transaction_date days_early_late,
 msiv.concatenated_segments assembly,
 msiv.description assembly_description,
+msiv.planner_code,
 wmt.fm_operation_seq_num from_operation_seq,
 wmt.fm_operation_code from_operation_code,
 bd_fm.department_code from_department,
@@ -54,6 +57,7 @@ wip_move_transactions wmt,
 wip_move_txn_allocations wmta,
 wip_repetitive_schedules wrs,
 wip_entities we,
+wip_discrete_jobs wdj,
 wip_lines wl,
 mtl_system_items_vl msiv,
 bom_departments bd_fm,
@@ -67,6 +71,7 @@ mp.organization_id=wmt.organization_id and
 wmt.transaction_id=wmta.transaction_id(+) and
 wmta.repetitive_schedule_id=wrs.repetitive_schedule_id(+) and
 wmt.wip_entity_id=we.wip_entity_id and
+wmt.wip_entity_id=wdj.wip_entity_id(+) and
 wmt.line_id=wl.line_id(+) and
 wmt.organization_id=wl.organization_id(+) and
 wmt.organization_id=msiv.organization_id(+) and

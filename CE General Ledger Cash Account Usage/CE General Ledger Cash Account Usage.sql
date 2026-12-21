@@ -11,6 +11,7 @@
 -- The following templates are available:
 -- Pivot: Bank Accounts, Assigned Cash Accounts - Pivot by Bank Account, Cash Account showing cash account usage within each bank account.
 -- Pivot: Cash Account, Assigned Bank Accounts - Pivot by Cash Account, Bank Account, showing cash account usage within each bank account.
+-- Overview of the Cash Management reports and their use cases: https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/
 -- Excel Example Output: https://www.enginatics.com/example/ce-general-ledger-cash-account-usage/
 -- Library Link: https://www.enginatics.com/reports/ce-general-ledger-cash-account-usage/
 -- Run Report: https://demo.enginatics.com/

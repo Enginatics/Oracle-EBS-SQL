@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-10-16
+last_modified_at: 2026-12-21
 title: 'WF Notifications | Oracle EBS SQL Report'
 description: 'Oracle EBS Workflow SQL report: free SQL, parameters and tables used.'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Workflow, Enginatics, R12 only, Notifications, wf_notifications, wf_item_types_vl, wf_lookups'
@@ -31,7 +31,7 @@ Notification Status, Begin Date From, Begin Date To
 [Enginatics](https://www.enginatics.com/library/?pg=1&category%5B%5D=Enginatics&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=wf-notifications), [R12 only](https://www.enginatics.com/library/?pg=1&category%5B%5D=R12%20only&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=wf-notifications)
 
 ## Related Reports
-[WF Activity Status Summary](/WF%20Activity%20Status%20Summary/ "WF Activity Status Summary Oracle EBS SQL Report"), [OKL Termination Quotes](/OKL%20Termination%20Quotes/ "OKL Termination Quotes Oracle EBS SQL Report"), [ONT Transaction Types and Line WF Processes](/ONT%20Transaction%20Types%20and%20Line%20WF%20Processes/ "ONT Transaction Types and Line WF Processes Oracle EBS SQL Report")
+[WF Activity Status Summary](/WF%20Activity%20Status%20Summary/ "WF Activity Status Summary Oracle EBS SQL Report"), [OKL Termination Quotes](/OKL%20Termination%20Quotes/ "OKL Termination Quotes Oracle EBS SQL Report"), [ONT Hold Definition Upload](/ONT%20Hold%20Definition%20Upload/ "ONT Hold Definition Upload Oracle EBS SQL Report"), [ONT Transaction Types and Line WF Processes](/ONT%20Transaction%20Types%20and%20Line%20WF%20Processes/ "ONT Transaction Types and Line WF Processes Oracle EBS SQL Report"), [ONT Order Hold Upload](/ONT%20Order%20Hold%20Upload/ "ONT Order Hold Upload Oracle EBS SQL Report")
 
 ## Running This SQL Without Blitz Report
 The [SQL source](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/WF%20Notifications/WF%20Notifications.sql) can be run in any SQL client. Some Oracle EBS SQL reports in this library use functions from the utility package [xxen_util](https://www.enginatics.com/xxen_util/true?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=wf-notifications) – install it first. Blitz Report™ adds parameters, Excel output with pivots, scheduling and security on top.

@@ -6582,7 +6582,19 @@ elsif p_object_type='VIEW' then
   do.object_type='VIEW' and
   do.object_id=v.obj#
   ) loop
-    l_ddl:='create or replace view '||p_owner||'.'||p_object_name||' as '||chr(10)||long_to_clob('SYS.VIEW$','TEXT',c.row_id);
+    dbms_lob.createtemporary(l_ddl,true);
+    w('create or replace view '||p_owner||'.'||p_object_name);
+    --the view's column names can differ from its query's aliases and are not part of view$; an invalid view can have none
+    l_sep:=' (';
+    for cc in (
+    select dtc.column_name from dba_tab_columns dtc
+    where dtc.owner=p_owner and dtc.table_name=p_object_name order by dtc.column_id
+    ) loop
+      w(l_sep||column_ref(cc.column_name));
+      l_sep:=', ';
+    end loop;
+    w(case when l_sep=', ' then ')' end||' as '||chr(10));
+    dbms_lob.append(l_ddl,long_to_clob('SYS.VIEW$','TEXT',c.row_id));
   end loop;
 elsif p_object_type='TABLE' then
   dbms_lob.createtemporary(l_ddl,true);

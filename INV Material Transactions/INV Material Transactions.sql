@@ -67,6 +67,8 @@ when mmt.transaction_source_type_id=4 then mtrh.request_number --Move Order
 end source,
 wmt.fm_operation_seq_num from_operation,
 wmt.to_operation_seq_num to_operation,
+xxen_util.client_time(wdj.scheduled_completion_date) job_due_date,
+wdj.scheduled_completion_date-mmt.transaction_date days_early_late,
 aps.vendor_name,
 aps.segment1 vendor_number,
 mtt.transaction_type_name transaction_type,
@@ -141,6 +143,7 @@ ap_suppliers aps,
 okc_k_headers_all_b okhab,
 po_requisition_headers_all prha,
 wip_entities we,
+wip_discrete_jobs wdj,
 mtl_txn_request_headers mtrh,
 (select mtln.* from mtl_transaction_lot_numbers mtln where '&show_lots'='Y') mtln,
 pa_projects_all ppa,
@@ -183,6 +186,7 @@ pha.vendor_id=aps.vendor_id(+) and
 decode(mmt.transaction_source_type_id,16,mmt.transaction_source_id)=okhab.id(+) and
 decode(mmt.transaction_source_type_id,7,mmt.transaction_source_id)=prha.requisition_header_id(+) and
 decode(mmt.transaction_source_type_id,5,mmt.transaction_source_id)=we.wip_entity_id(+) and
+decode(mmt.transaction_source_type_id,5,mmt.transaction_source_id)=wdj.wip_entity_id(+) and
 decode(mmt.transaction_source_type_id,4,mmt.transaction_source_id)=mtrh.header_id(+) and
 mmt.transaction_id=mtln.transaction_id(+) and
 mmt.project_id=ppa.project_id(+) and

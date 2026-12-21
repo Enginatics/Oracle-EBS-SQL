@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-02
+last_modified_at: 2026-12-21
 title: 'CE Bank Statement Upload | Oracle EBS SQL Report'
 description: 'CE Bank Statement Upload ======================== Loads bank statements (header and lines) into Oracle Cash Management through the bank statement open…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, R12 only, Upload, Bank, Statement, ce_statement_headers_int, ce_statement_lines_interface'
@@ -39,6 +39,8 @@ Notes
 =====
 - Statements that are already imported into Cash Management cannot be loaded again under the same statement number.
 - Rows failing the import show the Cash Management interface error messages in the result file. The standard Bank Statement Import Execution Report provides the same details.
+
+Overview of the Cash Management reports and their use cases: <a href="https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ce-bank-statement-upload" rel="nofollow" target="_blank">https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ce-bank-statement-upload</a>
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ce-bank-statement-upload) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

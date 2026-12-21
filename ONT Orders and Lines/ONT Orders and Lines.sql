@@ -9,6 +9,7 @@
 -- Show Sales Credits adds one row per sales credit of each line, taken from the line, or from the order header for lines without sales credits of their own. Credited Amount is the line extended price times the credit percent and is shown once per line and credit, so it can be summed by salesperson; the other amount columns stay on one row per line.
 -- Show Order to Cash Details adds the booked date and open holds of each line, and for the line's latest invoice the due date, the amount still due, the date it was fully paid, the latest receipt applied, and when its final accounting was created and its journal posted in the general ledger. Amount Due Remaining is shown on one row per invoice, so it can be summed. To follow lines until they are paid, leave Open only empty, so that closed orders with unpaid invoices are included.
 -- Item Catalog adds one column per descriptive element of the selected item catalogs, showing the element value of each line's item. It does not restrict the lines.
+-- Show Item Cross References adds the item's cross reference type, cross reference and description, with one row per cross reference of the item. Cross Reference Type and Cross Reference restrict the lines to items with that cross reference, and the cross reference columns to it.
 -- The bill-to balancing and account segments are those of the receivables account of the bill-to site. Sales Territory and the Territory segment columns are those of the bill-to site.
 -- When India Localization is installed, the following GST columns are also included: GST Registration No, GST PAN No, GST TAN No, CGST Amount, SGST Amount, IGST Amount, CGST Rate, SGST Rate, IGST Rate, Custom Amount, Unclassified Tax Amount, Taxable Value, HSN SAC Code, HSN Length Warning.
 -- Excel Example Output: https://www.enginatics.com/example/ont-orders-and-lines/
@@ -37,6 +38,11 @@ hp1.party_name ship_to_customer,
 hca1.account_number ship_to_customer_number,
 hcsua1.location ship_to_location,
 (select hz_format_pub.format_address(hps1.location_id,null,null,' , ') from dual) ship_to_address,
+hl1.address1 ship_to_address1,
+hl1.address2 ship_to_address2,
+hl1.address3 ship_to_address3,
+hl1.address4 ship_to_address4,
+nvl2(hl1.city,hl1.city||', ',null)||nvl2(hl1.state,hl1.state||', ',null)||nvl2(hl1.postal_code,hl1.postal_code||', ',null)||hl1.country ship_to_city_state_zip_country,
 ftv1.territory_short_name ship_to_country,
 coalesce(hcsua1.tax_reference,hp1.tax_reference,hp1.jgzz_fiscal_code) ship_to_tax_reference,
 hp3.party_name intermediate_ship_to_customer,
@@ -51,6 +57,11 @@ hp2.party_name bill_to_customer,
 hca2.account_number bill_to_customer_number,
 hcsua2.location bill_to_location,
 (select hz_format_pub.format_address(hps2.location_id,null,null,' , ') from dual) bill_to_address,
+hl2.address1 bill_to_address1,
+hl2.address2 bill_to_address2,
+hl2.address3 bill_to_address3,
+hl2.address4 bill_to_address4,
+nvl2(hl2.city,hl2.city||', ',null)||nvl2(hl2.state,hl2.state||', ',null)||nvl2(hl2.postal_code,hl2.postal_code||', ',null)||hl2.country bill_to_city_state_zip_country,
 ftv2.territory_short_name bill_to_country,
 coalesce(hcsua2.tax_reference,hp2.tax_reference,hp2.jgzz_fiscal_code) bill_to_tax_reference,
 nvl2(gcc.code_combination_id,fnd_flex_xml_publisher_apis.process_kff_combination_1('acct_flex_bal_seg','SQLGL','GL#',gcc.chart_of_accounts_id,null,gcc.code_combination_id,'GL_BALANCING','Y','VALUE'),null) bill_to_balancing_segment,
@@ -83,8 +94,8 @@ x.invoice_gl_date,
 x.invoice_status,
 x.invoice_currency,
 x.invoice_line,
-case when row_number() over (partition by x.line_id order by wnd.name nulls last) = 1 then x.invoice_amount else null end invoice_amount,
-case when row_number() over (partition by x.line_id order by wnd.name nulls last) = 1 then x.invoice_accounted_amount else null end invoice_accounted_amount,
+case when row_number() over (partition by x.line_id order by wnd.name nulls last)=1 then x.invoice_amount end invoice_amount,
+case when row_number() over (partition by x.line_id order by wnd.name nulls last)=1 then x.invoice_accounted_amount end invoice_accounted_amount,
 &o2c_columns
 x.warehouse,
 x.order_warehouse,
@@ -106,25 +117,26 @@ x.cancel_date,
 x.cancelled_by,
 x.cancel_reason,
 x.return_reason,
-case when row_number() over (partition by x.line_id order by wnd.name nulls last) = 1 then x.cancelled_quantity else null end cancelled_quantity,
-case when row_number() over (partition by x.line_id order by wnd.name nulls last) = 1 then x.cancelled_amount else null end cancelled_amount,
+case when row_number() over (partition by x.line_id order by wnd.name nulls last)=1 then x.cancelled_quantity end cancelled_quantity,
+case when row_number() over (partition by x.line_id order by wnd.name nulls last)=1 then x.cancelled_amount end cancelled_amount,
 x.item,
 x.description,
 x.item_type,
 x.user_item_type,
 &category_columns
 &item_catalog_columns
+&xref_columns
 x.uom,
 x.list_price,
 x.discounted_price,
 x.unit_selling_price,
-case when row_number() over (partition by x.line_id order by wnd.name nulls last) = 1 then x.quantity else null end quantity,
-case when row_number() over (partition by x.line_id order by wnd.name nulls last) = 1 then x.extended_price else null end extended_price,
-case when row_number() over (partition by x.line_id order by wnd.name nulls last) = 1 then x.line_charges else null end line_charges,
-case when row_number() over (partition by x.line_id order by wnd.name nulls last) = 1 then x.tax_amount else null end tax_amount,
+case when row_number() over (partition by x.line_id order by wnd.name nulls last)=1 then x.quantity end quantity,
+case when row_number() over (partition by x.line_id order by wnd.name nulls last)=1 then x.extended_price end extended_price,
+case when row_number() over (partition by x.line_id order by wnd.name nulls last)=1 then x.line_charges end line_charges,
+case when row_number() over (partition by x.line_id order by wnd.name nulls last)=1 then x.tax_amount end tax_amount,
 x.tax_code,
 x.calculate_price_flag,
-case when row_number() over (partition by x.line_id order by wnd.name nulls last) = 1 then x.pricing_quantity else null end pricing_quantity,
+case when row_number() over (partition by x.line_id order by wnd.name nulls last)=1 then x.pricing_quantity end pricing_quantity,
 x.pricing_uom,
 x.pricing_date,
 to_char(x.pricing_date,'MM') pricing_month,
@@ -139,19 +151,20 @@ x.schedule_arrival_date,
 x.schedule_status,
 x.override_atp_date_code,
 x.actual_shipment_date,
-case when row_number() over (partition by x.line_id order by wnd.name nulls last) = 1 then x.shipped_quantity else null end shipped_quantity,
-case when row_number() over (partition by x.line_id order by wnd.name nulls last) = 1 then x.invoiced_quantity else null end invoiced_quantity,
+case when row_number() over (partition by x.line_id order by wnd.name nulls last)=1 then x.shipped_quantity end shipped_quantity,
+case when row_number() over (partition by x.line_id order by wnd.name nulls last)=1 then x.invoiced_quantity end invoiced_quantity,
 x.shippable_flag,
 x.ship_set,
 wnd.name delivery,
 xxen_util.client_time(wnd.creation_date) delivery_creation_date,
 xxen_util.client_time(wnd.confirm_date) confirmed_date,
-case when wda.delivery_id is not null&osc_delivery then wda.delivery_qty end delivery_qty,
+case when wda.delivery_id is not null&osc_delivery&xref_delivery then wda.delivery_qty end delivery_qty,
 wda.next_step,
 wda.release_status,
 x.project,
 x.task,
 &dff_columns2
+&ship_to_dff_columns
 x.header_created_by,
 x.header_creation_date,
 x.header_last_updated_by,
@@ -172,10 +185,10 @@ x.order_date_type_code,
 x.split_line,
 x.orig_line_id,
 x.orig_line_promise_date,
-case when row_number() over (partition by x.line_id order by wnd.name nulls last) = 1 and x.line_id = x.orig_line_id then x.orig_line_quantity else null end orig_line_quantity,
+case when row_number() over (partition by x.line_id order by wnd.name nulls last)=1 and x.line_id=x.orig_line_id then x.orig_line_quantity end orig_line_quantity,
 x.orig_line_delivery_lead_time,
 x.orig_line_actual_shipment_date,
-case when row_number() over (partition by x.line_id order by wnd.name nulls last) = 1 and x.line_id = x.orig_line_id then x.orig_line_tot_shipped_quantity else null end orig_line_tot_shipped_quantity,
+case when row_number() over (partition by x.line_id order by wnd.name nulls last)=1 and x.line_id=x.orig_line_id then x.orig_line_tot_shipped_quantity end orig_line_tot_shipped_quantity,
 nvl(xxen_util.meaning(x.deliv_in_full,'YES_NO',0),'N/A') line_dif,
 nvl(xxen_util.meaning(x.deliv_on_time,'YES_NO',0),'N/A') line_dot,
 nvl(xxen_util.meaning(decode(x.deliv_in_full||x.deliv_on_time,null,null,'YY','Y','N'),'YES_NO',0),'N/A') line_difot,
@@ -240,12 +253,12 @@ xxen_util.meaning(max(rcta.status_trx) keep (dense_rank last order by rcta.custo
   from
   ra_customer_trx_lines_all rctla
   where
-  rctla.line_type != 'FREIGHT'
+  rctla.line_type<>'FREIGHT'
  ) x
  where
  x.interface_line_context in ('INTERCOMPANY','ORDER ENTRY') and
  x.interface_line_attribute6=to_char(oola.line_id) and
- x.len <= 4000
+ x.len<=4000
 ) invoice_line,
 sum(rctla.extended_amount) over (partition by rctla.interface_line_attribute6) invoice_amount,
 max(rcta.invoice_currency_code) keep (dense_rank last order by rcta.customer_trx_id) over (partition by rctla.interface_line_attribute6) invoice_currency,
@@ -497,6 +510,7 @@ xxen_util.wsh_next_step(wdd.container_flag,wdd.released_status,wdd.source_code,w
 xxen_util.meaning(wdd.released_status,'PICK_STATUS',665)
 ) wda,
 wsh_new_deliveries wnd,
+&xref_table
 hz_cust_site_uses_all hcsua1,
 hz_cust_site_uses_all hcsua2,
 gl_code_combinations gcc,
@@ -530,6 +544,7 @@ fnd_territories_vl ftv4
 &il_from
 &osc_from
 where
+3=3 and
 x.line_id=wda.source_line_id(+) and
 wda.delivery_id=wnd.delivery_id(+) and
 x.ship_to_org_id=hcsua1.site_use_id(+) and

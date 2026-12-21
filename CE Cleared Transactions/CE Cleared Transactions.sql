@@ -14,6 +14,7 @@
 -- Pivot: Cleared Batches Summary
 -- Source: Cleared Transactions Report (CEXCLEAR)
 -- DB package: CECEXCLEARXMLPPKG (required to initialize security)
+-- Overview of the Cash Management reports and their use cases: https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/
 -- Excel Example Output: https://www.enginatics.com/example/ce-cleared-transactions/
 -- Library Link: https://www.enginatics.com/reports/ce-cleared-transactions/
 -- Run Report: https://demo.enginatics.com/

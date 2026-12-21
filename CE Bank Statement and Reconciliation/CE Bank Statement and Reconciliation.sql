@@ -27,6 +27,7 @@
 -- Bank Statement Detail Report (CEXSTMRR)
 -- Bank Statement Summary Report (CEXSTMSR)
 -- DB package: CECEXSTMRRXMLPPKG (required to initialize security)
+-- Overview of the Cash Management reports and their use cases: https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/
 -- Excel Example Output: https://www.enginatics.com/example/ce-bank-statement-and-reconciliation/
 -- Library Link: https://www.enginatics.com/reports/ce-bank-statement-and-reconciliation/
 -- Run Report: https://demo.enginatics.com/

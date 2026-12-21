@@ -1,8 +1,8 @@
 ---
 layout: default
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-21
 title: 'CE Bank Statement Import Execution | Oracle EBS SQL Report'
-description: 'Application: Cash Management Source: Bank Statement Import Execution Report Short Name: CEIMPERR DB package: CECEXINERRXMLPPKG'
+description: 'Application: Cash Management Source: Bank Statement Import Execution Report Short Name: CEIMPERR DB package: CECEXINERRXMLPPKG Overview of the Cash…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Cash Management, BI Publisher, Enginatics, R12 only, Bank, Statement, Import, Execution, ce_statement_headers_int, ce_lookups, ce_bank_accts_gt_v'
 permalink: /CE%20Bank%20Statement%20Import%20Execution/
 report_name: 'CE Bank Statement Import Execution'
@@ -21,6 +21,8 @@ Application: Cash Management
 Source: Bank Statement Import Execution Report
 Short Name: CEIMPERR
 DB package: CE_CEXINERR_XMLP_PKG
+
+Overview of the Cash Management reports and their use cases: <a href="https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ce-bank-statement-import-execution" rel="nofollow" target="_blank">https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ce-bank-statement-import-execution</a>
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ce-bank-statement-import-execution) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

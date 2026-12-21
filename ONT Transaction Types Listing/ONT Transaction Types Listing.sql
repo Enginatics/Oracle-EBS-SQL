@@ -5,7 +5,7 @@
 /*                                                                       */
 /*************************************************************************/
 -- Report Name: ONT Transaction Types Listing
--- Description: Imported Oracle standard Order Management transaction types listing, enhanced to show the setup across all operating units
+-- Description: Imported Oracle standard Order Management transaction types listing, enhanced to show the setup, including the descriptive flexfield, across all operating units
 -- Description: Transaction Types Listing Report
 -- Application: Order Management
 -- Source: Transaction Types Listing Report (XML)
@@ -33,7 +33,7 @@ xxen_util.meaning(otta.enforce_line_prices_flag,'YES_NO',0) enforce_line_prices_
 occr1.name entry_credit_check_rule,
 occr2.name shipping_credit_check_rule,
 ood.organization_name warehouse,
-orf.description shipping_method,
+xxen_util.meaning(otta.shipping_method_code,'SHIP_METHOD',3) shipping_method,
 xxen_util.meaning(otta.shipment_priority_code,'SHIPMENT_PRIORITY',660) shipment_priority,
 xxen_util.meaning(otta.freight_terms_code,'FREIGHT_TERMS',660) freight_terms,
 xxen_util.meaning(otta.fob_point_code,'FOB',222) fob,
@@ -55,6 +55,7 @@ xxen_util.meaning(otta.auto_scheduling_flag,'YES_NO',0) auto_scheduling_flag,
 xxen_util.meaning(otta.inspection_required_flag,'YES_NO',0) inspection_required_flag,
 gcck.concatenated_segments cogs_account,
 xxen_util.segments_description(otta.cost_of_goods_sold_account) cogs_description,
+&dff_columns
 xxen_util.user_name(otta.created_by) created_by,
 xxen_util.client_time(otta.creation_date) creation_date,
 xxen_util.user_name(otta.last_updated_by) last_updated_by,
@@ -71,7 +72,6 @@ oe_price_lists_v oplv,
 oe_credit_check_rules occr1,
 oe_credit_check_rules occr2,
 org_organization_definitions ood,
-org_freight orf,
 ra_rules rr1,
 ra_rules rr2,
 ra_batch_sources_all rbsa1,
@@ -93,8 +93,6 @@ otta.price_list_id=oplv.price_list_id(+) and
 otta.entry_credit_check_rule_id=occr1.credit_check_rule_id(+) and
 otta.shipping_credit_check_rule_id=occr2.credit_check_rule_id(+) and
 otta.warehouse_id=ood.organization_id(+) and
-otta.shipping_method_code=orf.freight_code(+) and
-otta.org_id=orf.organization_id(+) and
 otta.invoicing_rule_id=rr1.rule_id(+) and
 otta.accounting_rule_id=rr2.rule_id(+) and
 otta.invoice_source_id=rbsa1.batch_source_id(+) and

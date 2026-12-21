@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-21
 title: 'CE Transactions Available for Reconciliation | Oracle EBS SQL Report'
 description: 'Application: Cash Management Description: Transactions - Transactions Available for Reconciliation Provides equivalent functionality to the following…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Cash Management, Enginatics, R12 only, Transactions, Available, Reconciliation, ce_101_transactions_v, ce_185_transactions_v, ce_200_transactions_v'
@@ -27,6 +27,8 @@ Provides equivalent functionality to the following standard Oracle Forms/Reports
 
 Source: Transactions Available for Reconciliation Report (CEXAVTRX)
 DB package: CE_CEXSTMRR_XMLP_PKG (required to initialize security)
+
+Overview of the Cash Management reports and their use cases: <a href="https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ce-transactions-available-for-reconciliation" rel="nofollow" target="_blank">https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ce-transactions-available-for-reconciliation</a>
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ce-transactions-available-for-reconciliation) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

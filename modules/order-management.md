@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-21
 title: 'Oracle EBS Order Management Reports | 13 SQL reports'
 description: '13 free Oracle E-Business Suite Order Management SQL reports for Excel: ONT Audit History, ONT Blanket Sales Agreements, ONT Cancelled Orders, ONT…'
 keywords: 'Oracle EBS Order Management reports, Oracle Order Management SQL, Oracle E-Business Suite, Blitz Report, hr_all_organization_units_vl, oe_order_lines_all, oe_transaction_types_tl, oe_order_headers_all, xxen_report_org_access'
@@ -30,7 +30,7 @@ module_page: true
 | [ONT Price Adjustments and Charges](/ONT%20Price%20Adjustments%20and%20Charges/) | Price adjustments applied to sales orders: discounts, surcharges, price breaks, promotional goods and freight and special charges, one row per adjustment of an… |
 | [ONT Recurring Billing Plan](/ONT%20Recurring%20Billing%20Plan/) | Profile report showing the Sales order recurring billing plan for header and line details including status, frequency, billing period, billing amounts and… |
 | [ONT System Parameters](/ONT%20System%20Parameters/) |  |
-| [ONT Transaction Types Listing](/ONT%20Transaction%20Types%20Listing/) | Imported Oracle standard Order Management transaction types listing, enhanced to show the setup across all operating units Description: Transaction Types… |
+| [ONT Transaction Types Listing](/ONT%20Transaction%20Types%20Listing/) | Imported Oracle standard Order Management transaction types listing, enhanced to show the setup, including the descriptive flexfield, across all operating… |
 | [ONT Transaction Types and Line WF Processes](/ONT%20Transaction%20Types%20and%20Line%20WF%20Processes/) | Master data report showing the setup of order management transaction types and associated line types and workflow processes. |
 
 [← All Oracle EBS modules](/)

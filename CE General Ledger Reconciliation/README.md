@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-02
+last_modified_at: 2026-12-21
 title: 'CE General Ledger Reconciliation | Oracle EBS SQL Report'
 description: 'Application: Cash Management Description: Bank Statements - General Ledger Reconciliation Provides equivalent functionality to the following standard…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Cash Management, Enginatics, R12 only, General, Ledger, Reconciliation, gl_balances, gl_code_combinations, ce_bank_accounts'
@@ -28,6 +28,8 @@ Provides equivalent functionality to the following standard Oracle Forms/Reports
 Source: General Ledger Reconciliation Report
 Short Name: CEXRECRE
 DB package: CE_CEXRECRE_XMLP_PKG
+
+Overview of the Cash Management reports and their use cases: <a href="https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ce-general-ledger-reconciliation" rel="nofollow" target="_blank">https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ce-general-ledger-reconciliation</a>
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ce-general-ledger-reconciliation) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

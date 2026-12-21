@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-21
 title: 'CST COGS Revenue Matching | Oracle EBS SQL Report'
 description: 'Imported from Concurrent Program Application: Bills of Material Source: COGS Revenue Matching Report Short Name: CSTRCMRX The COGS/Revenue Matching Report…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Cost Management, Enginatics, R12 only, CST, COGS, Revenue, Matching, cst_revenue_cogs_match_lines, cst_cogs_events, oe_order_lines_all'

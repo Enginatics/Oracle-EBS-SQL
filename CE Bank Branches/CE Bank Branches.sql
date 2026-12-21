@@ -9,6 +9,7 @@
 -- -Internal
 -- -Supplier
 -- -Customer
+-- Overview of the Cash Management reports and their use cases: https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/
 -- Excel Example Output: https://www.enginatics.com/example/ce-bank-branches/
 -- Library Link: https://www.enginatics.com/reports/ce-bank-branches/
 -- Run Report: https://demo.enginatics.com/

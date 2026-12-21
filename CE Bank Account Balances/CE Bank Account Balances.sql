@@ -36,6 +36,7 @@
 -- Bank Account Balance Range Day Report (CEBABRGR)
 -- Bank Account Balance Actual vs Projected Report (CEBABAPR)
 -- DB package: CECEXSTMRRXMLPPKG (required to initialize security)
+-- Overview of the Cash Management reports and their use cases: https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/
 -- Excel Example Output: https://www.enginatics.com/example/ce-bank-account-balances/
 -- Library Link: https://www.enginatics.com/reports/ce-bank-account-balances/
 -- Run Report: https://demo.enginatics.com/

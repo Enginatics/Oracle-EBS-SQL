@@ -14,6 +14,7 @@
 -- - Cash In Transit Detail - Detail Extract
 -- Source: Cash in Transit (CEXCSHTR)
 -- DB package: CECEXCSHTRXMLPPKG (required to initialize security)
+-- Overview of the Cash Management reports and their use cases: https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/
 -- Excel Example Output: https://www.enginatics.com/example/ce-cash-in-transit/
 -- Library Link: https://www.enginatics.com/reports/ce-cash-in-transit/
 -- Run Report: https://demo.enginatics.com/

@@ -152,7 +152,7 @@ perpetual_qry_1 as
     1=1 and
     crcml.ledger_id = :p_ledger_id and
     crcml.pac_cost_type_id is null and
-    cce.event_date<=:p_gps_end_dt and
+    cce.event_date<:p_gps_end_dt+1 and
     cce.event_date>=:p_gps_start_dt and
     cce.cogs_om_line_id = crcml.cogs_om_line_id and
     gl.ledger_id = crcml.ledger_id and
@@ -254,7 +254,7 @@ perpetual_qry_2 as
   hca.party_id = hp.party_id and
   cce.cogs_om_line_id = pq1.cogs_om_line_id and
   cce.event_type in (1,2) and
-  cce.event_date<=:p_gps_end_dt and
+  cce.event_date<:p_gps_end_dt+1 and
   cce.event_date>=:p_gps_start_dt and
   crcml.cogs_om_line_id = pq1.cogs_om_line_id and
   crcml.pac_cost_type_id is null and

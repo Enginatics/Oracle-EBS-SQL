@@ -11,6 +11,7 @@
 -- Source: Asset Additions Report (XML)
 -- Short Name: FAS420XML
 -- DB package: FAFAS420XMLPPKG
+-- Asset Account Segments is the account of the transaction's asset cost line (CIP cost for CIP assets) in Subledger Accounting, and Accounting Status the status of its accounting entry. An entry that is not Final, such as an Invalid one, was not transferred to the General Ledger. Where Create Accounting has not created an entry yet, Accounting Status shows the status of the accounting event, such as Unprocessed, and the account is blank. The account is also blank for a transaction without cost.
 -- Excel Example Output: https://www.enginatics.com/example/fa-asset-additions/
 -- Library Link: https://www.enginatics.com/reports/fa-asset-additions/
 -- Run Report: https://demo.enginatics.com/
@@ -26,6 +27,32 @@ select
   x.asset_type,
   x.asset_account,
   x.cost_center,
+  x.asset_account_segments,
+  coalesce(
+  (
+  select
+  xxen_util.meaning(max(xah.accounting_entry_status_code),'XLA_ACCOUNTING_ENTRY_STATUS',602)
+  from
+  fa_transaction_headers fth,
+  xla_ae_headers xah
+  where
+  x.thid=fth.transaction_header_id and
+  fth.event_id=xah.event_id and
+  :p_ca_set_of_books_id=xah.ledger_id and
+  xah.application_id=140
+  ),
+  (
+  select
+  xxen_util.meaning(xe.event_status_code,'XLA_EVENT_STATUS',602)
+  from
+  fa_transaction_headers fth,
+  xla_events xe
+  where
+  x.thid=fth.transaction_header_id and
+  fth.event_id=xe.event_id and
+  xe.application_id=140
+  )
+  ) accounting_status,
   x.reserve_account,
   x.asset_number,
   x.asset_key,
@@ -59,6 +86,28 @@ from
      fl.meaning asset_type,
      decode(fah.asset_type, 'CIP', fcb.cip_cost_acct,fcb.asset_cost_acct) asset_account,
      fnd_flex_xml_publisher_apis.process_kff_combination_1('acct_flex_cost_seg', 'SQLGL', 'GL#', gcc.chart_of_accounts_id, null, gcc.code_combination_id, 'FA_COST_CTR', 'Y', 'VALUE') cost_center,
+     max(
+     (
+     select
+     max(gcck.concatenated_segments)
+     from
+     xla_distribution_links xdl,
+     xla_ae_headers xah,
+     xla_ae_lines xal,
+     gl_code_combinations_kfv gcck
+     where
+     xdl.application_id=140 and
+     xdl.source_distribution_type='TRX' and
+     fadj.transaction_header_id=xdl.source_distribution_id_num_1 and
+     fadj.adjustment_line_id=xdl.source_distribution_id_num_2 and
+     xdl.ae_header_id=xah.ae_header_id and
+     xah.application_id=140 and
+     :p_ca_set_of_books_id=xah.ledger_id and
+     xdl.ae_header_id=xal.ae_header_id and
+     xdl.ae_line_num=xal.ae_line_num and
+     xal.application_id=140 and
+     xal.code_combination_id=gcck.code_combination_id
+     )) asset_account_segments,
      decode(fah.asset_type, 'CIP', null,fcb.deprn_reserve_acct) reserve_account,
      fa.asset_number,
      fakk.concatenated_segments asset_key,
@@ -175,6 +224,7 @@ from
      fl.meaning asset_type,
      decode(fah.asset_type, 'CIP', fcb.cip_cost_acct, fcb.asset_cost_acct) asset_account,
      fnd_flex_xml_publisher_apis.process_kff_combination_1('acct_flex_cost_seg', 'SQLGL', 'GL#', gcc.chart_of_accounts_id, null, gcc.code_combination_id, 'FA_COST_CTR', 'Y', 'VALUE') cost_center,
+     null asset_account_segments,
      decode(fah.asset_type, 'CIP', null, fcb.deprn_reserve_acct) reserve_account,
      fa.asset_number,
      fakk.concatenated_segments asset_key,

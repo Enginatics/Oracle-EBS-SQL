@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-10-16
+last_modified_at: 2026-12-21
 title: 'Oracle EBS Cash Management Reports | 10 SQL reports'
 description: '10 free Oracle E-Business Suite Cash Management SQL reports for Excel: CE Bank Account Balances, CE Bank Branches, CE Bank Statement Import Execution, CE…'
 keywords: 'Oracle EBS Cash Management reports, Oracle Cash Management SQL, Oracle E-Business Suite, Blitz Report, ce_bank_accts_gt_v, hz_parties, xle_entity_profiles, gl_code_combinations, ce_statement_headers'
@@ -21,7 +21,7 @@ module_page: true
 |---|---|
 | [CE Bank Account Balances](/CE%20Bank%20Account%20Balances/) | Application: Cash Management Description: Bank Accounts - Balances Report Provides equivalent functionality to the following standard Oracle Forms/Reports … |
 | [CE Bank Branches](/CE%20Bank%20Branches/) | This Report is the repository of all bank branches covering both internal and external bank accounts and will list the bank branches along with an indication… |
-| [CE Bank Statement Import Execution](/CE%20Bank%20Statement%20Import%20Execution/) | Application: Cash Management Source: Bank Statement Import Execution Report Short Name: CEIMPERR DB package: CECEXINERRXMLPPKG |
+| [CE Bank Statement Import Execution](/CE%20Bank%20Statement%20Import%20Execution/) | Application: Cash Management Source: Bank Statement Import Execution Report Short Name: CEIMPERR DB package: CECEXINERRXMLPPKG Overview of the Cash Management… |
 | [CE Bank Statement and Reconciliation](/CE%20Bank%20Statement%20and%20Reconciliation/) | Application: Cash Management Description: Bank Statements - Bank Statement Details and Reconciliation Provides equivalent functionality to the following… |
 | [CE Bank Transaction Codes Listing](/CE%20Bank%20Transaction%20Codes%20Listing/) | Imported from BI Publisher Description: Bank Transaction Codes Application: Cash Management Source: Bank Transaction Codes Listing Short Name: CEXTRXCD DB… |
 | [CE Cash in Transit](/CE%20Cash%20in%20Transit/) | Application: Cash Management Description: Cash in Transit Provides equivalent functionality to the following standard Oracle Forms/Reports - Cash in Transit… |

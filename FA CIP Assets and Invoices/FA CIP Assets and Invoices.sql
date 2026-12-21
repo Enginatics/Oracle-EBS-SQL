@@ -9,6 +9,7 @@
 -- Shows asset master information (type, category, location, tag, cost) and the expense account segments of the asset assignment alongside the AP invoice lines that feed into the asset.
 -- Run as-is for invoice-level detail, or use template Asset Summary for an asset-level pivot.
 -- Expense Account Segment and Expense Account Segment Value restrict the assets to one value of a segment of their expense account, such as a business unit.
+-- Invoice Creation Date From and To restrict the report to the invoice lines created in Fixed Assets in that period.
 -- Covers the use cases of:
 -- - Monthly CIP Report - Asset Details (CapEx)
 -- - Monthly CIP Report - CIP Invoice Activity
@@ -18,7 +19,7 @@
 
 select
 gl.name ledger,
-:p_book book,
+fbc.book_type_code book,
 gl.currency_code currency,
 fab.asset_number,
 fat.description asset_description,
@@ -57,7 +58,6 @@ fa_locations_kfv flk,
 fa_asset_invoices fai,
 ap_suppliers aps
 where
-fbc.book_type_code=:p_book and
 fbc.set_of_books_id=gl.ledger_id and
 fab.asset_type=fl.lookup_code and
 fl.lookup_type='ASSET TYPE' and

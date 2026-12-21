@@ -40,6 +40,7 @@
 -- - Branch is matched by Bank + Branch Name. If no match is found, a new branch is created within the bank.
 -- - Bank fields (Short Bank Name, Alternate Bank Name) are only applied on bank creation, not on update.
 -- - New banks and branches are validated against the country-specific bank and branch number formats. Updates of existing branches bypass this validation.
+-- Overview of the Cash Management reports and their use cases: https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/
 -- Excel Example Output: https://www.enginatics.com/example/ce-bank-and-branch-upload/
 -- Library Link: https://www.enginatics.com/reports/ce-bank-and-branch-upload/
 -- Run Report: https://demo.enginatics.com/

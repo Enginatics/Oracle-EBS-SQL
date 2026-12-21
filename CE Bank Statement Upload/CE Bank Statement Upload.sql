@@ -23,6 +23,7 @@
 -- =====
 -- - Statements that are already imported into Cash Management cannot be loaded again under the same statement number.
 -- - Rows failing the import show the Cash Management interface error messages in the result file. The standard Bank Statement Import Execution Report provides the same details.
+-- Overview of the Cash Management reports and their use cases: https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/
 -- Excel Example Output: https://www.enginatics.com/example/ce-bank-statement-upload/
 -- Library Link: https://www.enginatics.com/reports/ce-bank-statement-upload/
 -- Run Report: https://demo.enginatics.com/

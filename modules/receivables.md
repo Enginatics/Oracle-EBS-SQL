@@ -1,8 +1,8 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
-title: 'Oracle EBS Receivables Reports | 32 SQL reports'
-description: '32 free Oracle E-Business Suite Receivables SQL reports for Excel: AR Adjustment Register, AR Aging, AR Aging Buckets and Interest Tiers Setup, AR Aging…'
+last_modified_at: 2026-12-21
+title: 'Oracle EBS Receivables Reports | 33 SQL reports'
+description: '33 free Oracle E-Business Suite Receivables SQL reports for Excel: AR Adjustment Register, AR Aging, AR Aging Buckets and Interest Tiers Setup, AR Aging…'
 keywords: 'Oracle EBS Receivables reports, Oracle Receivables SQL, Oracle E-Business Suite, Blitz Report, hz_parties, hz_cust_accounts, hz_cust_site_uses_all, hz_party_sites, hz_cust_acct_sites_all'
 permalink: /modules/receivables/
 module: 'Receivables'
@@ -11,7 +11,7 @@ module_page: true
 
 # Oracle EBS Receivables Reports
 
-32 ready-to-run SQL reports for **Oracle E-Business Suite Receivables**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Receivables tables in these reports are `hz_parties`, `hz_cust_accounts`, `hz_cust_site_uses_all`, `hz_party_sites`, `hz_cust_acct_sites_all`, `ar_payment_schedules_all`.
+33 ready-to-run SQL reports for **Oracle E-Business Suite Receivables**, maintained by Enginatics and used in production at Oracle EBS customers worldwide. Each report page lists its parameters, the Oracle EBS tables it reads and an Excel example output. The most frequently used Receivables tables in these reports are `hz_parties`, `hz_cust_accounts`, `hz_cust_site_uses_all`, `hz_party_sites`, `hz_cust_acct_sites_all`, `ar_payment_schedules_all`.
 
 > **Run any of these reports in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=module-receivables) – your first 30 reports are free.
 
@@ -35,6 +35,7 @@ module_page: true
 | [AR European Sales Listing](/AR%20European%20Sales%20Listing/) | Summary report listing sales by country and currency code, with transaction amount / currency and accounted amount/ currency |
 | [AR HSBC FAA Asset File (France)](/AR%20HSBC%20FAA%20Asset%20File%20%28France%29/) | Extracts completed Receivables invoices and credit memos in the HSBC FACTORING FRANCE FAA file format, for invoice discounting. One 532 character record per… |
 | [AR Incomplete Transactions](/AR%20Incomplete%20Transactions/) | Detail incomplete transaction report When India Localization is installed, the following GST columns are also included: GST Registration No, GST PAN No, CGST… |
+| [AR Memo Lines](/AR%20Memo%20Lines/) | Standard memo lines of the operating units the responsibility has access to, as defined in the Memo Lines window (Receivables > Setup > Transactions > Memo… |
 | [AR Miscellaneous Receipts](/AR%20Miscellaneous%20Receipts/) | Receivables Miscellaneous Receipts Imported from Concurrent Program Application: Receivables Source: Miscellaneous Receipts Register Short Name: ARRXMTRG |
 | [AR Open Balances Revaluation](/AR%20Open%20Balances%20Revaluation/) | Report: AR Open Balances Revaluation Report Application: Receivables Source: AR Open Balances Revaluation Report Short Name: AROBRR |
 | [AR Open Items Revaluation](/AR%20Open%20Items%20Revaluation/) | Imported from BI Publisher Description: Open Items Revaluation Report Application: Receivables Source: Open Items Revaluation Report (XML) Short Name… |

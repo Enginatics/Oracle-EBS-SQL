@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-21
 title: 'DIS Workbook Conversion Selection | Oracle EBS SQL Report'
 description: 'Lists the Discoverer workbook xmls uploaded to Blitz Report (Setup>Tools>Import>XML Upload), enriched with information supporting the decision which…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, Upload, DIS, Workbook, Conversion, Selection, xxen_discoverer_workbook_xmls, xxen_discoverer_sheets, xxen_reports_v'

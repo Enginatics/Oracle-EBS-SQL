@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-21
 title: 'FA CIP Assets and Invoices | Oracle EBS SQL Report'
 description: 'CIP (Construction in Progress) and capitalized assets with invoice details. The Asset Type parameter defaults to both; clear it to include expensed and…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Assets, Enginatics, CIP, Invoices, fa_book_controls, gl_ledgers, fa_additions_b'
@@ -25,6 +25,8 @@ Run as-is for invoice-level detail, or use template Asset Summary for an asset-l
 
 Expense Account Segment and Expense Account Segment Value restrict the assets to one value of a segment of their expense account, such as a business unit.
 
+Invoice Creation Date From and To restrict the report to the invoice lines created in Fixed Assets in that period.
+
 Covers the use cases of:
 - Monthly CIP Report - Asset Details (CapEx)
 - Monthly CIP Report - CIP Invoice Activity
@@ -32,7 +34,7 @@ Covers the use cases of:
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=fa-cip-assets-and-invoices) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 
 ## Report Parameters
-Book, Asset Type, Asset Number, Asset Category, Asset Key, Expense Account Segment, Expense Account Segment Value, Invoice Date From, Invoice Date To, DFF Display
+Book, Asset Type, Asset Number, Asset Category, Asset Key, Expense Account Segment, Expense Account Segment Value, Invoice Date From, Invoice Date To, Invoice Creation Date From, Invoice Creation Date To, DFF Display
 
 ## Oracle EBS Tables Used
 [fa_book_controls](https://www.enginatics.com/library/?pg=1&find=fa_book_controls&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=fa-cip-assets-and-invoices), [gl_ledgers](https://www.enginatics.com/library/?pg=1&find=gl_ledgers&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=fa-cip-assets-and-invoices), [fa_additions_b](https://www.enginatics.com/library/?pg=1&find=fa_additions_b&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=fa-cip-assets-and-invoices), [fa_lookups](https://www.enginatics.com/library/?pg=1&find=fa_lookups&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=fa-cip-assets-and-invoices), [fa_asset_keywords_kfv](https://www.enginatics.com/library/?pg=1&find=fa_asset_keywords_kfv&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=fa-cip-assets-and-invoices), [fa_additions_tl](https://www.enginatics.com/library/?pg=1&find=fa_additions_tl&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=fa-cip-assets-and-invoices), [fa_books](https://www.enginatics.com/library/?pg=1&find=fa_books&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=fa-cip-assets-and-invoices), [fa_distribution_history](https://www.enginatics.com/library/?pg=1&find=fa_distribution_history&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=fa-cip-assets-and-invoices), [gl_code_combinations](https://www.enginatics.com/library/?pg=1&find=gl_code_combinations&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=fa-cip-assets-and-invoices), [fa_categories_b_kfv](https://www.enginatics.com/library/?pg=1&find=fa_categories_b_kfv&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=fa-cip-assets-and-invoices), [fa_locations_kfv](https://www.enginatics.com/library/?pg=1&find=fa_locations_kfv&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=fa-cip-assets-and-invoices), [fa_asset_invoices](https://www.enginatics.com/library/?pg=1&find=fa_asset_invoices&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=fa-cip-assets-and-invoices), [ap_suppliers](https://www.enginatics.com/library/?pg=1&find=ap_suppliers&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=fa-cip-assets-and-invoices)

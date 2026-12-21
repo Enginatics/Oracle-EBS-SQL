@@ -7,7 +7,7 @@
 -- Report Name: DBA Database Parameter Validation
 -- Description: Replicates the database initialization-parameter validation performed by Oracle's EBS Database Performance and Statistics Analyzer (My Oracle Support Doc 2126712.1 / KB627702), so DBAs no longer need to download, install and run that analyzer to check EBS parameter compliance.
 -- Reference: https://support.oracle.com/rs?type=doc&id=2126712.1
--- It compares the current instance settings in v$systemparameter2 against Oracle's required values for the running RDBMS version (11.1 / 11.2 / 12.1 / 19c) and EBS release, per My Oracle Support Doc 396009.1 / KA1002 ("Database Initialization Parameters for Oracle E-Business Suite").
+-- It compares the current instance settings in v$systemparameter2 against Oracle's required values for the running RDBMS version (11.1 / 11.2 / 12.1 / 19c / 26ai) and EBS release, per My Oracle Support Doc 396009.1 / KA1002 ("Database Initialization Parameters for Oracle E-Business Suite").
 -- https://support.oracle.com/support/?kmContentId=11158187
 -- On EBS 11i the applicable note is Doc 216205.1 / KB868261 ("Database Initialization Parameters for Oracle Applications Release 11i"). For the database versions supported on 11i it has the same mandatory values and removal list; only the sizing recommendations differ. Oracle checks it with bdechkcbo.sql (Doc 174605.1 / KB707933).
 -- Three sections:
@@ -279,21 +279,49 @@ select 'optimizer_adaptive_plans' param,'MANDATORY' category,'19.0.0' stmt,'ALL'
 select 'optimizer_adaptive_statistics' param,'MANDATORY' category,'19.0.0' stmt,'ALL' apps,'FALSE' db_default,'FALSE' req from dual union all
 select 'pga_aggregate_limit' param,'MANDATORY' category,'19.0.0' stmt,'ALL' apps,'DERIVED' db_default,'0' req from dual union all
 select 'temp_undo_enabled' param,'SIZING' category,'19.0.0' stmt,'ALL' apps,'FALSE' db_default,'FALSE' req from dual union all
-select '_pdb_name_case_sensitive' param,'MANDATORY' category,'19.0.0' stmt,'ALL' apps,'FALSE' db_default,'TRUE' req from dual union all
+select '_pdb_name_case_sensitive' param,'OTHERS' category,'19.0.0' stmt,'ALL' apps,'FALSE' db_default,'FALSE' req from dual union all
 select 'event' param,'MANDATORY' category,'19.0.0' stmt,'ALL' apps,null db_default,'10946 trace name context forever, level 8454144' req from dual union all
 select 'service_names' param,'OTHERS' category,'19.0.0' stmt,'ALL' apps,null db_default,(select value from v$system_parameter where name='db_unique_name') || '(no other values)' req from dual union all
 select '_kks_use_mutex_pin' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
 select '_shared_pool_reserved_min_alloc' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
 select '_sqlexec_progression_cost' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'always_anti_join' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'always_semi_join' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'background_dump_dest' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'core_dump_dest' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'db_block_buffers' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'db_cache_size' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'db_file_multiblock_read_count' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'DBFIPS_140' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'drs_start' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'enqueue_resources' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'event' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,'10932 trace name context level 32768' req from dual union all
+select 'event' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,'10933 trace name context level 512' req from dual union all
+select 'event' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,'10943 trace name context forever, level 2' req from dual union all
+select 'event' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,'10943 trace name context level 16384' req from dual union all
+select 'event' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,'38004 trace name context forever, level 1' req from dual union all
 select 'exafusion_enabled' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
 select 'exclude_seed_cdb_view' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
 select 'global_context_pool_size' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'hash_area_size' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'instance_groups' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'java_pool_size' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'job_queue_interval' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'large_pool_size' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
 select 'max_enabled_roles' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
 select 'O7_DICTIONARY_ACCESSIBILITY' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
 select 'olap_page_pool_size' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
 select 'optimizer_adaptive_features' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'optimizer_dynamic_sampling' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'optimizer_features_enable' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'optimizer_index_caching' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'optimizer_index_cost_adj' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'optimizer_max_permutations' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'optimizer_mode' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'optimizer_percent_parallel' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
 select 'parallel_automatic_tuning' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
 select 'parallel_degree_level' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'parallel_instance_group' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
 select 'parallel_io_cap_enabled' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
 select 'parallel_server' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
 select 'parallel_server_instances' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
@@ -301,9 +329,94 @@ select 'plsql_compiler_flags' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,n
 select 'plsql_native_library_dir' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
 select 'plsql_native_library_subdir_count' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
 select 'plsql_optimize_level' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'query_rewrite_enabled' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'rollback_segments' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'row_locking' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'sort_area_size' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'sql_trace' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'sql_version' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
 select 'standby_archive_dest' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
 select 'timed_statistics' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
-select 'use_indirect_data_buffers' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual
+select 'undo_retention' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'undo_suppress_errors' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'use_indirect_data_buffers' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'user_dump_dest' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'utl_file_dir' param,'REMOVE' category,'19.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'recyclebin' param,'MANDATORY' category,'23.0.0' stmt,'ALL' apps,'ON' db_default,'OFF' req from dual union all
+select 'optimizer_adaptive_plans' param,'MANDATORY' category,'23.0.0' stmt,'ALL' apps,'TRUE' db_default,'TRUE' req from dual union all
+select 'optimizer_adaptive_statistics' param,'MANDATORY' category,'23.0.0' stmt,'ALL' apps,'FALSE' db_default,'FALSE' req from dual union all
+select 'pga_aggregate_limit' param,'MANDATORY' category,'23.0.0' stmt,'ALL' apps,'DERIVED' db_default,'0' req from dual union all
+select 'event' param,'MANDATORY' category,'23.0.0' stmt,'ALL' apps,null db_default,'10946 trace name context forever, level 8388608' req from dual union all
+select 'permit_92_wrap_format' param,'MANDATORY' category,'23.0.0' stmt,'ALL' apps,'FALSE' db_default,'TRUE' req from dual union all
+select '_ub4_audit_sessionid' param,'MANDATORY' category,'23.0.0' stmt,'ALL' apps,'HIDDEN' db_default,'TRUE' req from dual union all
+select 'result_cache_max_size' param,'MANDATORY' category,'23.0.0' stmt,'12.2' apps,null db_default,'1287651328' req from dual union all
+select 'result_cache_auto_blocklist' param,'MANDATORY' category,'23.0.0' stmt,'ALL' apps,'ON' db_default,'OFF' req from dual union all
+select 'temp_undo_enabled' param,'SIZING' category,'23.0.0' stmt,'ALL' apps,'FALSE' db_default,'FALSE' req from dual union all
+select 'container_data' param,'OTHERS' category,'23.0.0' stmt,'ALL' apps,'ALL' db_default,'CURRENT_DICTIONARY' req from dual union all
+select 'service_names' param,'OTHERS' category,'23.0.0' stmt,'ALL' apps,null db_default,(select value from v$system_parameter where name='db_unique_name') || '(no other values)' req from dual union all
+select '_kks_use_mutex_pin' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select '_pdb_name_case_sensitive' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select '_shared_pool_reserved_min_alloc' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select '_sqlexec_progression_cost' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'always_anti_join' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'always_semi_join' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'background_dump_dest' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'core_dump_dest' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'db_block_buffers' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'db_cache_size' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'db_file_multiblock_read_count' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'drs_start' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'enqueue_resources' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'event' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,'10932 trace name context level 32768' req from dual union all
+select 'event' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,'10933 trace name context level 512' req from dual union all
+select 'event' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,'10943 trace name context forever, level 2' req from dual union all
+select 'event' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,'10943 trace name context level 16384' req from dual union all
+select 'event' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,'38004 trace name context forever, level 1' req from dual union all
+select 'event' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,'10946 trace name context forever, level 8454144' req from dual union all
+select 'exafusion_enabled' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'exclude_seed_cdb_view' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'global_context_pool_size' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'hash_area_size' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'instance_groups' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'java_pool_size' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'job_queue_interval' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'large_pool_size' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'max_enabled_roles' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'O7_DICTIONARY_ACCESSIBILITY' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'olap_page_pool_size' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'optimizer_adaptive_features' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'optimizer_dynamic_sampling' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'optimizer_features_enable' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'optimizer_index_caching' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'optimizer_index_cost_adj' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'optimizer_max_permutations' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'optimizer_mode' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'optimizer_percent_parallel' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'optimizer_secure_view_merging' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'parallel_automatic_tuning' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'parallel_degree_level' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'parallel_instance_group' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'parallel_io_cap_enabled' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'parallel_server' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'parallel_server_instances' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'plsql_compiler_flags' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'plsql_native_library_dir' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'plsql_native_library_subdir_count' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'plsql_optimize_level' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'query_rewrite_enabled' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'rollback_segments' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'row_locking' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'sec_case_sensitive_logon' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'sort_area_size' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'sql_trace' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'sql_version' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'standby_archive_dest' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'timed_statistics' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'undo_retention' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'undo_suppress_errors' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'use_indirect_data_buffers' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'user_dump_dest' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual union all
+select 'utl_file_dir' param,'REMOVE' category,'23.0.0' stmt,'ALL' apps,null db_default,null req from dual
 ),
 ctx as (
 select substr(i.version,1,6) dbv, substr(fpg.release_name,1,4) appsv from v$instance i, fnd_product_groups fpg
@@ -311,7 +424,8 @@ select substr(i.version,1,6) dbv, substr(fpg.release_name,1,4) appsv from v$inst
 ref as (
 select r.param, r.category, r.db_default, r.req
 from ref0 r, ctx
-where (r.stmt='ALL' or r.stmt=ctx.dbv) and (r.apps='ALL' or r.apps=ctx.appsv)
+where (r.stmt='ALL' or r.stmt=ctx.dbv) and (r.apps='ALL' or r.apps=ctx.appsv) and
+r.param not in (select r2.param from ref0 r2 where r2.category='REMOVE' and r2.stmt=ctx.dbv and r.stmt='ALL')
 )
 select
 x.section "Section",
@@ -336,7 +450,7 @@ x.system_modifiable "System Modifiable"
 from
 (
 select '1. Mandatory Database Parameters' section, ref.param parameter_name, nvl(sp.value,'(not set)') current_value, ref.req required_value, ref.db_default,
-case ref.req when upper(sp.value) then 'OK' when nvl(sp.value,ref.db_default) then 'NOT FOUND:OK' else 'ERROR' end check_result,
+case upper(ref.req) when upper(sp.value) then 'OK' when nvl(sp.value,ref.db_default) then 'NOT FOUND:OK' else 'ERROR' end check_result,
 sp.description, cast(null as varchar2(1)) session_modifiable, cast(null as varchar2(9)) system_modifiable
 from ref, v$system_parameter2 sp
 where ref.category='MANDATORY' and ref.param=sp.name(+) union all
@@ -356,7 +470,7 @@ case substr(sp.name,1,1) when '_' then 'Do not set hidden parameters' else 'No R
 from v$system_parameter2 sp
 where sp.isdefault='FALSE' and sp.name not in (select ref.param from ref) union all
 select '3. Database Additional Parameters', ref.param, nvl(sp.value,'(not set)'), ref.req, ref.db_default,
-case ref.req when upper(sp.value) then 'OK' when nvl(sp.value,ref.db_default) then 'NOT FOUND:OK' else ref.category end,
+case upper(ref.req) when upper(sp.value) then 'OK' when nvl(sp.value,ref.db_default) then 'NOT FOUND:OK' else ref.category end,
 sp.description, sp.isses_modifiable, sp.issys_modifiable
 from ref, v$system_parameter2 sp
 where ref.category not in ('MANDATORY','REMOVE') and ref.param=sp.name(+)

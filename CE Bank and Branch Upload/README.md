@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-02
+last_modified_at: 2026-12-21
 title: 'CE Bank and Branch Upload | Oracle EBS SQL Report'
 description: 'CE Bank and Branch Upload ========================== Creates or updates banks and bank branches in Oracle Cash Management (CE) using the cebankpub API…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, R12 only, Upload, Bank, Branch, fnd_territories_vl, ce_bank_branches_v, hz_parties'
@@ -56,6 +56,8 @@ Notes
 - Branch is matched by Bank + Branch Name. If no match is found, a new branch is created within the bank.
 - Bank fields (Short Bank Name, Alternate Bank Name) are only applied on bank creation, not on update.
 - New banks and branches are validated against the country-specific bank and branch number formats. Updates of existing branches bypass this validation.
+
+Overview of the Cash Management reports and their use cases: <a href="https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ce-bank-and-branch-upload" rel="nofollow" target="_blank">https://www.enginatics.com/blog/oracle-ebs-cash-management-reporting/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ce-bank-and-branch-upload</a>
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ce-bank-and-branch-upload) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 
