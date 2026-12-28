@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-28
 title: 'INV Aging | Oracle EBS SQL Report'
 description: 'The Inventory Aging Report indicates how long an inventory item has been in a FIFO warehouse. You can define bucket days to identify the period from when…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Inventory, Enginatics, R12 only, INV, Aging, ar_aging_buckets, ar_aging_bucket_lines_b, ar_aging_bucket_lines_tl'
@@ -18,6 +18,9 @@ module_url: /modules/inventory/
 
 ## Overview
 The Inventory Aging Report indicates how long an inventory item has been in a FIFO warehouse. You can define bucket days to identify the period from when an item is in the inventory.
+
+The age is counted for each on-hand record, in days from its original receipt date (the date the on-hand record was created, if it has none) up to and including the day the report is run, so a quantity received today has an age of 1. An item received on several dates therefore shows quantities in several buckets. Last Trx Date is the latest date on which an on-hand record of the item was changed, within the selected Level.
+
 NOTES: 
 This report will only run for clients running R12.2.8 or later.
 This report requires the profile 'INV: FIFO for Original Receipt Date' to be set to Yes in order to return data.

@@ -7,6 +7,7 @@
 -- Report Name: ONT Order Upload
 -- Description: Upload to Create, Update, Book and Cancel Sales Orders in Oracle Order Management.
 -- Supports creating new orders, updating existing orders, adding new lines to existing orders, splitting lines, booking orders and cancelling orders.
+-- For an order type with a manual document sequence, enter the number of a new order in Order Number. Other order types are numbered by their sequence.
 -- To split a line, add a row for the order with the line to split in Split From Line and the new shipment's quantity in Ordered Quantity. The original line is reduced by that quantity unless its own row sets its new quantity. As in the Split Line window, the new shipment copies all other values from the original line, only Request Date, Warehouse and Ship To can differ.
 -- A return line can reference the sales order, invoice, customer PO or serial number it returns, as on the Returns tab (Return Reference Type, Return Reference, Return Reference Line). Oracle then takes the item, unit of measure and price from the referenced line: Item defaults to the referenced item, and a different Item is rejected.
 -- A new line can be entered with the customer's own item number in Customer Item, as in the Sales Orders form. Item then defaults to the internal item it is cross-referenced to, chosen as Order Management does: the customer item defined for the ship-to address, else for its address category, else for the customer, and of its cross-references the one with the lowest rank.

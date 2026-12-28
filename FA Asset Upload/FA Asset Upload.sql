@@ -7,6 +7,7 @@
 -- Report Name: FA Asset Upload
 -- Description: Create, update and retire fixed assets.
 -- A row with Record Type Addition creates an asset or updates an existing one: its description, category, financial and depreciation values, and its assignment. A change of expense account, location or employee is a transfer of the asset's active distribution; it is refused for an asset with more than one distribution.
+-- A flat rate depreciation method takes its Basic Rate and Adjusted Rate, as percentages set up for the method, instead of Life Years and Life Months.
 -- A row with Record Type Retirement retires an asset fully or partially, by cost or by units. After uploading retirements, run Calculate Gains and Losses to complete them and post the gain or loss.
 -- Fully retired assets are excluded from the download unless Include Retired Assets is set to Yes.
 -- Excel Example Output: https://www.enginatics.com/example/fa-asset-upload/
@@ -57,13 +58,15 @@ fb.deprn_method_code depreciation_method,
 (select fl0.meaning from fa_lookups fl0 where fl0.lookup_type='YESNO' and fl0.lookup_code=fb.depreciate_flag) depreciate,
 floor(fb.life_in_months/12) life_years,
 mod(fb.life_in_months,12) life_months,
+case when fb.life_in_months is null then fb.basic_rate*100 end basic_rate,
+case when fb.life_in_months is null then fb.adjusted_rate*100 end adjusted_rate,
 fb.date_placed_in_service,
 fb.prorate_convention_code prorate_convention,
 fth.amortization_start_date,
 fb.bonus_rule,
 (select fl0.meaning from fa_lookups fl0 where fl0.lookup_type='SALVAGE_DEPRN_LIMIT_TYPE' and fl0.lookup_code=decode(fb.deprn_limit_type,'AMT','AMOUNT','PCT','PERCENT',fb.deprn_limit_type)) depreciation_limit_type,
 fb.allowed_deprn_limit_amount depreciation_limit_amount,
-fb.allowed_deprn_limit depreciation_limit_pct,
+fb.allowed_deprn_limit*100 depreciation_limit_pct,
 fab_g.asset_number group_asset,
 null expense_account_alias,
 gcck.concatenated_segments expense_account,
@@ -205,13 +208,15 @@ fb.deprn_method_code depreciation_method,
 (select fl0.meaning from fa_lookups fl0 where fl0.lookup_type='YESNO' and fl0.lookup_code=fb.depreciate_flag) depreciate,
 floor(fb.life_in_months/12) life_years,
 mod(fb.life_in_months,12) life_months,
+case when fb.life_in_months is null then fb.basic_rate*100 end basic_rate,
+case when fb.life_in_months is null then fb.adjusted_rate*100 end adjusted_rate,
 fb.date_placed_in_service,
 fb.prorate_convention_code prorate_convention,
 null amortization_start_date,
 fb.bonus_rule,
 (select fl0.meaning from fa_lookups fl0 where fl0.lookup_type='SALVAGE_DEPRN_LIMIT_TYPE' and fl0.lookup_code=decode(fb.deprn_limit_type,'AMT','AMOUNT','PCT','PERCENT',fb.deprn_limit_type)) depreciation_limit_type,
 fb.allowed_deprn_limit_amount depreciation_limit_amount,
-fb.allowed_deprn_limit depreciation_limit_pct,
+fb.allowed_deprn_limit*100 depreciation_limit_pct,
 fab_g.asset_number group_asset,
 null expense_account_alias,
 gcck.concatenated_segments expense_account,

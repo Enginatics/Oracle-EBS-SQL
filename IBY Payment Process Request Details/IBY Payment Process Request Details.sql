@@ -5,7 +5,8 @@
 /*                                                                       */
 /*************************************************************************/
 -- Report Name: IBY Payment Process Request Details
--- Description: Payment manager process request details including statuses, paid or rejected documents, amounts and rejection eror messages
+-- Description: Payment manager process request details including statuses, paid or rejected documents, amounts and rejection error messages.
+-- With Show Invoice Distributions, the report lists one row per invoice distribution, and the document amounts, amounts paid and discounts taken show on the first distribution row of each document only.
 -- Excel Example Output: https://www.enginatics.com/example/iby-payment-process-request-details/
 -- Library Link: https://www.enginatics.com/reports/iby-payment-process-request-details/
 -- Run Report: https://demo.enginatics.com/
@@ -76,17 +77,17 @@ idpa.calling_app_doc_ref_number document_reference_number,
 xxen_util.meaning(idpa.document_type,'IBY_DOCUMENT_TYPES',0) document_type,
 xxen_util.meaning(idpa.document_status,'IBY_DOCS_PAYABLE_STATUSES',0) document_status,
 idpa.document_date,
-idpa.document_amount,
+case when nvl(aida.dist_rank,1)=1 then idpa.document_amount end document_amount,
 idpa.document_currency_code document_currency,
-idpa.payment_amount amount_paid,
-idpa.payment_curr_discount_taken discount_taken,
-idpa.payment_amount+nvl(idpa.payment_curr_discount_taken,0) amount_paid_incl_discount,
+case when nvl(aida.dist_rank,1)=1 then idpa.payment_amount end amount_paid,
+case when nvl(aida.dist_rank,1)=1 then idpa.payment_curr_discount_taken end discount_taken,
+case when nvl(aida.dist_rank,1)=1 then idpa.payment_amount+nvl(idpa.payment_curr_discount_taken,0) end amount_paid_incl_discount,
 idpa.payment_currency_code document_payment_currency,
 idpa.payment_date document_payment_date,
 case when idpa.document_currency_code<>gl.currency_code then (select gdct.user_conversion_type from gl_daily_conversion_types gdct where aia.exchange_rate_type=gdct.conversion_type) end document_exch_rate_type,
 case when idpa.document_currency_code<>gl.currency_code then aia.exchange_date end document_exch_rate_date,
 case when idpa.document_currency_code<>gl.currency_code then aia.exchange_rate end document_exch_rate,
-nvl(aia.base_amount,idpa.document_amount) document_func_curr_amount,
+case when nvl(aida.dist_rank,1)=1 then nvl(aia.base_amount,idpa.document_amount) end document_func_curr_amount,
 &invoice_distribution_columns
 &dist_segment_columns
 &dist_hierarchy_levels4
@@ -103,16 +104,19 @@ when idpa.payment_currency_code<>gl.currency_code and aca.check_id is not null t
 when idpa.payment_currency_code<>gl.currency_code and :p_pay_inv_exch_rate_type is not null then gl_currency_api.get_rate(idpa.payment_currency_code,gl.currency_code,trunc(aisca.check_date),:p_pay_inv_exch_rate_type)
 end payment_exch_rate,
 case
+when aida.dist_rank>1 then null
 when idpa.payment_currency_code=gl.currency_code then idpa.payment_amount
 when idpa.payment_currency_code<>gl.currency_code and aca.check_id is not null then round(idpa.payment_amount*aca.exchange_rate,2)
 when idpa.payment_currency_code<>gl.currency_code and :p_pay_inv_exch_rate_type is not null then round(idpa.payment_amount*gl_currency_api.get_rate(idpa.payment_currency_code,gl.currency_code,trunc(aisca.check_date),:p_pay_inv_exch_rate_type),2)
 end amount_paid_func_curr_amount,
 case
+when aida.dist_rank>1 then null
 when idpa.payment_currency_code=gl.currency_code then idpa.payment_curr_discount_taken
 when idpa.payment_currency_code<>gl.currency_code and aca.check_id is not null then round(idpa.payment_curr_discount_taken*aca.exchange_rate,2)
 when idpa.payment_currency_code<>gl.currency_code and :p_pay_inv_exch_rate_type is not null then round(idpa.payment_curr_discount_taken*gl_currency_api.get_rate(idpa.payment_currency_code,gl.currency_code,trunc(aisca.check_date),:p_pay_inv_exch_rate_type),2)
 end discount_taken_func_curr_amt,
 case
+when aida.dist_rank>1 then null
 when idpa.payment_currency_code=gl.currency_code then idpa.payment_amount+nvl(idpa.payment_curr_discount_taken,0)
 when idpa.payment_currency_code<>gl.currency_code and aca.check_id is not null then round((idpa.payment_amount+nvl(idpa.payment_curr_discount_taken,0))*aca.exchange_rate,2)
 when idpa.payment_currency_code<>gl.currency_code and :p_pay_inv_exch_rate_type is not null then round((idpa.payment_amount+nvl(idpa.payment_curr_discount_taken,0))*gl_currency_api.get_rate(idpa.payment_currency_code,gl.currency_code,trunc(aisca.check_date),:p_pay_inv_exch_rate_type),2)
@@ -175,6 +179,7 @@ ap_invoices_all aia,
 (
 select
 aida.*,
+row_number() over (partition by aida.invoice_id order by aida.distribution_line_number, aida.invoice_distribution_id) dist_rank,
 gcck.chart_of_accounts_id,
 &dist_segment_cols2
 &dist_hierarchy_levels2

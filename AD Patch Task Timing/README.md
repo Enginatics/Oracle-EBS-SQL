@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-10-16
+last_modified_at: 2026-12-28
 title: 'AD Patch Task Timing | Oracle EBS SQL Report'
 description: 'Run time of each job of an adpatch, adop or upgrade session from ADTASKTIMING, to identify the jobs that took longest. Session Percentage is the job''s…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Applications DBA, Enginatics, Patch, Task, Timing, ad_task_timing, ad_patch_runs, ad_patch_drivers'
@@ -33,7 +33,7 @@ Session Id, Elapsed Minutes From, Phase Name like
 [Enginatics](https://www.enginatics.com/library/?pg=1&category%5B%5D=Enginatics&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ad-patch-task-timing)
 
 ## Related Reports
-[AD Applied Patches](/AD%20Applied%20Patches/ "AD Applied Patches Oracle EBS SQL Report"), [AD Applied Patches R12.2](/AD%20Applied%20Patches%20R12-2/ "AD Applied Patches R12.2 Oracle EBS SQL Report")
+[AD Applied Patches](/AD%20Applied%20Patches/ "AD Applied Patches Oracle EBS SQL Report"), [FA Asset Inventory 11i](/FA%20Asset%20Inventory%2011i/ "FA Asset Inventory 11i Oracle EBS SQL Report")
 
 ## Running This SQL Without Blitz Report
 The [SQL source](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/AD%20Patch%20Task%20Timing/AD%20Patch%20Task%20Timing.sql) can be run in any SQL client. Some Oracle EBS SQL reports in this library use functions from the utility package [xxen_util](https://www.enginatics.com/xxen_util/true?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ad-patch-task-timing) – install it first. Blitz Report™ adds parameters, Excel output with pivots, scheduling and security on top.

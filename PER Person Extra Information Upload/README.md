@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-02
+last_modified_at: 2026-12-28
 title: 'PER Person Extra Information Upload | Oracle EBS SQL Report'
 description: 'Upload to create and update Person Extra Information Types (EITs) within Oracle HRMS - the People form > Others > Extra Information > Extra Person…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, Upload, PER, Person, Extra, Information, per_business_groups, per_all_people_f, per_people_extra_info'
@@ -38,7 +38,7 @@ Upload Mode, Business Group, Employee Number, Information Type
 [Enginatics](https://www.enginatics.com/library/?pg=1&category%5B%5D=Enginatics&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=per-person-extra-information-upload), [Upload](https://www.enginatics.com/library/?pg=1&category%5B%5D=Upload&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=per-person-extra-information-upload)
 
 ## Related Reports
-[PER Person Extra Information Upload 11i](/PER%20Person%20Extra%20Information%20Upload%2011i/ "PER Person Extra Information Upload 11i Oracle EBS SQL Report"), [FA Mass Additions Upload](/FA%20Mass%20Additions%20Upload/ "FA Mass Additions Upload Oracle EBS SQL Report"), [FA Mass Additions Upload 11i](/FA%20Mass%20Additions%20Upload%2011i/ "FA Mass Additions Upload 11i Oracle EBS SQL Report"), [PER Organization Upload](/PER%20Organization%20Upload/ "PER Organization Upload Oracle EBS SQL Report")
+[FA Mass Additions Upload](/FA%20Mass%20Additions%20Upload/ "FA Mass Additions Upload Oracle EBS SQL Report"), [PER Organization Upload](/PER%20Organization%20Upload/ "PER Organization Upload Oracle EBS SQL Report")
 
 ## Running This SQL Without Blitz Report
 The [SQL source](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/PER%20Person%20Extra%20Information%20Upload/PER%20Person%20Extra%20Information%20Upload.sql) can be run in any SQL client. Some Oracle EBS SQL reports in this library use functions from the utility package [xxen_util](https://www.enginatics.com/xxen_util/true?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=per-person-extra-information-upload) – install it first. Blitz Report™ adds parameters, Excel output with pivots, scheduling and security on top.

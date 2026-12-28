@@ -857,6 +857,12 @@ function is_ebs_database return boolean;
 function jai_installed return varchar2 result_cache;
 
 /***********************************************************************************************/
+/*  Returns null when the uploads can process their India GST columns, otherwise why these must be blank: India Localization  */
+/*  is not installed, or the installation dropped package xxen_jai_gst_upload because India Localization's patch level is too old.  */
+/***********************************************************************************************/
+function jai_gst_message return varchar2;
+
+/***********************************************************************************************/
 /*  Temporary URL to view a concurrent request's output (p_file_type 'O') or log file ('L') without logging in.  */
 /***********************************************************************************************/
 function concurrent_request_file_url(p_file_type in varchar2, p_request_id in number) return varchar2;
@@ -5462,6 +5468,26 @@ begin
   end if;
   return l_result;
 end jai_installed;
+
+
+function jai_gst_message return varchar2 is
+begin
+  if jai_installed is null then
+    return 'India Localization is not installed, so the India columns must be blank.';
+  end if;
+  for c in (
+  select
+  null
+  from
+  user_objects uo
+  where
+  uo.object_name='XXEN_JAI_GST_UPLOAD' and
+  uo.object_type='PACKAGE BODY'
+  ) loop
+    return null;
+  end loop;
+  return 'India Localization is installed, but its patch level is older than required by Blitz Report package XXEN_JAI_GST_UPLOAD, so the India columns must be blank.';
+end jai_gst_message;
 
 
 function concurrent_request_file_url(p_file_type in varchar2, p_request_id in number) return varchar2 is

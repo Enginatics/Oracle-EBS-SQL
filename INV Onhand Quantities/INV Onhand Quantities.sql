@@ -9,7 +9,7 @@
 -- Date Received is the earliest receipt date of the quantities in the stock position, and Aging Days and Aging Band count from it. Where the profile INV: FIFO for Original Receipt Date is Yes, stock moved by a subinventory transfer, move order or pick keeps its original receipt date. LPN Subinventory Date is the date the LPN reached its current subinventory.
 -- Planner and Planner Description show the item planner code and its description from the item planning attributes.
 -- Show Serial Numbers adds one row per serial number resident in the on-hand location; the quantity and value columns are those of the location and repeat on every serial row.
--- Include Empty Locators also lists the empty locators that are enabled and in an active subinventory where locator control is on at organization, subinventory or item level: one row per locator with zero quantity and the item columns blank. It applies to the Organization Code, Subinventory and Nettable only selections, lists no empty locators when an Item is entered, and is ignored by the dashboard templates.
+-- Include Empty Locators also lists the empty locators that are enabled and in an active subinventory where locator control is on at organization, subinventory or item level: one row per locator with zero quantity and the item columns blank. It applies to the Organization Code, Subinventory and Nettable only selections, lists no empty locators when an Item or a User Item Type is entered, and is ignored by the dashboard templates.
 -- Excel Example Output: https://www.enginatics.com/example/inv-onhand-quantities/
 -- Library Link: https://www.enginatics.com/reports/inv-onhand-quantities/
 -- Run Report: https://demo.enginatics.com/

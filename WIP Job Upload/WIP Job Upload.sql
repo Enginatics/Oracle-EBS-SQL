@@ -13,11 +13,12 @@
 -- Job creation supports both automatic job name generation (via the WIP Job Prefix profile and sequence) and manual job naming. The Upload Job Identifier column uniquely identifies a job in the upload and provides traceability between uploaded rows and the eventual job name when automatic naming is used. It must be unique per logical job within a single upload. For manual job naming, the Upload Job Identifier will also be used as the Job Name if a Job Name is not specifically entered in the upload.
 -- Non-standard jobs without an assembly or routing reference cannot be updated through WIP Mass Load; such jobs must be edited in the Discrete Jobs form directly. The upload reports a clear error if attempted.
 -- Validation errors are detected per job and cascaded to all rows of the affected job, so a job is processed in its entirety or not at all.
+-- Attachments. The Default (with attachment) and Job Headers (with attachment) templates add the attachment columns, which attach a file, a short text or a web page to the job or, with Attachment Level Operation, to the operation of the row: its Operation Seq Num, or its Component Operation Seq Num on a component row. A downloaded attachment is updated in place, its category, title and description included. On any other row a short text or web page replaces the one of the same Attachment Category and Attachment Title, or Attachment Description where no title is given. Show Attachments downloads the short text, web page and file attachments: an operation's attachments in its first row and the job's in its first row, repeated once per attachment.
 -- Excel Example Output: https://www.enginatics.com/example/wip-job-upload/
 -- Library Link: https://www.enginatics.com/reports/wip-job-upload/
 -- Run Report: https://demo.enginatics.com/
 
-select
+select /*+ push_pred(att) */
 null action_,
 null status_,
 null message_,
@@ -28,7 +29,144 @@ to_char(null) operation_rowid,
 to_char(null) resource_rowid,
 to_char(null) component_rowid,
 to_char(null) auto_generate_job_name,
-x.*
+z.organization_code,
+z.upload_job_identifier,
+z.job_name,
+z.job_type,
+z.job_description,
+z.assembly,
+z.assembly_description,
+z.class_code,
+z.job_status,
+z.firm,
+z.start_quantity,
+z.mrp_net_quantity,
+z.scheduled_start_date,
+z.scheduled_completion_date,
+z.quantity_remaining,
+z.quantity_completed,
+z.quantity_scrapped,
+z.date_released,
+z.date_completed,
+z.date_closed,
+z.bom_reference,
+z.bom_reference_description,
+z.bom_alternate_designator,
+z.bom_revision,
+z.bom_revision_date,
+z.supply_type,
+z.routing_reference,
+z.routing_reference_description,
+z.routing_alternate_designator,
+z.serialization_start_op,
+z.routing_revision,
+z.routing_revision_date,
+z.completion_subinventory,
+z.completion_locator,
+z.schedule_group,
+z.build_sequence,
+z.line,
+z.project,
+z.task,
+z.end_item_unit_number,
+z.requested_start_date,
+z.requested_due_date,
+z.scheduling_priority,
+z.due_date_penalty,
+z.due_date_tolerance,
+z.demand_class,
+z.lot_number,
+z.overcompletion_tolerance_type,
+z.overcompletion_tolerance_value,
+z.explode_bom_and_routing,
+z.source_code,
+z.source_line_id,
+z.job_attribute_category,
+z.job_attribute1,
+z.job_attribute2,
+z.job_attribute3,
+z.job_attribute4,
+z.job_attribute5,
+z.job_attribute6,
+z.job_attribute7,
+z.job_attribute8,
+z.job_attribute9,
+z.job_attribute10,
+z.job_attribute11,
+z.job_attribute12,
+z.job_attribute13,
+z.job_attribute14,
+z.job_attribute15,
+z.operation_seq_num,
+z.operation_code,
+z.department,
+z.count_point,
+z.autocharge,
+z.backflush,
+z.minimum_transfer_quantity,
+z.first_unit_start_date,
+z.first_unit_completion_date,
+z.last_unit_start_date,
+z.last_unit_completion_date,
+z.operation_description,
+z.resource_seq_num,
+z.resource_sub_element,
+z.resource_uom,
+z.resource_basis,
+z.usage_rate_or_amount,
+z.assigned_units,
+z.scheduled,
+z.schedule_seq_num,
+z.activity,
+z.resource_start_date,
+z.resource_completion_date,
+z.component,
+z.component_description,
+z.component_uom,
+z.component_operation_seq_num,
+z.component_department,
+z.component_date_required,
+z.component_basis,
+z.component_quantity_per_assembly,
+z.component_required_quantity,
+z.component_yield_factor,
+z.component_supply_type,
+z.component_supply_subinventory,
+z.component_supply_locator,
+z.component_mrp_net,
+z.wip_entity_id,
+z.organization_id,
+z.component_item_id,
+z.row_type_sort,
+att.attachment_level_,
+att.attachment_category_,
+att.attachment_title_,
+att.attachment_description_,
+att.attachment_type_,
+att.attachment_content_,
+att.attachment_file_id_,
+att.attachment_id_,
+to_number(null) upload_row
+from
+(
+--the first row of a job operation once per attachment, and the job's first row once more per job attachment; component rows carry none
+select /*+ no_merge */
+x.*,
+rowgen.column_value attachment_pass,
+case when x.component_item_id is null then
+case
+when x.operation_seq_num is null or rowgen.column_value=2 then 'WIP_DISCRETE_JOBS'
+when x.operation_row=1 then 'WIP_DISCRETE_OPERATIONS'
+end
+end attachment_entity,
+to_char(x.wip_entity_id) attachment_pk1,
+to_char(case when x.operation_seq_num is null or rowgen.column_value=2 then x.organization_id else x.operation_seq_num end) attachment_pk2
+from
+(
+select
+y.*,
+row_number() over (partition by y.wip_entity_id, nvl2(y.component_item_id,2,1) order by y.operation_seq_num, y.resource_seq_num) job_row,
+row_number() over (partition by y.wip_entity_id, nvl2(y.component_item_id,2,1), y.operation_seq_num order by y.resource_seq_num) operation_row
 from
 (
 -- branch 1: operations + resources (outer joined, also returns header-only jobs)
@@ -146,8 +284,7 @@ to_char(null) component_mrp_net,
 wdj.wip_entity_id,
 wdj.organization_id,
 to_number(null) component_item_id,
-nvl2(wo.operation_seq_num,1,2) row_type_sort,
-to_number(null) upload_row
+nvl2(wo.operation_seq_num,1,2) row_type_sort
 from
 mtl_parameters mp,
 wip_discrete_jobs wdj,
@@ -283,8 +420,7 @@ xxen_util.meaning(wro.mrp_net_flag,'SYS_YES_NO',700) component_mrp_net,
 wdj.wip_entity_id,
 wdj.organization_id,
 wro.inventory_item_id component_item_id,
-2 row_type_sort,
-to_number(null) upload_row
+2 row_type_sort
 from
 mtl_parameters mp,
 wip_discrete_jobs wdj,
@@ -303,4 +439,55 @@ wro.wip_supply_type<>6 and
 wro.operation_seq_num>0 and
 :p_download_components='Y' and
 1=1
-) x
+) y
+) x,
+table(xxen_util.rowgen(case when :p_show_attachments='Y' and x.component_item_id is null and x.job_row=1 and x.operation_seq_num is not null then 2 else 1 end)) rowgen
+) z,
+(
+select /*+ leading(fad) use_nl(fdev fd fdt fddv fdcuv faf fdc) */
+fad.entity_name,
+fad.pk1_value,
+fad.pk2_value,
+fdev.user_entity_prompt attachment_level_,
+fdcuv.user_name attachment_category_,
+fdt.title attachment_title_,
+fdt.description attachment_description_,
+fddv.user_name attachment_type_,
+case fddv.name
+when 'SHORT_TEXT' then (select fdst.short_text from fnd_documents_short_text fdst where nvl(fd.media_id,fdt.media_id)=fdst.media_id)
+when 'WEB_PAGE' then fd.url
+when 'FILE' then (select fl.file_name from fnd_lobs fl where nvl(fd.media_id,fdt.media_id)=fl.file_id)
+end attachment_content_,
+decode(fddv.name,'FILE',nvl(fd.media_id,fdt.media_id)) attachment_file_id_,
+fad.attached_document_id attachment_id_
+from
+fnd_attached_documents fad,
+fnd_document_entities_vl fdev,
+fnd_documents fd,
+fnd_documents_tl fdt,
+fnd_document_datatypes_vl fddv,
+fnd_doc_category_usages_vl fdcuv,
+fnd_attachment_functions faf,
+fnd_document_categories fdc
+where
+:p_show_attachments='Y' and
+fad.entity_name in ('WIP_DISCRETE_JOBS','WIP_DISCRETE_OPERATIONS') and
+fad.entity_name=fdev.data_object_code and
+fad.document_id=fd.document_id and
+fd.document_id=fdt.document_id and
+fdt.language=userenv('lang') and
+fd.datatype_id=fddv.datatype_id and
+fddv.name in ('SHORT_TEXT','WEB_PAGE','FILE') and
+fd.category_id=fdcuv.category_id and
+fdcuv.attachment_function_id=faf.attachment_function_id and
+faf.function_name='WIP_WIPDJMDF_DEFINE' and
+faf.function_type='F' and
+fdcuv.category_id=fdc.category_id and
+nvl(fdc.start_date_active,sysdate-1)<=sysdate and
+nvl(fdc.end_date_active,sysdate+1)>sysdate
+) att
+where
+z.attachment_entity=att.entity_name(+) and
+z.attachment_pk1=att.pk1_value(+) and
+z.attachment_pk2=att.pk2_value(+) and
+(z.attachment_pass=1 or att.entity_name is not null)

@@ -10,6 +10,7 @@
 -- Display Level Lines and Sales Credits lists each line once per salesperson credit, with the revenue and non-revenue split. Transaction and line amounts are shown on the first row of a transaction or line only, so they can be summed.
 -- Revenue As Of Date adds the accounting rule and the deferred revenue position of each line: Revenue Recognized is the sum of the revenue distributions with a GL date up to that date, and Unearned Balance is the line amount less that, for lines with an accounting rule or with revenue deferred by Revenue Management.
 -- Optionally include special columns for service contracts (OKS) and lease contracts (OKL) data
+-- Sales Order Line shows the order line number as on the sales order, with its shipment, option, component and service number (for example 4.1).
 -- The ship-to salesperson, sales territory and descriptive flexfield columns are those of the ship-to site use of the transaction header.
 -- When India Localization is installed, the following GST columns are also included: IGST Amount, CGST Amount, SGST Amount, CESS Amount, Custom Amount, Unclassified Tax Amount, HSN SAC Code, HSN Length Warning, GST State Tax Mismatch, CGST Recoverable, CGST Non-Recoverable, SGST Recoverable, SGST Non-Recoverable, IGST Recoverable, IGST Non-Recoverable, GST Registration No, GST PAN No, Reverse Charge Flag, Place of Supply, Ship From State, GST Warehouse Registration No, Taxable Value.
 -- Excel Example Output: https://www.enginatics.com/example/ar-transactions-and-lines/

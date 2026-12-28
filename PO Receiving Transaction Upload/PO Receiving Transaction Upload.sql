@@ -31,7 +31,7 @@
 -- - Line Num: Required. The PO line number.
 -- - Shipment Num: Required. The PO shipment number.
 -- - Item Revision: Optional. Item revision (defaults from PO line, override for revision-controlled items).
--- - Quantity: Required. The quantity to receive (must be greater than zero).
+-- - Quantity: Required. The quantity to receive (must be greater than zero). A quantity over the receipt tolerance of a shipment with the over receipt action Warning is received, and the result shows the warning.
 -- - Transaction Date: Required. The date of the receipt.
 -- - Destination Type: Optional. Inventory, Expense, or Shop Floor (defaults from PO distribution).
 -- - Subinventory: Optional. Destination subinventory (defaults from PO distribution).

@@ -10,12 +10,13 @@
 -- Set Delete Routing, Delete Revision, Delete Operation, Delete Resource or Delete Network Link to remove that record. Routings and operations are deleted through delete groups, as in the Delete Groups form.
 -- Common Routing Item assigns a common routing to a routing that has no operations of its own; the Common Routing Assignments template downloads and uploads these assignments.
 -- With End Date Matching Op Seq? set to Yes, creating an operation end-dates the active operation with the same sequence number.
--- The attachment columns attach a file, a short text or a web page to the operation of the row, or to the routing on a row without an operation, unless it already has the same one. They are in the All Columns excluding DFFs template and in the (with attachment) variant of the Standard, Flow, Lot Based and Routing Headers Only templates. Enter the Attachment Category, the Attachment Type and, in Attachment Content, the text, the web address or the file; for a file, click Upload Attachments before uploading. Existing attachments are not downloaded.
+-- The attachment columns attach a file, a short text or a web page to the operation of the row, or to the routing on a row without an operation or with Attachment Level Routing. They are in the All Columns excluding DFFs template and in the (with attachment) variant of the Standard, Flow, Lot Based and Routing Headers Only templates. A downloaded attachment is updated in place, its category, title and description included. On any other row a short text or web page replaces the one of the same Attachment Category and Attachment Title, or Attachment Description where no title is given. Enter the Attachment Category, the Attachment Type and, in Attachment Content, the text, the web address or the file; for a file, click Upload Attachments before uploading.
+-- Show Attachments downloads the short text, web page and file attachments: an operation's attachments in its first row, repeated once per attachment, and the routing's attachments in further copies of the routing's first row, or in its only row where it has no operations.
 -- Excel Example Output: https://www.enginatics.com/example/bom-routing-upload/
 -- Library Link: https://www.enginatics.com/reports/bom-routing-upload/
 -- Run Report: https://demo.enginatics.com/
 
-select
+select /*+ push_pred(att) */
 null action_,
 null status_,
 null message_,
@@ -25,7 +26,207 @@ null modified_columns_,
 :p_archive_deletes archive_deletes,
 :p_end_date_matching_ops end_date_matching_ops,
 --
-rtg.*
+z.organization_code,
+z.item,
+z.item_description,
+z.uom,
+z.assembly_type,
+z.alternate,
+z.capable_to_promise,
+z.routing_type,
+z.cfm_routing_flag,
+z.line,
+z.total_cycle_time,
+z.priority,
+z.serialization_start_op_seq,
+z.mixed_model_map,
+z.completion_subinventory,
+z.completion_locator,
+z.routing_comment,
+z.routing_orig_sys_ref,
+z.common_routing_item,
+z.common_routing_item_desc,
+z.delete_routing,
+z.routing_attribute_category,
+z.bom_rtg_attribute1,
+z.bom_rtg_attribute2,
+z.bom_rtg_attribute3,
+z.bom_rtg_attribute4,
+z.bom_rtg_attribute5,
+z.bom_rtg_attribute6,
+z.bom_rtg_attribute7,
+z.bom_rtg_attribute8,
+z.bom_rtg_attribute9,
+z.bom_rtg_attribute10,
+z.bom_rtg_attribute11,
+z.bom_rtg_attribute12,
+z.bom_rtg_attribute13,
+z.bom_rtg_attribute14,
+z.bom_rtg_attribute15,
+z.revision,
+z.revision_effectivity_date,
+z.revision_implement_date,
+z.delete_revision,
+z.revision_attribute_category,
+z.bom_rtg_rev_attribute1,
+z.bom_rtg_rev_attribute2,
+z.bom_rtg_rev_attribute3,
+z.bom_rtg_rev_attribute4,
+z.bom_rtg_rev_attribute5,
+z.bom_rtg_rev_attribute6,
+z.bom_rtg_rev_attribute7,
+z.bom_rtg_rev_attribute8,
+z.bom_rtg_rev_attribute9,
+z.bom_rtg_rev_attribute10,
+z.bom_rtg_rev_attribute11,
+z.bom_rtg_rev_attribute12,
+z.bom_rtg_rev_attribute13,
+z.bom_rtg_rev_attribute14,
+z.bom_rtg_rev_attribute15,
+z.operation_seq,
+z.operation_type,
+z.operation_effectivity_date,
+z.operation_implementation_date,
+z.operation_disable_date,
+z.operation_code,
+z.referenced,
+z.department,
+z.process,
+z.process_seq,
+z.line_op,
+z.line_op_seq,
+z.option_dependent,
+z.lead_time_pct,
+z.count_point,
+z.autocharge,
+z.backflush,
+z.check_skill,
+z.min_transfer_qty,
+z.yield,
+z.cumulative_yield,
+z.reverse_cum_yield,
+z.net_planning_pct,
+z.calculated_labor_time,
+z.calculated_machine_time,
+z.calculated_elapsed_time,
+z.user_labor_time,
+z.user_machine_time,
+z.user_elapsed_time,
+z.include_in_rollup,
+z.eco,
+z.operation_description,
+z.operation_orig_sys_ref,
+z.delete_operation,
+z.operation_attribute_category,
+z.bom_rtg_op_attribute1,
+z.bom_rtg_op_attribute2,
+z.bom_rtg_op_attribute3,
+z.bom_rtg_op_attribute4,
+z.bom_rtg_op_attribute5,
+z.bom_rtg_op_attribute6,
+z.bom_rtg_op_attribute7,
+z.bom_rtg_op_attribute8,
+z.bom_rtg_op_attribute9,
+z.bom_rtg_op_attribute10,
+z.bom_rtg_op_attribute11,
+z.bom_rtg_op_attribute12,
+z.bom_rtg_op_attribute13,
+z.bom_rtg_op_attribute14,
+z.bom_rtg_op_attribute15,
+z.substitute_resource_flag,
+z.resource_seq,
+z.substitute_group_num,
+z.replacement_group_num,
+z.resource_code,
+z.resource_uom,
+z.resource_basis,
+z.usage_rate_or_amount,
+z.inverse_rate_or_amount,
+z.available_24_hours,
+z.schedule_seq_num,
+z.schedule,
+z.assigned_units,
+z.offset_pct,
+z.principle_flag,
+z.setup_type,
+z.activity,
+z.standard_rate,
+z.charge_type,
+z.resource_orig_sys_ref,
+z.delete_resource,
+z.resource_attribute_category,
+z.bom_rtg_op_rsc_attribute1,
+z.bom_rtg_op_rsc_attribute2,
+z.bom_rtg_op_rsc_attribute3,
+z.bom_rtg_op_rsc_attribute4,
+z.bom_rtg_op_rsc_attribute5,
+z.bom_rtg_op_rsc_attribute6,
+z.bom_rtg_op_rsc_attribute7,
+z.bom_rtg_op_rsc_attribute8,
+z.bom_rtg_op_rsc_attribute9,
+z.bom_rtg_op_rsc_attribute10,
+z.bom_rtg_op_rsc_attribute11,
+z.bom_rtg_op_rsc_attribute12,
+z.bom_rtg_op_rsc_attribute13,
+z.bom_rtg_op_rsc_attribute14,
+z.bom_rtg_op_rsc_attribute15,
+z.sub_rsc_attribute_category,
+z.bom_rtg_op_sub_rsc_attribute1,
+z.bom_rtg_op_sub_rsc_attribute2,
+z.bom_rtg_op_sub_rsc_attribute3,
+z.bom_rtg_op_sub_rsc_attribute4,
+z.bom_rtg_op_sub_rsc_attribute5,
+z.bom_rtg_op_sub_rsc_attribute6,
+z.bom_rtg_op_sub_rsc_attribute7,
+z.bom_rtg_op_sub_rsc_attribute8,
+z.bom_rtg_op_sub_rsc_attribute9,
+z.bom_rtg_op_sub_rsc_attribute10,
+z.bom_rtg_op_sub_rsc_attribute11,
+z.bom_rtg_op_sub_rsc_attribute12,
+z.bom_rtg_op_sub_rsc_attribute13,
+z.bom_rtg_op_sub_rsc_attribute14,
+z.bom_rtg_op_sub_rsc_attribute15,
+z.network_to_operation_seq,
+z.network_transition_type,
+z.network_planning_pct,
+z.network_orig_sys_ref,
+z.delete_network_link,
+z.network_to_operation_code,
+z.network_to_department,
+z.network_to_operation_desc,
+z.network_to_op_effectivity_date,
+z.organization_id,
+z.assembly_item_id,
+z.routing_sequence_id,
+z.operation_sequence_id,
+z.rsc_rowid,
+z.network_rowid,
+xxen_util.meaning(decode(att.entity_name,'BOM_OPERATIONAL_ROUTINGS','3','BOM_OPERATION_SEQUENCES','5'),'BOM_DELETE_ENTITY_TYPE',700) attachment_level_,
+att.attachment_category_,
+att.attachment_title_,
+att.attachment_description_,
+att.attachment_type_,
+att.attachment_content_,
+att.attachment_file_id_,
+att.attachment_id_,
+to_number(null) upload_row
+from
+(
+--the first row of an operation, or of a routing without operations, once per attachment, and the routing's first row once more per routing attachment
+select /*+ no_merge */
+x.*,
+rowgen.column_value attachment_pass,
+case
+when x.operation_sequence_id is null or rowgen.column_value=2 then 'BOM_OPERATIONAL_ROUTINGS'
+when x.operation_row=1 then 'BOM_OPERATION_SEQUENCES'
+end attachment_entity,
+to_char(case when x.operation_sequence_id is null or rowgen.column_value=2 then x.routing_sequence_id when x.operation_row=1 then x.operation_sequence_id end) attachment_pk1
+from
+(
+select
+rtg.*,
+row_number() over (partition by rtg.routing_sequence_id order by xxen_util.lookup_code(rtg.operation_type,'BOM_OPERATION_TYPE',700),rtg.operation_seq,nvl2(rtg.substitute_resource_flag,2,1),nvl2(rtg.resource_seq,1,2),rtg.resource_seq,rtg.substitute_group_num,rtg.replacement_group_num,rtg.resource_code,rtg.network_to_operation_seq) routing_row,
+row_number() over (partition by rtg.operation_sequence_id order by nvl2(rtg.substitute_resource_flag,2,1),nvl2(rtg.resource_seq,1,2),rtg.resource_seq,rtg.substitute_group_num,rtg.replacement_group_num,rtg.resource_code,rtg.network_to_operation_seq) operation_row
 from
 (
 --
@@ -233,14 +434,7 @@ bor.assembly_item_id,
 bor.routing_sequence_id,
 bos.operation_sequence_id,
 rowidtochar(borsc.rowid) rsc_rowid,
-null network_rowid,
-null attachment_category_,
-null attachment_title_,
-null attachment_description_,
-null attachment_type_,
-null attachment_content_,
-null attachment_file_id_,
-to_number(null) upload_row
+null network_rowid
 from
 mtl_parameters mp,
 mtl_system_items_vl msiv,
@@ -532,14 +726,7 @@ bor.assembly_item_id,
 bor.routing_sequence_id,
 bos.operation_sequence_id,
 rowidtochar(bsor.rowid) rsc_rowid,
-null network_rowid,
-null attachment_category_,
-null attachment_title_,
-null attachment_description_,
-null attachment_type_,
-null attachment_content_,
-null attachment_file_id_,
-to_number(null) upload_row
+null network_rowid
 from
 mtl_parameters mp,
 mtl_system_items_vl msiv,
@@ -812,14 +999,7 @@ bor.assembly_item_id,
 bor.routing_sequence_id,
 bos.operation_sequence_id,
 null rsc_rowid,
-rowidtochar(bon.rowid) network_rowid,
-null attachment_category_,
-null attachment_title_,
-null attachment_description_,
-null attachment_type_,
-null attachment_content_,
-null attachment_file_id_,
-to_number(null) upload_row
+rowidtochar(bon.rowid) network_rowid
 from
 mtl_parameters mp,
 mtl_system_items_vl msiv,
@@ -888,3 +1068,51 @@ bos2.standard_operation_id = bso2.standard_operation_id (+) and
 case when (nvl(bor.cfm_routing_flag,2) = 3 and nvl(bos.operation_type,1) = 1) or (nvl(bor.cfm_routing_flag,2) = 1 and nvl(bos.operation_type,1) in (2,3)) then bos.operation_sequence_id end = bon.from_op_seq_id and
 bon.to_op_seq_id = bos3.operation_sequence_id
 ) rtg
+) x,
+table(xxen_util.rowgen(case when :p_show_attachments='Y' and x.routing_row=1 and x.operation_sequence_id is not null then 2 else 1 end)) rowgen
+) z,
+(
+select /*+ leading(fad) use_nl(bor fd fdt fddv fdcuv faf fdc) */
+fad.entity_name,
+fad.pk1_value,
+fdcuv.user_name attachment_category_,
+fdt.title attachment_title_,
+fdt.description attachment_description_,
+fddv.user_name attachment_type_,
+case fddv.name
+when 'SHORT_TEXT' then (select fdst.short_text from fnd_documents_short_text fdst where nvl(fd.media_id,fdt.media_id)=fdst.media_id)
+when 'WEB_PAGE' then fd.url
+when 'FILE' then (select fl.file_name from fnd_lobs fl where nvl(fd.media_id,fdt.media_id)=fl.file_id)
+end attachment_content_,
+decode(fddv.name,'FILE',nvl(fd.media_id,fdt.media_id)) attachment_file_id_,
+fad.attached_document_id attachment_id_
+from
+fnd_attached_documents fad,
+bom_operational_routings bor,
+fnd_documents fd,
+fnd_documents_tl fdt,
+fnd_document_datatypes_vl fddv,
+fnd_doc_category_usages_vl fdcuv,
+fnd_attachment_functions faf,
+fnd_document_categories fdc
+where
+:p_show_attachments='Y' and
+fad.entity_name in ('BOM_OPERATIONAL_ROUTINGS','BOM_OPERATION_SEQUENCES') and
+bor.routing_sequence_id=decode(fad.entity_name,'BOM_OPERATIONAL_ROUTINGS',to_number(fad.pk1_value),(select bos.routing_sequence_id from bom_operation_sequences bos where to_number(fad.pk1_value)=bos.operation_sequence_id)) and
+fad.document_id=fd.document_id and
+fd.document_id=fdt.document_id and
+fdt.language=userenv('lang') and
+fd.datatype_id=fddv.datatype_id and
+fddv.name in ('SHORT_TEXT','WEB_PAGE','FILE') and
+fd.category_id=fdcuv.category_id and
+fdcuv.attachment_function_id=faf.attachment_function_id and
+faf.function_name=case when bor.routing_type=2 then 'ENG_BOMFDRTG' else 'BOM_BOMFDRTG'||decode(bor.cfm_routing_flag,1,'_CFM',3,'_LBR') end and
+faf.function_type='F' and
+fdcuv.category_id=fdc.category_id and
+nvl(fdc.start_date_active,sysdate-1)<=sysdate and
+nvl(fdc.end_date_active,sysdate+1)>sysdate
+) att
+where
+z.attachment_entity=att.entity_name(+) and
+z.attachment_pk1=att.pk1_value(+) and
+(z.attachment_pass=1 or att.entity_name is not null)

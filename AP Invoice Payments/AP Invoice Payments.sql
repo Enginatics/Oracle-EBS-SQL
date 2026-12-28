@@ -7,6 +7,7 @@
 -- Report Name: AP Invoice Payments
 -- Description: Supplier invoice payment details.
 -- There can be multiple payments per invoice and one document/check can be used to pay different payments and invoices. To allow reconciling payment with invoices and checks, invoice and check level amounts are shown on the last payment record only and are blank for multiple/duplicate records.
+-- Withholding Gross Amount and Withholding Tax Amount show the tax withheld at the payment. Tax withheld at invoice validation is shown on the last payment record of the invoice.
 -- When India Localization is installed, the following GST columns are also included: GST Registration No, GST PAN No, GST TAN No, CGST Amount, SGST Amount, IGST Amount, CESS Amount, Custom Amount, Unclassified Tax Amount, Taxable Value, HSN SAC Code, CGST Rate, SGST Rate, IGST Rate, CESS Rate, CGST Recoverable, CGST Non-Recoverable, SGST Recoverable, SGST Non-Recoverable, IGST Recoverable, IGST Non-Recoverable, Reverse Charge Flag, Place of Supply, Ship From State.
 -- Excel Example Output: https://www.enginatics.com/example/ap-invoice-payments/
 -- Library Link: https://www.enginatics.com/reports/ap-invoice-payments/
@@ -19,6 +20,8 @@ hou.name operating_unit,
 aps.vendor_name supplier,
 aps.segment1 supplier_number,
 xxen_util.meaning(aps.vendor_type_lookup_code,'VENDOR TYPE',201) supplier_type,
+aps.unique_tax_reference_num unique_tax_reference,
+aps.verification_number "CIS Verification Number",
 assa.vendor_site_code site_code,
 assa.address_line1,
 assa.address_line2,
@@ -32,6 +35,7 @@ aia.doc_sequence_value invoice_voucher_number,
 xxen_util.meaning(aia.invoice_type_lookup_code,'INVOICE TYPE',200) invoice_type,
 aia.description invoice_description,
 aia.invoice_date,
+xxen_util.client_time(aia.creation_date) invoice_creation_date,
 aia.gl_date invoice_gl_date,
 decode(aipa.invoice_payment_id,max(aipa.invoice_payment_id) over (partition by aipa.invoice_id),aia.invoice_amount) invoice_amount,
 decode(aipa.invoice_payment_id,max(aipa.invoice_payment_id) over (partition by aipa.invoice_id),decode(aia.invoice_currency_code,gl.currency_code,aia.invoice_amount,aia.base_amount)) invoice_amount_functional,
@@ -61,6 +65,8 @@ decode(aipa.invoice_payment_id,max(aipa.invoice_payment_id) over (partition by a
 aipa.amount payment_amount,
 decode(aca.currency_code,gl.currency_code,aipa.amount,aipa.payment_base_amount) payment_amount_functional,
 aipa.amount*decode(aca.currency_code,'USD',1,gdr.conversion_rate) payment_amount_usd,
+coalesce((select sum(aida.awt_gross_amount) from ap_invoice_distributions_all aida where aipa.invoice_id=aida.invoice_id and aida.line_type_lookup_code='AWT' and aipa.invoice_payment_id=aida.awt_invoice_payment_id),decode(aipa.invoice_payment_id,max(aipa.invoice_payment_id) over (partition by aipa.invoice_id),(select sum(aida.awt_gross_amount) from ap_invoice_distributions_all aida where aipa.invoice_id=aida.invoice_id and aida.line_type_lookup_code='AWT' and aida.awt_invoice_payment_id is null))) withholding_gross_amount,
+coalesce((select -sum(aida.amount) from ap_invoice_distributions_all aida where aipa.invoice_id=aida.invoice_id and aida.line_type_lookup_code='AWT' and aipa.invoice_payment_id=aida.awt_invoice_payment_id),decode(aipa.invoice_payment_id,max(aipa.invoice_payment_id) over (partition by aipa.invoice_id),(select -sum(aida.amount) from ap_invoice_distributions_all aida where aipa.invoice_id=aida.invoice_id and aida.line_type_lookup_code='AWT' and aida.awt_invoice_payment_id is null))) withholding_tax_amount,
 aipa.discount_taken,
 aipa.discount_lost,
 cbbv.bank_name,

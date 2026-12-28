@@ -27,7 +27,7 @@ hou.name operating_unit,
 aps.vendor_name supplier_name,
 aps.segment1 supplier_number,
 xxen_util.meaning(aps.vendor_type_lookup_code,'VENDOR TYPE',201) type,
-(select trunc(gp.start_date+8,'mm') from gl_periods gp where gl.period_set_name=gp.period_set_name and gl.accounted_period_type=gp.period_type and gp.adjustment_period_flag='N' and aia.gl_date>=gp.start_date and aia.gl_date<gp.end_date+1) period_month,
+(select trunc(gp.start_date+(gp.end_date-gp.start_date)/2,'mm') from gl_periods gp where gl.period_set_name=gp.period_set_name and gl.accounted_period_type=gp.period_type and gp.adjustment_period_flag='N' and aia.gl_date>=gp.start_date and aia.gl_date<gp.end_date+1) period_month,
 aia.invoice_amount,
 aia.invoice_currency_code currency
 from

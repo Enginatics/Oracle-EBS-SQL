@@ -8,11 +8,11 @@
 -- Description: Reconciles the receivable accounts at the end of a GL period three ways: the GL balance, the Receivables subledger accounting and the AR open balance as of the period end date, which equals the AR Aging total with Show On Account set to Age (open transactions, unapplied, on-account, unidentified and claim receipts; receipts at risk and bills receivable are not included).
 -- AR to GL Reconciliation checks the activity of one period, whether its Receivables accounting reached GL. This report explains the balance: why the receivable accounts of the trial balance differ from the aging, per account and per customer.
 -- The reconciliation is a roll-forward from the start of Period From to the end of Period. The opening balances are as of the day before Period From starts, and Opening Difference is the difference already present then. Set Period From to the first period of Receivables in the ledger to show every manual or other source journal since then in the columns.
--- Receivables Journals, Manual Journals and Other Source Journals split the posted GL movement on the account by journal source; other sources include revaluation.
+-- GL Debit and GL Credit are the posted GL movement on the account. Receivables Journals, Manual Journals and Other Source Journals split it by journal source; other sources include revaluation.
 -- Subledger Accounting is the final Receivables accounting dated in the range. Not Transferred to GL and Not Posted in GL are the part of it missing from the GL balance, the latter including journals still in the GL interface. Subledger Manual Entries change GL but not AR. Not Accounted is AR activity in the range without final accounting.
 -- GL to Subledger Difference is the posted Receivables journals less the subledger accounting posted, for example a journal imported twice. AR to Subledger Difference is the AR movement the subledger accounting does not explain, for example a credit memo whose revenue line was accounted to the receivable account.
 -- Closing Difference equals Opening Difference plus Manual Journals, Other Source Journals, Subledger Manual Entries and GL to Subledger Difference, less Not Transferred to GL, Not Posted in GL, Not Accounted and AR to Subledger Difference.
--- The accounts are all combinations of the natural accounts that carry open receivables at either date, or of the natural account range of Account From and Account To. The AR balances include every operating unit of the ledger: like the GL balances, they are secured by ledger access.
+-- The accounts are all combinations of the natural accounts that carry open receivables at either date, or of the natural accounts of Account, or of the range Account From to Account To. The AR balances include every operating unit of the ledger: like the GL balances, they are secured by ledger access.
 -- Show Customers gives a row per account and customer, with subledger accounting attributed as in the aging: transactions to the bill-to customer, unapplied cash to the receipt's customer. The GL columns stay on the account row. Template Customer Differences lists the customers whose AR movement differs from the subledger accounting, and Show Monthly Movement adds the subledger accounting per period.
 -- Excel Example Output: https://www.enginatics.com/example/ar-aging-to-gl-reconciliation/
 -- Library Link: https://www.enginatics.com/reports/ar-aging-to-gl-reconciliation/
@@ -146,20 +146,25 @@ gl_code_combinations gcc
 where
 p.chart_of_accounts_id=gcc.chart_of_accounts_id and
 gcc.summary_flag='N' and
+2=2 and
 (
-:account_from is null and gcc.&account_segment in (select gcc2.&account_segment from ar, gl_code_combinations gcc2 where ar.code_combination_id=gcc2.code_combination_id) or
+:account_from is null and ('&account_list' is not null or gcc.&account_segment in (select gcc2.&account_segment from ar, gl_code_combinations gcc2 where ar.code_combination_id=gcc2.code_combination_id)) or
 gcc.&account_segment between :account_from and :account_to
 )
 )
 select
 y.ledger,
 gcck.concatenated_segments account,
+gcck.&account_segment natural_account,
 xxen_util.segment_description(gcck.&account_segment,'&account_segment',gcck.chart_of_accounts_id) account_description,
 hp.party_name customer,
 hca.account_number customer_number,
+hp.party_number,
 y.gl_opening "GL Opening Balance",
 y.ar_opening "AR Opening Balance",
 y.gl_opening-y.ar_opening opening_difference,
+y.gl_debit "GL Debit",
+y.gl_credit "GL Credit",
 y.receivables_journals,
 y.manual_journals,
 y.other_source_journals,
@@ -189,6 +194,8 @@ decode(:show_customers,'Y',z.customer_id) customer_id,
 &monthly_columns
 nvl(sum(z.gl_opening),0) gl_opening,
 nvl(sum(z.ar_opening),0) ar_opening,
+nvl(sum(z.gl_debit),0) gl_debit,
+nvl(sum(z.gl_credit),0) gl_credit,
 nvl(sum(z.manual_journals),0) manual_journals,
 nvl(sum(z.other_source_journals),0) other_source_journals,
 nvl(sum(z.receivables_journals),0) receivables_journals,
@@ -208,6 +215,8 @@ to_number(null) customer_id,
 to_char(null) period_name,
 sum(decode(gb.period_name,:period_from,nvl(gb.begin_balance_dr,0)-nvl(gb.begin_balance_cr,0))) gl_opening,
 to_number(null) ar_opening,
+to_number(null) gl_debit,
+to_number(null) gl_credit,
 to_number(null) manual_journals,
 to_number(null) other_source_journals,
 to_number(null) receivables_journals,
@@ -238,6 +247,8 @@ to_number(null) customer_id,
 to_char(null) period_name,
 to_number(null) gl_opening,
 to_number(null) ar_opening,
+sum(decode(gjh.status,'P',gjl.accounted_dr)) gl_debit,
+sum(decode(gjh.status,'P',gjl.accounted_cr)) gl_credit,
 sum(case when gjh.status='P' and gjh.je_source='Manual' then nvl(gjl.accounted_dr,0)-nvl(gjl.accounted_cr,0) end) manual_journals,
 sum(case when gjh.status='P' and gjh.je_source not in ('Manual','Receivables') then nvl(gjl.accounted_dr,0)-nvl(gjl.accounted_cr,0) end) other_source_journals,
 sum(case when gjh.status='P' and gjh.je_source='Receivables' then nvl(gjl.accounted_dr,0)-nvl(gjl.accounted_cr,0) end) receivables_journals,
@@ -273,6 +284,8 @@ to_number(null) customer_id,
 to_char(null) period_name,
 to_number(null) gl_opening,
 to_number(null) ar_opening,
+to_number(null) gl_debit,
+to_number(null) gl_credit,
 to_number(null) manual_journals,
 to_number(null) other_source_journals,
 to_number(null) receivables_journals,
@@ -303,6 +316,8 @@ case when s.accounting_class_code in ('UNAPP','ACC','UNID','CLAIM','PREPAY') the
 s.period_name,
 to_number(null) gl_opening,
 to_number(null) ar_opening,
+to_number(null) gl_debit,
+to_number(null) gl_credit,
 to_number(null) manual_journals,
 to_number(null) other_source_journals,
 to_number(null) receivables_journals,
@@ -356,6 +371,8 @@ ar.customer_id,
 to_char(null) period_name,
 to_number(null) gl_opening,
 ar.ar_opening,
+to_number(null) gl_debit,
+to_number(null) gl_credit,
 to_number(null) manual_journals,
 to_number(null) other_source_journals,
 to_number(null) receivables_journals,
@@ -377,6 +394,8 @@ n.customer_id,
 to_char(null) period_name,
 to_number(null) gl_opening,
 to_number(null) ar_opening,
+to_number(null) gl_debit,
+to_number(null) gl_credit,
 to_number(null) manual_journals,
 to_number(null) other_source_journals,
 to_number(null) receivables_journals,
@@ -491,7 +510,7 @@ where
 y.code_combination_id=gcck.code_combination_id and
 y.customer_id=hca.cust_account_id(+) and
 hca.party_id=hp.party_id(+) and
-(y.gl_opening<>0 or y.ar_opening<>0 or y.manual_journals<>0 or y.other_source_journals<>0 or y.receivables_journals<>0 or y.subledger_accounting<>0 or y.not_posted<>0 or y.not_accounted<>0 or y.gl_subledger_difference<>0 or y.gl_closing<>0 or y.ar_closing<>0)
+(y.gl_opening<>0 or y.ar_opening<>0 or y.gl_debit<>0 or y.gl_credit<>0 or y.manual_journals<>0 or y.other_source_journals<>0 or y.receivables_journals<>0 or y.subledger_accounting<>0 or y.not_posted<>0 or y.not_accounted<>0 or y.gl_subledger_difference<>0 or y.gl_closing<>0 or y.ar_closing<>0)
 order by
 gcck.concatenated_segments,
 hp.party_name nulls first,

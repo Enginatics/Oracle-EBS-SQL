@@ -9,6 +9,7 @@
 -- Source: Accounts Payable Trial Balance
 -- Short Name: APTBRPT
 -- DB package: XLATBAPREPORTPVT
+-- The report has one GL Account row per account combination and Transaction rows for its invoices with their original and remaining amounts. The GL Account row reconciles the account with General Ledger: Difference = GL Balance - (Other Sources Amount + Subledger Manuals Amount + the Transaction Remaining Amount of the account's transactions). With Include SLA Manuals/Other Sources set to Yes, Other Sources Amount is the posted journal amount on the account from journal sources other than Payables, and Subledger Manuals Amount is the amount of the manual Payables subledger journal entries transferred to General Ledger.
 -- For scheduling the report to run periodically, use the 'as of relative period close' offset parameter. This is the relative period offset to the current period, so when the current period changes, the period close as of date will also be automatically updated when the report is re-run.
 -- Requires custom package XXENXLA package to be installed to initialize the hidden parameters removed from the report to simplify scheduling of the report.
 -- Excel Example Output: https://www.enginatics.com/example/ap-trial-balance/

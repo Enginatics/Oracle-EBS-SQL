@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-28
 title: 'Oracle EBS Payments Reports | 2 SQL reports'
 description: '2 free Oracle E-Business Suite Payments SQL reports for Excel: IBY Payment Process Request Details, IBY Supplier Bank Account Changes.'
 keywords: 'Oracle EBS Payments reports, Oracle Payments SQL, Oracle E-Business Suite, Blitz Report, hz_party_sites, iby_ext_bank_accounts, fnd_flex_value_norm_hierarchy, iby_payments_all, gl_daily_conversion_types'
@@ -19,7 +19,7 @@ module_page: true
 
 | Report | Description |
 |---|---|
-| [IBY Payment Process Request Details](/IBY%20Payment%20Process%20Request%20Details/) | Payment manager process request details including statuses, paid or rejected documents, amounts and rejection eror messages |
+| [IBY Payment Process Request Details](/IBY%20Payment%20Process%20Request%20Details/) | Payment manager process request details including statuses, paid or rejected documents, amounts and rejection error messages. With Show Invoice Distributions… |
 | [IBY Supplier Bank Account Changes](/IBY%20Supplier%20Bank%20Account%20Changes/) | Audit trail of supplier bank accounts for payment fraud control: one row per change in a date range to a supplier bank account or its assignment to a supplier… |
 
 [← All Oracle EBS modules](/)

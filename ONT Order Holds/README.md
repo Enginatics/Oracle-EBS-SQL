@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-28
 title: 'ONT Order Holds | Oracle EBS SQL Report'
 description: 'Detail Sales Order report with line item details for all order lines that are on hold and the reason for the hold.'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Order Management, Enginatics, ONT, Order, Holds, mtl_parameters, hr_all_organization_units_vl, oe_order_holds_all'

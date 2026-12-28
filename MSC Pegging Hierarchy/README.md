@@ -1,8 +1,8 @@
 ---
 layout: default
-last_modified_at: 2026-10-26
+last_modified_at: 2026-12-28
 title: 'MSC Pegging Hierarchy | Oracle EBS SQL Report'
-description: 'ASCP Pegging Hierarchy. This reports shows the pegging hierarchy from the Top Level Demand.'
+description: 'ASCP Pegging Hierarchy. This report shows the pegging hierarchy from the Top Level Demand. The planned order QOH status columns show how far the supplies…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Advanced Supply Chain Planning, Enginatics, MSC, Pegging, Hierarchy, msc_boms, msc_safety_stocks, msc_supplies'
 permalink: /MSC%20Pegging%20Hierarchy/
 report_name: 'MSC Pegging Hierarchy'
@@ -17,7 +17,9 @@ module_url: /modules/advanced-supply-chain-planning/
 **Oracle EBS module:** [Advanced Supply Chain Planning](/modules/advanced-supply-chain-planning/ "Oracle EBS Advanced Supply Chain Planning reports") · [all Advanced Supply Chain Planning reports](/modules/advanced-supply-chain-planning/)  
 
 ## Overview
-ASCP Pegging Hierarchy. This reports shows the pegging hierarchy from the Top Level Demand.
+ASCP Pegging Hierarchy. This report shows the pegging hierarchy from the Top Level Demand.
+
+The planned order QOH status columns show how far the supplies pegged to a demand are on-hand quantity: Full when all of them are on hand, Partial when some are, None when none is. A planned order is rated by the supplies pegged to its component demands, down through the planned orders below it; a planned order with no demand pegged below it counts as not on hand. Supply Plan Ord Qoh Sts is the status of the planned order of the row, End Peg Plan Ord Qoh Sts that of the whole pegging tree of the end demand peg, and End Assembly Plan Ord Qoh Sts that of all pegging of the end assembly's demand order, repeated on each of its rows.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=msc-pegging-hierarchy) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

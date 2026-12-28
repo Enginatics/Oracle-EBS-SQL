@@ -22,6 +22,7 @@ select
  trx.account accounting_flexfield,
  trx.vendor_name trading_partner,
  trx.vendor_number supplier_number,
+ (select xxen_util.meaning(aps.vendor_type_lookup_code,'VENDOR TYPE',201) from ap_suppliers aps where trx.vendor_id=aps.vendor_id) supplier_type,
  trx.txn_number invoice_number,
  trx.txn_type_lookup_code type,
  trx.internal_inv_number internal_invoice_number,

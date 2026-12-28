@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-02
+last_modified_at: 2026-12-28
 title: 'FA Asset Upload | Oracle EBS SQL Report'
 description: 'Create, update and retire fixed assets. A row with Record Type Addition creates an asset or updates an existing one: its description, category, financial…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, Upload, Asset, fa_lookups, fa_deprn_periods, fa_additions_vl'
@@ -17,6 +17,8 @@ report_web_name: fa-asset-upload
 Create, update and retire fixed assets.
 
 A row with Record Type Addition creates an asset or updates an existing one: its description, category, financial and depreciation values, and its assignment. A change of expense account, location or employee is a transfer of the asset's active distribution; it is refused for an asset with more than one distribution.
+
+A flat rate depreciation method takes its Basic Rate and Adjusted Rate, as percentages set up for the method, instead of Life Years and Life Months.
 
 A row with Record Type Retirement retires an asset fully or partially, by cost or by units. After uploading retirements, run Calculate Gains and Losses to complete them and post the gain or loss.
 

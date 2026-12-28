@@ -1,8 +1,8 @@
 {
  "pages": {
   "/": {
-   "hash": "0c01c8302bd395a8",
-   "lastmod": "2026-12-21"
+   "hash": "5a55239ed32bc988",
+   "lastmod": "2026-12-28"
   },
   "AD ADOP Sessions": {
    "hash": "a6038639983246e6",
@@ -10,33 +10,28 @@
    "web_name": "ad-adop-sessions"
   },
   "AD Applied Patches": {
-   "hash": "3abda52fb086443a",
-   "lastmod": "2026-10-16",
+   "hash": "36d7fa36d0cf0ec1",
+   "lastmod": "2026-12-28",
    "web_name": "ad-applied-patches"
   },
-  "AD Applied Patches R12-2": {
-   "hash": "81e7d97e6019df7d",
-   "lastmod": "2026-12-21",
-   "web_name": "ad-applied-patches-r12-2"
-  },
   "AD Code Levels": {
-   "hash": "d6a947619054625f",
-   "lastmod": "2026-12-07",
+   "hash": "604a2d2d8a51ea5f",
+   "lastmod": "2026-12-28",
    "web_name": "ad-code-levels"
   },
   "AD Patch Task Timing": {
-   "hash": "94e9bd1d25ce0c05",
-   "lastmod": "2026-10-16",
+   "hash": "e69b5fb8471c1d20",
+   "lastmod": "2026-12-28",
    "web_name": "ad-patch-task-timing"
   },
   "ALR Alerts": {
-   "hash": "e9f7b1e1f267b14c",
-   "lastmod": "2026-12-07",
+   "hash": "4a406b14cc2b5075",
+   "lastmod": "2026-12-28",
    "web_name": "alr-alerts"
   },
   "AP 1099 Payments": {
-   "hash": "f12dfd3cc9990287",
-   "lastmod": "2026-11-23",
+   "hash": "7308da5e3749b5a5",
+   "lastmod": "2026-12-28",
    "web_name": "ap-1099-payments"
   },
   "AP Accounted Invoice Aging": {
@@ -100,8 +95,8 @@
    "web_name": "ap-invoice-payment-upload"
   },
   "AP Invoice Payments": {
-   "hash": "f13d611f1386ef8d",
-   "lastmod": "2026-12-14",
+   "hash": "be86a55f383c6248",
+   "lastmod": "2026-12-28",
    "web_name": "ap-invoice-payments"
   },
   "AP Invoice Payments 11g": {
@@ -110,8 +105,8 @@
    "web_name": "ap-invoice-payments-11g"
   },
   "AP Invoice Upload": {
-   "hash": "ef67930c9a95a303",
-   "lastmod": "2026-12-14",
+   "hash": "bf39e3f6248eb3d4",
+   "lastmod": "2026-12-28",
    "web_name": "ap-invoice-upload"
   },
   "AP Invoice and Payment Audit by Voucher Number": {
@@ -150,8 +145,8 @@
    "web_name": "ap-negative-supplier-balance"
   },
   "AP Open Balances Revaluation": {
-   "hash": "a3e8706d9a278576",
-   "lastmod": "2026-11-30",
+   "hash": "517aa7ca76818cd0",
+   "lastmod": "2026-12-28",
    "web_name": "ap-open-balances-revaluation"
   },
   "AP Open Items Revaluation": {
@@ -185,18 +180,18 @@
    "web_name": "ap-supplier-statement"
   },
   "AP Supplier Upload": {
-   "hash": "50eeecbcdd310260",
-   "lastmod": "2026-12-21",
+   "hash": "4a067e9612a0a016",
+   "lastmod": "2026-12-28",
    "web_name": "ap-supplier-upload"
   },
   "AP Suppliers": {
-   "hash": "66c9aeb21af87847",
-   "lastmod": "2026-12-07",
+   "hash": "53b7286d22dfbde2",
+   "lastmod": "2026-12-28",
    "web_name": "ap-suppliers"
   },
   "AP Suppliers 11i": {
-   "hash": "977c1b5b34e41515",
-   "lastmod": "2026-10-19",
+   "hash": "8dc77f029eb01712",
+   "lastmod": "2026-12-28",
    "web_name": "ap-suppliers-11i"
   },
   "AP Suppliers Revenue Summary": {
@@ -205,13 +200,13 @@
    "web_name": "ap-suppliers-revenue-summary"
   },
   "AP Suppliers Revenue by Period": {
-   "hash": "96601ffd8c3caebd",
-   "lastmod": "2026-11-30",
+   "hash": "4438f307333c5f14",
+   "lastmod": "2026-12-28",
    "web_name": "ap-suppliers-revenue-by-period"
   },
   "AP Trial Balance": {
-   "hash": "06dfeb9e51945db3",
-   "lastmod": "2026-12-14",
+   "hash": "963a556de304a26f",
+   "lastmod": "2026-12-28",
    "web_name": "ap-trial-balance"
   },
   "AP Trial Balance Report Definitions": {
@@ -225,8 +220,8 @@
    "web_name": "ar-adjustment-register"
   },
   "AR Adjustment Upload": {
-   "hash": "25f927efb69975e8",
-   "lastmod": "2026-12-21",
+   "hash": "c8810519426e6aed",
+   "lastmod": "2026-12-28",
    "web_name": "ar-adjustment-upload"
   },
   "AR Aging": {
@@ -235,13 +230,13 @@
    "web_name": "ar-aging"
   },
   "AR Aging Buckets and Interest Tiers Setup": {
-   "hash": "1548151ee41a0a78",
-   "lastmod": "2026-11-09",
+   "hash": "f1bcf0cc35054852",
+   "lastmod": "2026-12-28",
    "web_name": "ar-aging-buckets-and-interest-tiers-setup"
   },
   "AR Aging to GL Reconciliation": {
-   "hash": "a0f55a67a37eeb08",
-   "lastmod": "2026-11-30",
+   "hash": "b819be76d5e23496",
+   "lastmod": "2026-12-28",
    "web_name": "ar-aging-to-gl-reconciliation"
   },
   "AR Applied Receipts": {
@@ -255,8 +250,8 @@
    "web_name": "ar-autoaccounting-upload"
   },
   "AR Autoinvoice Interface": {
-   "hash": "7e5e96e23a87c8e3",
-   "lastmod": "2026-12-21",
+   "hash": "62faf843b1806542",
+   "lastmod": "2026-12-28",
    "web_name": "ar-autoinvoice-interface"
   },
   "AR Cash Receipt Upload": {
@@ -280,8 +275,8 @@
    "web_name": "ar-customer-credit-snapshot"
   },
   "AR Customer Open Balances Period Lookback": {
-   "hash": "ef803e4fb3ac3172",
-   "lastmod": "2026-11-30",
+   "hash": "833979a62c83255a",
+   "lastmod": "2026-12-28",
    "web_name": "ar-customer-open-balances-period-lookback"
   },
   "AR Customer Profiles": {
@@ -325,13 +320,13 @@
    "web_name": "ar-incomplete-transactions"
   },
   "AR Memo Line Upload": {
-   "hash": "13050c99b2adfc26",
-   "lastmod": "2026-12-21",
+   "hash": "cf8a8ddf7442d130",
+   "lastmod": "2026-12-28",
    "web_name": "ar-memo-line-upload"
   },
   "AR Memo Lines": {
-   "hash": "4bcb24926af3ec5a",
-   "lastmod": "2026-12-21",
+   "hash": "c92432a2fe2996fa",
+   "lastmod": "2026-12-28",
    "web_name": "ar-memo-lines"
   },
   "AR Miscellaneous Receipts": {
@@ -385,8 +380,8 @@
    "web_name": "ar-transaction-register"
   },
   "AR Transaction Types": {
-   "hash": "42515d03c71747f0",
-   "lastmod": "2026-12-21",
+   "hash": "8702aa6b2e5b121a",
+   "lastmod": "2026-12-28",
    "web_name": "ar-transaction-types"
   },
   "AR Transaction Update Upload": {
@@ -395,13 +390,13 @@
    "web_name": "ar-transaction-update-upload"
   },
   "AR Transaction Upload": {
-   "hash": "4be409b03781127d",
-   "lastmod": "2026-12-14",
+   "hash": "d8c1d45e8885e719",
+   "lastmod": "2026-12-28",
    "web_name": "ar-transaction-upload"
   },
   "AR Transactions and Lines": {
-   "hash": "9932b946f8524ece",
-   "lastmod": "2026-12-21",
+   "hash": "501756bf78c3d0cc",
+   "lastmod": "2026-12-28",
    "web_name": "ar-transactions-and-lines"
   },
   "AR Transactions and Lines 11i": {
@@ -425,8 +420,8 @@
    "web_name": "ar-unapplied-receipts-register"
   },
   "AR to GL Reconciliation": {
-   "hash": "9a87c4411b09dc40",
-   "lastmod": "2026-12-07",
+   "hash": "e0763648036cc429",
+   "lastmod": "2026-12-28",
    "web_name": "ar-to-gl-reconciliation"
   },
   "ASO Quote Upload": {
@@ -445,8 +440,8 @@
    "web_name": "bom-bill-of-material-structure"
   },
   "BOM Bill of Materials Upload": {
-   "hash": "a8d9948a29593a73",
-   "lastmod": "2026-12-07",
+   "hash": "d8f146682c68a668",
+   "lastmod": "2026-12-28",
    "web_name": "bom-bill-of-materials-upload"
   },
   "BOM Calendar Exceptions": {
@@ -455,13 +450,13 @@
    "web_name": "bom-calendar-exceptions"
   },
   "BOM Calendars": {
-   "hash": "8b0dc06106da88af",
-   "lastmod": "2026-10-26",
+   "hash": "d5cc3bef854c1f05",
+   "lastmod": "2026-12-28",
    "web_name": "bom-calendars"
   },
   "BOM Common Bill of Materials Upload": {
-   "hash": "c4a03542abc98efc",
-   "lastmod": "2026-11-30",
+   "hash": "00a7036feb38ffe5",
+   "lastmod": "2026-12-28",
    "web_name": "bom-common-bill-of-materials-upload"
   },
   "BOM Department Upload": {
@@ -470,8 +465,8 @@
    "web_name": "bom-department-upload"
   },
   "BOM Item Where Used GUI": {
-   "hash": "dd66e8ca27714de1",
-   "lastmod": "2026-11-02",
+   "hash": "588510383a6cf051",
+   "lastmod": "2026-12-28",
    "web_name": "bom-item-where-used-gui"
   },
   "BOM Resource Upload": {
@@ -480,8 +475,8 @@
    "web_name": "bom-resource-upload"
   },
   "BOM Routing Upload": {
-   "hash": "8878bdd22a3bdd61",
-   "lastmod": "2026-12-21",
+   "hash": "61b3f8d3c8e03bb9",
+   "lastmod": "2026-12-28",
    "web_name": "bom-routing-upload"
   },
   "BOM Routings": {
@@ -500,8 +495,8 @@
    "web_name": "blitz-report-access-upload"
   },
   "Blitz Report Add-in Environment Setup": {
-   "hash": "c516af1cbe5a6b66",
-   "lastmod": "2026-11-09",
+   "hash": "fd6903408c7e2c62",
+   "lastmod": "2026-12-28",
    "web_name": "blitz-report-add-in-environment-setup"
   },
   "Blitz Report Application Categories": {
@@ -525,13 +520,13 @@
    "web_name": "blitz-report-assignments"
   },
   "Blitz Report Assignments and Responsibilities": {
-   "hash": "6276483c2de32825",
-   "lastmod": "2026-11-02",
+   "hash": "b9f9133bea81cb06",
+   "lastmod": "2026-12-28",
    "web_name": "blitz-report-assignments-and-responsibilities"
   },
   "Blitz Report Category Assignment Upload": {
-   "hash": "a1460186f80e9a3f",
-   "lastmod": "2026-12-21",
+   "hash": "3de15d54bdfb11da",
+   "lastmod": "2026-12-28",
    "web_name": "blitz-report-category-assignment-upload"
   },
   "Blitz Report Category Assignments": {
@@ -595,8 +590,8 @@
    "web_name": "blitz-report-execution-summary"
   },
   "Blitz Report Extension Package API Signatures": {
-   "hash": "087858dde8b420d9",
-   "lastmod": "2026-12-21",
+   "hash": "b226e939c01392d0",
+   "lastmod": "2026-12-28",
    "web_name": "blitz-report-extension-package-api-signatures"
   },
   "Blitz Report History": {
@@ -680,8 +675,8 @@
    "web_name": "blitz-report-parameter-default-values"
   },
   "Blitz Report Parameter Dependencies": {
-   "hash": "6334eb98235b8c4e",
-   "lastmod": "2026-12-21",
+   "hash": "ced8f5d65cdd067b",
+   "lastmod": "2026-12-28",
    "web_name": "blitz-report-parameter-dependencies"
   },
   "Blitz Report Parameter Link Validation": {
@@ -690,8 +685,8 @@
    "web_name": "blitz-report-parameter-link-validation"
   },
   "Blitz Report Parameter Table Alias Validation": {
-   "hash": "c7f9ccd48dcc4004",
-   "lastmod": "2026-12-21",
+   "hash": "cf994d7552bf01f4",
+   "lastmod": "2026-12-28",
    "web_name": "blitz-report-parameter-table-alias-validation"
   },
   "Blitz Report Parameter Uniqueness Validation": {
@@ -730,8 +725,8 @@
    "web_name": "blitz-report-template-sharing"
   },
   "Blitz Report Template Sharing Upload": {
-   "hash": "b87ea3f0338dfc64",
-   "lastmod": "2026-12-21",
+   "hash": "1e5479f530e76c6b",
+   "lastmod": "2026-12-28",
    "web_name": "blitz-report-template-sharing-upload"
   },
   "Blitz Report Templates": {
@@ -750,8 +745,8 @@
    "web_name": "blitz-report-translations"
   },
   "Blitz Report User History": {
-   "hash": "febfb34dfe519e1f",
-   "lastmod": "2026-11-02",
+   "hash": "5569191fac4c2b7f",
+   "lastmod": "2026-12-28",
    "web_name": "blitz-report-user-history"
   },
   "Blitz Report VPD Policy Setup": {
@@ -770,8 +765,8 @@
    "web_name": "blitz-reports"
   },
   "Blitz Upload Data": {
-   "hash": "fb4270dd7212bd1a",
-   "lastmod": "2026-11-02",
+   "hash": "3c120a514c1b2e3f",
+   "lastmod": "2026-12-28",
    "web_name": "blitz-upload-data"
   },
   "Blitz Upload Dependencies": {
@@ -779,29 +774,24 @@
    "lastmod": "2026-11-02",
    "web_name": "blitz-upload-dependencies"
   },
-  "Blitz Upload Example (API with no parameters)": {
-   "hash": "432b4f0af4e65b7a",
-   "lastmod": "2026-12-21",
-   "web_name": "blitz-upload-example-api-with-no-parameters"
-  },
   "Blitz Upload Example (API without parameters)": {
-   "hash": "28bd109e9c67b4ea",
-   "lastmod": "2026-12-21",
+   "hash": "5baf2c21304aa04f",
+   "lastmod": "2026-12-28",
    "web_name": "blitz-upload-example-api-without-parameters"
   },
   "Blitz Upload Example (API)": {
-   "hash": "9f42c74dbe89b5c9",
-   "lastmod": "2026-12-21",
+   "hash": "8bc692b593f5f47c",
+   "lastmod": "2026-12-28",
    "web_name": "blitz-upload-example-api"
   },
   "Blitz Upload Example (Interface Table)": {
-   "hash": "7d85c5fb861633d2",
-   "lastmod": "2026-12-21",
+   "hash": "29ebc3374387af4e",
+   "lastmod": "2026-12-28",
    "web_name": "blitz-upload-example-interface-table"
   },
   "Blitz Upload History": {
-   "hash": "3459f2c4feccf1ac",
-   "lastmod": "2026-12-07",
+   "hash": "58dde78a360033b7",
+   "lastmod": "2026-12-28",
    "web_name": "blitz-upload-history"
   },
   "CAC AP Accrual Accounts Setup": {
@@ -810,13 +800,13 @@
    "web_name": "cac-ap-accrual-accounts-setup"
   },
   "CAC AP Accrual IR ISO Match Analysis": {
-   "hash": "6dc875c4bc08dd76",
-   "lastmod": "2026-12-21",
+   "hash": "adb0ae4523d2758b",
+   "lastmod": "2026-12-28",
    "web_name": "cac-ap-accrual-ir-iso-match-analysis"
   },
   "CAC AP Accrual Reconciliation Load Request": {
-   "hash": "f4eed006a8b287cb",
-   "lastmod": "2026-11-30",
+   "hash": "725e87aae06a6b1b",
+   "lastmod": "2026-12-28",
    "web_name": "cac-ap-accrual-reconciliation-load-request"
   },
   "CAC AP Accrual Reconciliation Summary by Match Type": {
@@ -825,8 +815,8 @@
    "web_name": "cac-ap-accrual-reconciliation-summary-by-match-type"
   },
   "CAC Accounting Period Status": {
-   "hash": "d7d46aecda152652",
-   "lastmod": "2026-10-26",
+   "hash": "543fe79c560eac50",
+   "lastmod": "2026-12-28",
    "web_name": "cac-accounting-period-status"
   },
   "CAC Calculate Average Item Costs": {
@@ -835,8 +825,8 @@
    "web_name": "cac-calculate-average-item-costs"
   },
   "CAC Calculate ICP PII Item Costs": {
-   "hash": "d5229747048c4fcc",
-   "lastmod": "2026-12-21",
+   "hash": "7489d9dfc8e11b94",
+   "lastmod": "2026-12-28",
    "web_name": "cac-calculate-icp-pii-item-costs"
   },
   "CAC Calculate ICP PII Item Costs Multi-Hop": {
@@ -850,8 +840,8 @@
    "web_name": "cac-calculate-icp-pii-item-costs-by-where-used"
   },
   "CAC Category Accounts Setup": {
-   "hash": "e1af688d488b9f94",
-   "lastmod": "2026-11-30",
+   "hash": "fd6837d0756a0385",
+   "lastmod": "2026-12-28",
    "web_name": "cac-category-accounts-setup"
   },
   "CAC Cost Group Accounts Setup": {
@@ -945,8 +935,8 @@
    "web_name": "cac-intercompany-so-price-list"
   },
   "CAC Intercompany SO Price List vs- Item Cost Comparison": {
-   "hash": "e7b5af98455f6f0e",
-   "lastmod": "2026-12-21",
+   "hash": "4579d52cde8eabda",
+   "lastmod": "2026-12-28",
    "web_name": "cac-intercompany-so-price-list-vs-item-cost-comparison"
   },
   "CAC Intercompany SO Shipping Transaction vs- Invoice Price": {
@@ -955,8 +945,8 @@
    "web_name": "cac-intercompany-so-shipping-transaction-vs-invoice-price"
   },
   "CAC Interface Error Summary": {
-   "hash": "e1296259cac76343",
-   "lastmod": "2026-12-21",
+   "hash": "d43ae09c11b595e5",
+   "lastmod": "2026-12-28",
    "web_name": "cac-interface-error-summary"
   },
   "CAC Internal Order Shipment Margin": {
@@ -985,8 +975,8 @@
    "web_name": "cac-inventory-lot-and-locator-opm-value-period-end"
   },
   "CAC Inventory Organization Summary": {
-   "hash": "843fc028c71c9d51",
-   "lastmod": "2026-11-02",
+   "hash": "239e4816af45e354",
+   "lastmod": "2026-12-28",
    "web_name": "cac-inventory-organization-summary"
   },
   "CAC Inventory Out-of-Balance": {
@@ -1065,8 +1055,8 @@
    "web_name": "cac-item-master-accounts-setup"
   },
   "CAC Item vs- Component Include in Rollup Controls": {
-   "hash": "cf589df625ddee21",
-   "lastmod": "2026-12-21",
+   "hash": "51b7af3d4776d90c",
+   "lastmod": "2026-12-28",
    "web_name": "cac-item-vs-component-include-in-rollup-controls"
   },
   "CAC Items Without This Level Material Overhead": {
@@ -1075,8 +1065,8 @@
    "web_name": "cac-items-without-this-level-material-overhead"
   },
   "CAC Last Standard Item Cost": {
-   "hash": "9ebd45f84e62ae28",
-   "lastmod": "2026-12-21",
+   "hash": "207b7c44dd158a19",
+   "lastmod": "2026-12-28",
    "web_name": "cac-last-standard-item-cost"
   },
   "CAC Load More4Apps Buy Item Costs": {
@@ -1085,13 +1075,13 @@
    "web_name": "cac-load-more4apps-buy-item-costs"
   },
   "CAC Manufacturing Variance": {
-   "hash": "94606f0b1d886048",
-   "lastmod": "2026-12-21",
+   "hash": "2d50362043c8af89",
+   "lastmod": "2026-12-28",
    "web_name": "cac-manufacturing-variance"
   },
   "CAC Margin Analysis Account Summary": {
-   "hash": "cafe7f73348aeba0",
-   "lastmod": "2026-11-30",
+   "hash": "9ff2839e82afac5f",
+   "lastmod": "2026-12-28",
    "web_name": "cac-margin-analysis-account-summary"
   },
   "CAC Margin Analysis Summary": {
@@ -1140,13 +1130,13 @@
    "web_name": "cac-new-items"
   },
   "CAC New Standard Item Costs": {
-   "hash": "648e625842352ca2",
-   "lastmod": "2026-12-21",
+   "hash": "d0f68fdee64b9b6c",
+   "lastmod": "2026-12-28",
    "web_name": "cac-new-standard-item-costs"
   },
   "CAC Number of Item Costs by Cost Type": {
-   "hash": "4ced7f64128848c7",
-   "lastmod": "2026-10-26",
+   "hash": "58829a3566205199",
+   "lastmod": "2026-12-28",
    "web_name": "cac-number-of-item-costs-by-cost-type"
   },
   "CAC OPM Batch Material Summary": {
@@ -1200,8 +1190,8 @@
    "web_name": "cac-po-receipt-history-for-item-costing"
   },
   "CAC Purchase Price Variance": {
-   "hash": "47c3fdd826ad93c5",
-   "lastmod": "2026-12-14",
+   "hash": "5998ca901da6a9dd",
+   "lastmod": "2026-12-28",
    "web_name": "cac-purchase-price-variance"
   },
   "CAC Receiving Account Detail": {
@@ -1270,8 +1260,8 @@
    "web_name": "cac-subinventory-accounts-setup"
   },
   "CAC User-Defined and Rolled Up Costs": {
-   "hash": "3661b35e2e5d88a2",
-   "lastmod": "2026-12-21",
+   "hash": "b357f172c2a0b128",
+   "lastmod": "2026-12-28",
    "web_name": "cac-user-defined-and-rolled-up-costs"
   },
   "CAC WIP Account Detail": {
@@ -1285,8 +1275,8 @@
    "web_name": "cac-wip-account-summary"
   },
   "CAC WIP Account Value": {
-   "hash": "d5d73057a0d2f5e9",
-   "lastmod": "2026-11-23",
+   "hash": "b3ee6a2bc5e497da",
+   "lastmod": "2026-12-28",
    "web_name": "cac-wip-account-value"
   },
   "CAC WIP Accounts Setup": {
@@ -1365,8 +1355,8 @@
    "web_name": "ce-bank-statement-and-reconciliation"
   },
   "CE Bank Transaction Codes Listing": {
-   "hash": "dce882e3e7fdb4d1",
-   "lastmod": "2026-12-21",
+   "hash": "1ed62bfe011f4f00",
+   "lastmod": "2026-12-28",
    "web_name": "ce-bank-transaction-codes-listing"
   },
   "CE Bank and Branch Upload": {
@@ -1375,18 +1365,18 @@
    "web_name": "ce-bank-and-branch-upload"
   },
   "CE Cash in Transit": {
-   "hash": "6e8ca3ee205a69df",
-   "lastmod": "2026-12-21",
+   "hash": "e9553fe6c51a4c02",
+   "lastmod": "2026-12-28",
    "web_name": "ce-cash-in-transit"
   },
   "CE Cleared Transactions": {
-   "hash": "e1dc32d317fd453e",
-   "lastmod": "2026-12-21",
+   "hash": "e9412a6db171ee0d",
+   "lastmod": "2026-12-28",
    "web_name": "ce-cleared-transactions"
   },
   "CE General Ledger Cash Account Usage": {
-   "hash": "108cba819d042a6e",
-   "lastmod": "2026-12-21",
+   "hash": "55c54e1edd286d91",
+   "lastmod": "2026-12-28",
    "web_name": "ce-general-ledger-cash-account-usage"
   },
   "CE General Ledger Reconciliation": {
@@ -1410,13 +1400,13 @@
    "web_name": "crp-available-resources"
   },
   "CRP Resource Plan": {
-   "hash": "f641e519a9caacd9",
-   "lastmod": "2026-12-21",
+   "hash": "1c7f7156ffc4ff67",
+   "lastmod": "2026-12-28",
    "web_name": "crp-resource-plan"
   },
   "CS Service Requests": {
-   "hash": "d8c7255a4950ca1b",
-   "lastmod": "2026-12-21",
+   "hash": "2ed9b1b9c98067f2",
+   "lastmod": "2026-12-28",
    "web_name": "cs-service-requests"
   },
   "CSI Counter Readings": {
@@ -1430,8 +1420,8 @@
    "web_name": "csi-customer-products-summary"
   },
   "CSI Installed Base Extended Attributes Summary": {
-   "hash": "49b08c72e8bf6479",
-   "lastmod": "2026-12-21",
+   "hash": "8a1d24872b780997",
+   "lastmod": "2026-12-28",
    "web_name": "csi-installed-base-extended-attributes-summary"
   },
   "CSI Installed Base Summary by Organization": {
@@ -1440,8 +1430,8 @@
    "web_name": "csi-installed-base-summary-by-organization"
   },
   "CST AP and PO Accrual Reconciliation": {
-   "hash": "c34fb79d0f08742b",
-   "lastmod": "2026-12-07",
+   "hash": "ba15b23d709538ff",
+   "lastmod": "2026-12-28",
    "web_name": "cst-ap-and-po-accrual-reconciliation"
   },
   "CST COGS Revenue Matching": {
@@ -1450,8 +1440,8 @@
    "web_name": "cst-cogs-revenue-matching"
   },
   "CST Cost Groups": {
-   "hash": "5be79a8111e54691",
-   "lastmod": "2026-10-26",
+   "hash": "f6070f62635f78b2",
+   "lastmod": "2026-12-28",
    "web_name": "cst-cost-groups"
   },
   "CST Department Overhead Rate Upload": {
@@ -1550,13 +1540,13 @@
    "web_name": "dba-asm-disk-groups"
   },
   "DBA AWR Active Session History": {
-   "hash": "acf452e197b38a13",
-   "lastmod": "2026-12-14",
+   "hash": "306cc9cbd0a35ca3",
+   "lastmod": "2026-12-28",
    "web_name": "dba-awr-active-session-history"
   },
   "DBA AWR Active Session History (ORA-600 workaround)": {
-   "hash": "e591d0bc11ace061",
-   "lastmod": "2026-12-14",
+   "hash": "3ad71ef7b4eff8b7",
+   "lastmod": "2026-12-28",
    "web_name": "dba-awr-active-session-history-ora-600-workaround"
   },
   "DBA AWR Blocking Session Summary": {
@@ -1580,23 +1570,23 @@
    "web_name": "dba-awr-interconnect-traffic"
   },
   "DBA AWR Latch Summary": {
-   "hash": "1de4faa94f3b3ed6",
-   "lastmod": "2026-12-07",
+   "hash": "ec7feaa790f59c7d",
+   "lastmod": "2026-12-28",
    "web_name": "dba-awr-latch-summary"
   },
   "DBA AWR Latch by Time": {
-   "hash": "d7b03c53ff73d0be",
-   "lastmod": "2026-12-07",
+   "hash": "9322d5c376f59958",
+   "lastmod": "2026-12-28",
    "web_name": "dba-awr-latch-by-time"
   },
   "DBA AWR PGA History": {
-   "hash": "c361ddf1beaee9d7",
-   "lastmod": "2026-12-07",
+   "hash": "e6012d3b519abbee",
+   "lastmod": "2026-12-28",
    "web_name": "dba-awr-pga-history"
   },
   "DBA AWR SQL Execution Plan History": {
-   "hash": "7468f5f684cf5328",
-   "lastmod": "2026-12-07",
+   "hash": "f537d5b68b438241",
+   "lastmod": "2026-12-28",
    "web_name": "dba-awr-sql-execution-plan-history"
   },
   "DBA AWR SQL Performance Summary": {
@@ -1630,18 +1620,18 @@
    "web_name": "dba-awr-system-time-summary"
   },
   "DBA AWR Tablespace Usage": {
-   "hash": "eb51ee774fbea179",
-   "lastmod": "2026-12-21",
+   "hash": "76eab5ff6a2d02f8",
+   "lastmod": "2026-12-28",
    "web_name": "dba-awr-tablespace-usage"
   },
   "DBA AWR Wait Class by Time": {
-   "hash": "07aaca4d063bca5f",
-   "lastmod": "2026-12-07",
+   "hash": "a1d329510dcdc12b",
+   "lastmod": "2026-12-28",
    "web_name": "dba-awr-wait-class-by-time"
   },
   "DBA AWR Wait Event Summary": {
-   "hash": "cce87224aa28e0e5",
-   "lastmod": "2026-12-07",
+   "hash": "29f64005fd632061",
+   "lastmod": "2026-12-28",
    "web_name": "dba-awr-wait-event-summary"
   },
   "DBA AWR Wait Event Summary (active session history)": {
@@ -1655,13 +1645,13 @@
    "web_name": "dba-alert-log"
   },
   "DBA Archive - Redo Log Rate": {
-   "hash": "d2cde9d1cd409e38",
-   "lastmod": "2026-12-07",
+   "hash": "37ff4608808d9f0a",
+   "lastmod": "2026-12-28",
    "web_name": "dba-archive-redo-log-rate"
   },
   "DBA Automated Maintenance Tasks": {
-   "hash": "397bd7cfb59f6270",
-   "lastmod": "2026-10-26",
+   "hash": "1a5822e3399e0da9",
+   "lastmod": "2026-12-28",
    "web_name": "dba-automated-maintenance-tasks"
   },
   "DBA Blocking Sessions": {
@@ -1685,8 +1675,8 @@
    "web_name": "dba-cpu-benchmark3"
   },
   "DBA Data Files": {
-   "hash": "088db70f7d595273",
-   "lastmod": "2026-12-07",
+   "hash": "96d2db6f7121b3eb",
+   "lastmod": "2026-12-28",
    "web_name": "dba-data-files"
   },
   "DBA Database Links": {
@@ -1695,8 +1685,8 @@
    "web_name": "dba-database-links"
   },
   "DBA Database Parameter Validation": {
-   "hash": "4f92310d260e7e20",
-   "lastmod": "2026-12-21",
+   "hash": "c75092f7b91af85c",
+   "lastmod": "2026-12-28",
    "web_name": "dba-database-parameter-validation"
   },
   "DBA Dependencies (used by)": {
@@ -1735,8 +1725,8 @@
    "web_name": "dba-feature-usage-statistics"
   },
   "DBA Hierarchical Profiler Data": {
-   "hash": "3b52afba1cc28a6a",
-   "lastmod": "2026-11-30",
+   "hash": "62a4f43dff180600",
+   "lastmod": "2026-12-28",
    "web_name": "dba-hierarchical-profiler-data"
   },
   "DBA Index Columns": {
@@ -1770,18 +1760,18 @@
    "web_name": "dba-objects"
   },
   "DBA Parameters": {
-   "hash": "8a941533c6f25d8a",
-   "lastmod": "2026-12-07",
+   "hash": "856c5a57e8764dd2",
+   "lastmod": "2026-12-28",
    "web_name": "dba-parameters"
   },
   "DBA Profiler Data": {
-   "hash": "2b8521ffebd4edc1",
-   "lastmod": "2026-12-07",
+   "hash": "0812406fe7d1096c",
+   "lastmod": "2026-12-28",
    "web_name": "dba-profiler-data"
   },
   "DBA Redo Log Files": {
-   "hash": "810b8b0996a0c71d",
-   "lastmod": "2026-12-21",
+   "hash": "d236b346be1b1369",
+   "lastmod": "2026-12-28",
    "web_name": "dba-redo-log-files"
   },
   "DBA Registry": {
@@ -1805,23 +1795,23 @@
    "web_name": "dba-result-cache-objects-and-dependencies"
   },
   "DBA Result Cache Statistics": {
-   "hash": "e9e39a784617b031",
-   "lastmod": "2026-12-21",
+   "hash": "7f2026b94fbf6f54",
+   "lastmod": "2026-12-28",
    "web_name": "dba-result-cache-statistics"
   },
   "DBA SGA Active Session History": {
-   "hash": "37b1478f9e2375e5",
-   "lastmod": "2026-12-07",
+   "hash": "6122664b6397a928",
+   "lastmod": "2026-12-28",
    "web_name": "dba-sga-active-session-history"
   },
   "DBA SGA Blocking Session Summary": {
-   "hash": "f358b1bd7ed01b88",
-   "lastmod": "2026-12-07",
+   "hash": "91797507436b1d9f",
+   "lastmod": "2026-12-28",
    "web_name": "dba-sga-blocking-session-summary"
   },
   "DBA SGA Buffer Cache Object Usage": {
-   "hash": "960ae27ea1f844d1",
-   "lastmod": "2026-12-07",
+   "hash": "44d47b888b32a0d5",
+   "lastmod": "2026-12-28",
    "web_name": "dba-sga-buffer-cache-object-usage"
   },
   "DBA SGA CPU Load (active session history)": {
@@ -1835,18 +1825,18 @@
    "web_name": "dba-sga-memory-allocation"
   },
   "DBA SGA SQL Execution Plan History": {
-   "hash": "2e4fb1aaef1f50f7",
-   "lastmod": "2026-12-07",
+   "hash": "90b268a6799bf3c7",
+   "lastmod": "2026-12-28",
    "web_name": "dba-sga-sql-execution-plan-history"
   },
   "DBA SGA SQL Performance Summary": {
-   "hash": "4bde3e2bf2f6615d",
-   "lastmod": "2026-12-21",
+   "hash": "33ad7b644547cfca",
+   "lastmod": "2026-12-28",
    "web_name": "dba-sga-sql-performance-summary"
   },
   "DBA SGA Target Advice": {
-   "hash": "e5b995874dae36ac",
-   "lastmod": "2026-12-21",
+   "hash": "0e331f35db4302b4",
+   "lastmod": "2026-12-28",
    "web_name": "dba-sga-target-advice"
   },
   "DBA SGA Wait Event Summary (active session history)": {
@@ -1865,18 +1855,18 @@
    "web_name": "dba-sysaux-occupants"
   },
   "DBA Scheduler Jobs": {
-   "hash": "ab3d358b4a52ea92",
-   "lastmod": "2026-12-21",
+   "hash": "4fa7754bf3ad69f1",
+   "lastmod": "2026-12-28",
    "web_name": "dba-scheduler-jobs"
   },
   "DBA Segments": {
-   "hash": "11f1532abe07a7a7",
-   "lastmod": "2026-11-09",
+   "hash": "dd9c639978de900b",
+   "lastmod": "2026-12-28",
    "web_name": "dba-segments"
   },
   "DBA Session Longops": {
-   "hash": "accf429cea984cd5",
-   "lastmod": "2026-12-21",
+   "hash": "4db46d4b8ec4ca34",
+   "lastmod": "2026-12-28",
    "web_name": "dba-session-longops"
   },
   "DBA Sessions": {
@@ -1885,8 +1875,8 @@
    "web_name": "dba-sessions"
   },
   "DBA Table Columns": {
-   "hash": "bfc1f2af35fd86d4",
-   "lastmod": "2026-12-07",
+   "hash": "2c75ef5bf11ebd4b",
+   "lastmod": "2026-12-28",
    "web_name": "dba-table-columns"
   },
   "DBA Table Modifications": {
@@ -1910,8 +1900,8 @@
    "web_name": "dba-trace-file-contents"
   },
   "DBA Undo Statistics": {
-   "hash": "1adc68628ea7e9a5",
-   "lastmod": "2026-12-07",
+   "hash": "02d2b632d0c9b100",
+   "lastmod": "2026-12-28",
    "web_name": "dba-undo-statistics"
   },
   "DBA Users": {
@@ -1920,8 +1910,8 @@
    "web_name": "dba-users"
   },
   "DIS Access Privileges": {
-   "hash": "ee740da312af9d54",
-   "lastmod": "2026-11-30",
+   "hash": "71cec2d8c7bc179d",
+   "lastmod": "2026-12-28",
    "web_name": "dis-access-privileges"
   },
   "DIS Business Areas": {
@@ -1930,13 +1920,13 @@
    "web_name": "dis-business-areas"
   },
   "DIS Converter Diagnostic Dump": {
-   "hash": "015c74f8b6db5cee",
-   "lastmod": "2026-12-21",
+   "hash": "e090f23bad0af5af",
+   "lastmod": "2026-12-28",
    "web_name": "dis-converter-diagnostic-dump"
   },
   "DIS Discoverer and Blitz Report Users": {
-   "hash": "0ef78a515571979e",
-   "lastmod": "2026-12-21",
+   "hash": "39c48750e9ce416e",
+   "lastmod": "2026-12-28",
    "web_name": "dis-discoverer-and-blitz-report-users"
   },
   "DIS End User Layers": {
@@ -1945,8 +1935,8 @@
    "web_name": "dis-end-user-layers"
   },
   "DIS Folders- Business Areas- Items and LOVs": {
-   "hash": "39da3bdd1bd4da1a",
-   "lastmod": "2026-10-16",
+   "hash": "70dcdfab137ef458",
+   "lastmod": "2026-12-28",
    "web_name": "dis-folders-business-areas-items-and-lovs"
   },
   "DIS Import Performance": {
@@ -1955,8 +1945,8 @@
    "web_name": "dis-import-performance"
   },
   "DIS Items- Folders and Formulas": {
-   "hash": "740572b2fdd6fd5c",
-   "lastmod": "2026-12-21",
+   "hash": "f2071aac4400b9a1",
+   "lastmod": "2026-12-28",
    "web_name": "dis-items-folders-and-formulas"
   },
   "DIS Migration identify missing EulConditions": {
@@ -1970,8 +1960,8 @@
    "web_name": "dis-users"
   },
   "DIS Workbook Changes": {
-   "hash": "adc32303b2df6be8",
-   "lastmod": "2026-11-30",
+   "hash": "bbfa17e11e7f3e88",
+   "lastmod": "2026-12-28",
    "web_name": "dis-workbook-changes"
   },
   "DIS Workbook Conversion Selection": {
@@ -1995,8 +1985,8 @@
    "web_name": "dis-workbook-owner-export-script"
   },
   "DIS Workbooks- Folders- Items and LOVs": {
-   "hash": "2a3be4224c81c653",
-   "lastmod": "2026-12-21",
+   "hash": "5b4ccfc3f2a5c7e8",
+   "lastmod": "2026-12-28",
    "web_name": "dis-workbooks-folders-items-and-lovs"
   },
   "DIS Worksheet Execution History": {
@@ -2005,13 +1995,13 @@
    "web_name": "dis-worksheet-execution-history"
   },
   "DIS Worksheet Execution Summary": {
-   "hash": "06a87e6b23e31065",
-   "lastmod": "2026-12-21",
+   "hash": "fa0090a8740fb866",
+   "lastmod": "2026-12-28",
    "web_name": "dis-worksheet-execution-summary"
   },
   "DIS Worksheet SQLs": {
-   "hash": "c519594464fe783e",
-   "lastmod": "2026-12-21",
+   "hash": "bf04122cf0700ff1",
+   "lastmod": "2026-12-28",
    "web_name": "dis-worksheet-sqls"
   },
   "EAM Asset Activity Association Upload": {
@@ -2020,13 +2010,13 @@
    "web_name": "eam-asset-activity-association-upload"
   },
   "EAM Asset Attribute Upload": {
-   "hash": "2c7c1ae250d04b5c",
-   "lastmod": "2026-12-21",
+   "hash": "c46bd31f0848ec3e",
+   "lastmod": "2026-12-28",
    "web_name": "eam-asset-attribute-upload"
   },
   "EAM Asset Number Upload": {
-   "hash": "deaffd3713fddfe1",
-   "lastmod": "2026-12-07",
+   "hash": "842e278083fe0f91",
+   "lastmod": "2026-12-28",
    "web_name": "eam-asset-number-upload"
   },
   "EAM Assets": {
@@ -2035,38 +2025,33 @@
    "web_name": "eam-assets"
   },
   "EAM Failure Codes Upload": {
-   "hash": "9ff3e070e1beafb3",
-   "lastmod": "2026-11-23",
+   "hash": "50c40d13e3ba8cb1",
+   "lastmod": "2026-12-28",
    "web_name": "eam-failure-codes-upload"
   },
   "EAM Failure Sets Upload": {
-   "hash": "5af3252a8bd94db8",
-   "lastmod": "2026-11-02",
+   "hash": "ab90c8b8ab0a3ff7",
+   "lastmod": "2026-12-28",
    "web_name": "eam-failure-sets-upload"
   },
   "EAM PM Schedule Upload": {
-   "hash": "e9e4574c4138059a",
-   "lastmod": "2026-12-21",
+   "hash": "3dc6fc5cdddd6f5e",
+   "lastmod": "2026-12-28",
    "web_name": "eam-pm-schedule-upload"
   },
-  "EAM PM Schedule Upload 11i": {
-   "hash": "c01d9015d35ab65b",
-   "lastmod": "2026-11-23",
-   "web_name": "eam-pm-schedule-upload-11i"
-  },
   "EAM Weekly Schedule": {
-   "hash": "8de27f452a737da8",
-   "lastmod": "2026-11-23",
+   "hash": "8ddb9dfe9e8ba529",
+   "lastmod": "2026-12-28",
    "web_name": "eam-weekly-schedule"
   },
   "EAM Work Orders": {
-   "hash": "2d9499bec725069f",
-   "lastmod": "2026-12-21",
+   "hash": "309dfd59d9742804",
+   "lastmod": "2026-12-28",
    "web_name": "eam-work-orders"
   },
   "EAM Work Orders 11i": {
-   "hash": "2873dbca72434316",
-   "lastmod": "2026-11-02",
+   "hash": "5bb9ff233e9e5f0e",
+   "lastmod": "2026-12-28",
    "web_name": "eam-work-orders-11i"
   },
   "EAM Work Requests": {
@@ -2075,8 +2060,8 @@
    "web_name": "eam-work-requests"
   },
   "ECC Admin - Concurrent Programs": {
-   "hash": "9ad4be03def78985",
-   "lastmod": "2026-10-26",
+   "hash": "1f57806b2309cccc",
+   "lastmod": "2026-12-28",
    "web_name": "ecc-admin-concurrent-programs"
   },
   "ECC Admin - Data Load Tracking": {
@@ -2095,13 +2080,13 @@
    "web_name": "ecc-admin-metadata-attributes"
   },
   "ENG Engineering Change Order Upload": {
-   "hash": "35f818c7420dd045",
-   "lastmod": "2026-11-02",
+   "hash": "8ebf639c61f2634e",
+   "lastmod": "2026-12-28",
    "web_name": "eng-engineering-change-order-upload"
   },
   "ENG Engineering Change Orders": {
-   "hash": "b8d665042f571167",
-   "lastmod": "2026-11-30",
+   "hash": "bc02bcf6809e183c",
+   "lastmod": "2026-12-28",
    "web_name": "eng-engineering-change-orders"
   },
   "Enginatics Blitz Reports and Uploads": {
@@ -2115,8 +2100,8 @@
    "web_name": "fa-additions-by-source"
   },
   "FA Asset Additions": {
-   "hash": "9c280cc87a9aea42",
-   "lastmod": "2026-12-21",
+   "hash": "ae3fc171bbce5615",
+   "lastmod": "2026-12-28",
    "web_name": "fa-asset-additions"
   },
   "FA Asset Book Details": {
@@ -2155,13 +2140,13 @@
    "web_name": "fa-asset-reclassification"
   },
   "FA Asset Register": {
-   "hash": "3a91af6cfba4fb87",
-   "lastmod": "2026-12-14",
+   "hash": "11f18dbb0dc4561e",
+   "lastmod": "2026-12-28",
    "web_name": "fa-asset-register"
   },
   "FA Asset Retirements": {
-   "hash": "549dae6de91c2e46",
-   "lastmod": "2026-12-21",
+   "hash": "1cb4be1ed7cec188",
+   "lastmod": "2026-12-28",
    "web_name": "fa-asset-retirements"
   },
   "FA Asset Summary (Germany)": {
@@ -2175,8 +2160,8 @@
    "web_name": "fa-asset-transfers"
   },
   "FA Asset Upload": {
-   "hash": "2cf077e47eb0ed39",
-   "lastmod": "2026-11-02",
+   "hash": "99b9feb2eed838a0",
+   "lastmod": "2026-12-28",
    "web_name": "fa-asset-upload"
   },
   "FA CIP Assets and Invoices": {
@@ -2215,14 +2200,9 @@
    "web_name": "fa-journal-entry-reserve-ledger"
   },
   "FA Mass Additions Upload": {
-   "hash": "0f4366b9a51bcd66",
-   "lastmod": "2026-10-19",
+   "hash": "5f8f68179bd7187f",
+   "lastmod": "2026-12-28",
    "web_name": "fa-mass-additions-upload"
-  },
-  "FA Mass Additions Upload 11i": {
-   "hash": "1d4fb578f4f9076c",
-   "lastmod": "2026-11-16",
-   "web_name": "fa-mass-additions-upload-11i"
   },
   "FA Revaluation Reserve": {
    "hash": "63cbaea53d422403",
@@ -2230,8 +2210,8 @@
    "web_name": "fa-revaluation-reserve"
   },
   "FA Tax Reserve Ledger": {
-   "hash": "2561aa788f3617dc",
-   "lastmod": "2026-11-30",
+   "hash": "0199e34e03425657",
+   "lastmod": "2026-12-28",
    "web_name": "fa-tax-reserve-ledger"
   },
   "FND Application Context File": {
@@ -2255,8 +2235,8 @@
    "web_name": "fnd-attached-documents-operating-unit-secured"
   },
   "FND Attachment Functions": {
-   "hash": "3bcd9f17ced71ae2",
-   "lastmod": "2026-10-26",
+   "hash": "41edb511d665db95",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-attachment-functions"
   },
   "FND Audit Setup": {
@@ -2280,8 +2260,8 @@
    "web_name": "fnd-concurrent-managers"
   },
   "FND Concurrent Program Incompatibilities": {
-   "hash": "ee72a96398bee480",
-   "lastmod": "2026-12-21",
+   "hash": "1564946cce4f6ff6",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-concurrent-program-incompatibilities"
   },
   "FND Concurrent Programs and Executables": {
@@ -2290,8 +2270,8 @@
    "web_name": "fnd-concurrent-programs-and-executables"
   },
   "FND Concurrent Request Conflicts": {
-   "hash": "065001f9c95c0d65",
-   "lastmod": "2026-10-16",
+   "hash": "b85a9be57d7820bd",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-concurrent-request-conflicts"
   },
   "FND Concurrent Requests": {
@@ -2300,8 +2280,8 @@
    "web_name": "fnd-concurrent-requests"
   },
   "FND Concurrent Requests Summary": {
-   "hash": "25afa910eb64a2c8",
-   "lastmod": "2026-10-19",
+   "hash": "ba7edbb27b75067c",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-concurrent-requests-summary"
   },
   "FND Cross-Validation Rules": {
@@ -2310,8 +2290,8 @@
    "web_name": "fnd-cross-validation-rules"
   },
   "FND Data Groups": {
-   "hash": "d857451ad7ddac10",
-   "lastmod": "2026-12-21",
+   "hash": "42b8c525499e8496",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-data-groups"
   },
   "FND Debug and Trace Settings": {
@@ -2320,18 +2300,18 @@
    "web_name": "fnd-debug-and-trace-settings"
   },
   "FND Descriptive Flexfield Table Columns": {
-   "hash": "14abf2c0a158161f",
-   "lastmod": "2026-11-16",
+   "hash": "bca6a607a70c30b0",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-descriptive-flexfield-table-columns"
   },
   "FND Descriptive Flexfields": {
-   "hash": "4f47fa4b6a52816f",
-   "lastmod": "2026-11-02",
+   "hash": "54a2900922097cfd",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-descriptive-flexfields"
   },
   "FND Document Categories": {
-   "hash": "01f16b42eeb43a47",
-   "lastmod": "2026-12-21",
+   "hash": "5b92451fff5d5c22",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-document-categories"
   },
   "FND Document Sequence Assignments": {
@@ -2340,13 +2320,13 @@
    "web_name": "fnd-document-sequence-assignments"
   },
   "FND Document Sequences": {
-   "hash": "cdfb93bff14df432",
-   "lastmod": "2026-11-02",
+   "hash": "ec40c0883d8c9d0b",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-document-sequences"
   },
   "FND FNDLOAD Object Transfer": {
-   "hash": "33a2105d81d7b01d",
-   "lastmod": "2026-12-21",
+   "hash": "63754e064ead1d75",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-fndload-object-transfer"
   },
   "FND Flex Hierarchies (Rollup Groups)": {
@@ -2360,13 +2340,13 @@
    "web_name": "fnd-flex-value-hierarchy"
   },
   "FND Flex Value Security Rules": {
-   "hash": "2d652bc61a0addcc",
-   "lastmod": "2026-12-21",
+   "hash": "ea1a2667bba961e1",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-flex-value-security-rules"
   },
   "FND Flex Value Sets- Usages and Values": {
-   "hash": "e7c2ea4690b508af",
-   "lastmod": "2026-12-07",
+   "hash": "ae2bfe52c803a079",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-flex-value-sets-usages-and-values"
   },
   "FND Flex Value Upload": {
@@ -2380,8 +2360,8 @@
    "web_name": "fnd-flex-values"
   },
   "FND Form Functions": {
-   "hash": "10b88d73550c527c",
-   "lastmod": "2026-10-19",
+   "hash": "53b45115b9d140fb",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-form-functions"
   },
   "FND Forms Personalizations": {
@@ -2395,13 +2375,13 @@
    "web_name": "fnd-gather-statistics-history"
   },
   "FND Help Documents and Targets": {
-   "hash": "019678f8e69cc5ea",
-   "lastmod": "2026-11-16",
+   "hash": "e34327dfb606d8f6",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-help-documents-and-targets"
   },
   "FND Histogram Columns": {
-   "hash": "5f0a394ae3137f10",
-   "lastmod": "2026-10-26",
+   "hash": "1a43b3ae8c72b10e",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-histogram-columns"
   },
   "FND Integrated SOA Gateway Requests": {
@@ -2410,8 +2390,8 @@
    "web_name": "fnd-integrated-soa-gateway-requests"
   },
   "FND Key Flexfields": {
-   "hash": "32b0ca7a0e07554c",
-   "lastmod": "2026-12-07",
+   "hash": "40fcec0352b31d8c",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-key-flexfields"
   },
   "FND Languages": {
@@ -2420,18 +2400,18 @@
    "web_name": "fnd-languages"
   },
   "FND Lobs": {
-   "hash": "243e1de5cdcff1b8",
-   "lastmod": "2026-12-07",
+   "hash": "dac1be4186697d34",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-lobs"
   },
   "FND Log Messages": {
-   "hash": "25f47806d6f995f9",
-   "lastmod": "2026-12-21",
+   "hash": "2e42617688c20e51",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-log-messages"
   },
   "FND Lookup Search": {
-   "hash": "fd7bb761e4c41b00",
-   "lastmod": "2026-10-26",
+   "hash": "3bc8c0d4ca8831d8",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-lookup-search"
   },
   "FND Lookup Upload": {
@@ -2440,8 +2420,8 @@
    "web_name": "fnd-lookup-upload"
   },
   "FND Lookup Values": {
-   "hash": "5cd992d598e184c3",
-   "lastmod": "2026-10-26",
+   "hash": "d74050884d112521",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-lookup-values"
   },
   "FND Lookup Values Comparison between environments": {
@@ -2450,18 +2430,18 @@
    "web_name": "fnd-lookup-values-comparison-between-environments"
   },
   "FND Menu Entries": {
-   "hash": "310dc6608210e627",
-   "lastmod": "2026-10-19",
+   "hash": "4c58c26bf312dd7a",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-menu-entries"
   },
   "FND Menu Entry Upload": {
-   "hash": "258475c95cb913dc",
-   "lastmod": "2026-11-02",
+   "hash": "c9ec2361e0cfc916",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-menu-entry-upload"
   },
   "FND Menus": {
-   "hash": "7cffe32e143ddd8f",
-   "lastmod": "2026-11-16",
+   "hash": "d375f716fccb0bcf",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-menus"
   },
   "FND Messages": {
@@ -2475,8 +2455,8 @@
    "web_name": "fnd-nodes"
   },
   "FND OAF Personalizations": {
-   "hash": "4b65265d59511c43",
-   "lastmod": "2026-11-02",
+   "hash": "1e0f8a7f01044e5d",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-oaf-personalizations"
   },
   "FND Profile Option Value Upload": {
@@ -2494,14 +2474,19 @@
    "lastmod": "2026-10-26",
    "web_name": "fnd-profile-options"
   },
+  "FND Request Group Upload": {
+   "hash": "f895e4f3607ba420",
+   "lastmod": "2026-12-28",
+   "web_name": "fnd-request-group-upload"
+  },
   "FND Request Groups": {
-   "hash": "a1a1d21f746c2aec",
-   "lastmod": "2026-10-16",
+   "hash": "b5f090bab75b7386",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-request-groups"
   },
   "FND Responsibilities": {
-   "hash": "77ae4f718891f84f",
-   "lastmod": "2026-12-21",
+   "hash": "9a7cf6e1c3452c87",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-responsibilities"
   },
   "FND Responsibility Access": {
@@ -2510,13 +2495,13 @@
    "web_name": "fnd-responsibility-access"
   },
   "FND Responsibility Menu Exclusions": {
-   "hash": "e9350c946e74d30b",
-   "lastmod": "2026-10-19",
+   "hash": "2edb616f27b6709a",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-responsibility-menu-exclusions"
   },
   "FND Responsibility Upload": {
-   "hash": "9a1645cf5064f2d6",
-   "lastmod": "2026-12-07",
+   "hash": "250e90aeacbea330",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-responsibility-upload"
   },
   "FND Role Hierarchy": {
@@ -2530,28 +2515,28 @@
    "web_name": "fnd-roles"
   },
   "FND Rollup Groups": {
-   "hash": "3abde3327d7ad506",
-   "lastmod": "2026-12-07",
+   "hash": "f09c39e13558eef1",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-rollup-groups"
   },
   "FND SOA Runtime Error": {
-   "hash": "7aabae8ec55caacb",
-   "lastmod": "2026-12-07",
+   "hash": "d8704e75d324059d",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-soa-runtime-error"
   },
   "FND Tables and Columns": {
-   "hash": "391637b19ccbdf18",
-   "lastmod": "2026-11-02",
+   "hash": "ae07c7694629fbca",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-tables-and-columns"
   },
   "FND User Login History": {
-   "hash": "d41d5728226c28be",
-   "lastmod": "2026-12-21",
+   "hash": "02db0f448b34e724",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-user-login-history"
   },
   "FND User Login Page Favorites": {
-   "hash": "eb3f5b4555733379",
-   "lastmod": "2026-11-02",
+   "hash": "7c87e5d290c82936",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-user-login-page-favorites"
   },
   "FND User Login Summary": {
@@ -2565,8 +2550,8 @@
    "web_name": "fnd-user-preferences"
   },
   "FND User Responsibilities": {
-   "hash": "17d79d5fdacb96eb",
-   "lastmod": "2026-11-09",
+   "hash": "d4f25368d9aa52aa",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-user-responsibilities"
   },
   "FND User Roles": {
@@ -2575,13 +2560,13 @@
    "web_name": "fnd-user-roles"
   },
   "FND User Upload": {
-   "hash": "e5e600ea7ba81d77",
-   "lastmod": "2026-11-02",
+   "hash": "b2cced4ae48bd708",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-user-upload"
   },
   "FND Users": {
-   "hash": "deee5a7dd767abd7",
-   "lastmod": "2026-11-02",
+   "hash": "fe2a029c20fa2ec8",
+   "lastmod": "2026-12-28",
    "web_name": "fnd-users"
   },
   "FSG Drilldown Diagnostic": {
@@ -2595,8 +2580,8 @@
    "web_name": "fun-intercompany-transaction-upload"
   },
   "GL Account Analysis": {
-   "hash": "9e0c09fe21500365",
-   "lastmod": "2026-11-09",
+   "hash": "919cc9713fa44c5c",
+   "lastmod": "2026-12-28",
    "web_name": "gl-account-analysis"
   },
   "GL Account Analysis (Drilldown)": {
@@ -2620,14 +2605,9 @@
    "web_name": "gl-account-distribution-analysis"
   },
   "GL Account Upload": {
-   "hash": "e406d39b911b38ce",
-   "lastmod": "2026-11-30",
+   "hash": "fc77eaf752c3e625",
+   "lastmod": "2026-12-28",
    "web_name": "gl-account-upload"
-  },
-  "GL Account Upload 11i": {
-   "hash": "8dc6d26563c55902",
-   "lastmod": "2026-12-07",
-   "web_name": "gl-account-upload-11i"
   },
   "GL Balance": {
    "hash": "03e1a1159f190bd6",
@@ -2650,8 +2630,8 @@
    "web_name": "gl-balance-by-account-hierarchy"
   },
   "GL Balances (Drilldown)": {
-   "hash": "4e964e5960c6e8ea",
-   "lastmod": "2026-11-30",
+   "hash": "9c40b63cfa0c39b6",
+   "lastmod": "2026-12-28",
    "web_name": "gl-balances-drilldown"
   },
   "GL Budget Account Range Upload": {
@@ -2670,8 +2650,8 @@
    "web_name": "gl-chart-of-accounts-mapping-rules(1)"
   },
   "GL Code Combinations": {
-   "hash": "92422f93d1c9376c",
-   "lastmod": "2026-10-19",
+   "hash": "23677fb866584bc3",
+   "lastmod": "2026-12-28",
    "web_name": "gl-code-combinations"
   },
   "GL Daily Rates": {
@@ -2685,18 +2665,18 @@
    "web_name": "gl-daily-rates-upload"
   },
   "GL Data Access Sets": {
-   "hash": "13a7631f13bdac61",
-   "lastmod": "2026-11-23",
+   "hash": "796f712c6b094d06",
+   "lastmod": "2026-12-28",
    "web_name": "gl-data-access-sets"
   },
   "GL FSG Reports": {
-   "hash": "4fc4531b02484eb7",
-   "lastmod": "2026-11-23",
+   "hash": "4639bd656e565e5f",
+   "lastmod": "2026-12-28",
    "web_name": "gl-fsg-reports"
   },
   "GL FSG Row Orders": {
-   "hash": "e3c5499b78ee1960",
-   "lastmod": "2026-11-23",
+   "hash": "c41eb83d49a21ad8",
+   "lastmod": "2026-12-28",
    "web_name": "gl-fsg-row-orders"
   },
   "GL Financial Statement and Drilldown (FSG)": {
@@ -2705,8 +2685,8 @@
    "web_name": "gl-financial-statement-and-drilldown-fsg"
   },
   "GL Header Categories Summary": {
-   "hash": "2c1417e33622b186",
-   "lastmod": "2026-10-19",
+   "hash": "cc4107acccfabb9f",
+   "lastmod": "2026-12-28",
    "web_name": "gl-header-categories-summary"
   },
   "GL Journal Upload": {
@@ -2735,8 +2715,8 @@
    "web_name": "gl-journals-11i"
   },
   "GL Ledger Sets": {
-   "hash": "73b583c746377817",
-   "lastmod": "2026-11-23",
+   "hash": "2797838f56d61daa",
+   "lastmod": "2026-12-28",
    "web_name": "gl-ledger-sets"
   },
   "GL Ledgers and Legal Entities": {
@@ -2770,8 +2750,8 @@
    "web_name": "gl-period-status"
   },
   "GL Periods": {
-   "hash": "bd78640c30a810fa",
-   "lastmod": "2026-10-26",
+   "hash": "7bdf0cc77b25f224",
+   "lastmod": "2026-12-28",
    "web_name": "gl-periods"
   },
   "GL Recurring Journal and Budget Formulas": {
@@ -2785,8 +2765,8 @@
    "web_name": "gl-setup-upload"
   },
   "GL Summary Account Upload": {
-   "hash": "369767ea0c90f6b6",
-   "lastmod": "2026-12-21",
+   "hash": "5d8b6bf162369bab",
+   "lastmod": "2026-12-28",
    "web_name": "gl-summary-account-upload"
   },
   "GL Summary Templates": {
@@ -2795,13 +2775,13 @@
    "web_name": "gl-summary-templates"
   },
   "GL Trial Balance - Detail": {
-   "hash": "9e6c3501f9983b97",
-   "lastmod": "2026-11-02",
+   "hash": "160860f677f31903",
+   "lastmod": "2026-12-28",
    "web_name": "gl-trial-balance-detail"
   },
   "GL effective vs accounting vs period start and end date comparison": {
-   "hash": "e5e6336781ad0ce3",
-   "lastmod": "2026-10-19",
+   "hash": "146144d6cfcdc80e",
+   "lastmod": "2026-12-28",
    "web_name": "gl-effective-vs-accounting-vs-period-start-and-end-date-comparison"
   },
   "GMI Cycle Count Forms": {
@@ -2810,8 +2790,8 @@
    "web_name": "gmi-cycle-count-forms"
   },
   "IBY Payment Process Request Details": {
-   "hash": "1faa3136905edb5a",
-   "lastmod": "2026-11-30",
+   "hash": "8243cc11565437bb",
+   "lastmod": "2026-12-28",
    "web_name": "iby-payment-process-request-details"
   },
   "IBY Supplier Bank Account Changes": {
@@ -2845,8 +2825,8 @@
    "web_name": "inl-landed-cost-adjustments"
   },
   "INL Landed Cost Estimated vs Actual": {
-   "hash": "6ce5872c2d26e4b6",
-   "lastmod": "2026-12-21",
+   "hash": "f426fa74e03d2432",
+   "lastmod": "2026-12-28",
    "web_name": "inl-landed-cost-estimated-vs-actual"
   },
   "INL Landed Unit Cost Trend": {
@@ -2855,8 +2835,8 @@
    "web_name": "inl-landed-unit-cost-trend"
   },
   "INL Pending Actual Charges": {
-   "hash": "8e26fe4e43054823",
-   "lastmod": "2026-12-21",
+   "hash": "afe91a82cf8a4789",
+   "lastmod": "2026-12-28",
    "web_name": "inl-pending-actual-charges"
   },
   "INL Tariff Exposure on Open POs": {
@@ -2870,8 +2850,8 @@
    "web_name": "inv-abc-assignments"
   },
   "INV Aging": {
-   "hash": "cadd2e9956fe4329",
-   "lastmod": "2026-12-14",
+   "hash": "8811858af0eee591",
+   "lastmod": "2026-12-28",
    "web_name": "inv-aging"
   },
   "INV Category Set Upload": {
@@ -2880,18 +2860,18 @@
    "web_name": "inv-category-set-upload"
   },
   "INV Category Upload": {
-   "hash": "88771b22ae410831",
-   "lastmod": "2026-10-26",
+   "hash": "b7a20f0f3bfc263d",
+   "lastmod": "2026-12-28",
    "web_name": "inv-category-upload"
   },
   "INV Customer Item Cross References": {
-   "hash": "d1f5fe7b9ecc8bd5",
-   "lastmod": "2026-11-30",
+   "hash": "2e2f00aaa9d172c5",
+   "lastmod": "2026-12-28",
    "web_name": "inv-customer-item-cross-references"
   },
   "INV Customer Item and Cross Reference Upload": {
-   "hash": "01110bf8fbf3d87a",
-   "lastmod": "2026-12-14",
+   "hash": "3032eb651411fe39",
+   "lastmod": "2026-12-28",
    "web_name": "inv-customer-item-and-cross-reference-upload"
   },
   "INV Cycle Count Upload": {
@@ -2900,23 +2880,23 @@
    "web_name": "inv-cycle-count-upload"
   },
   "INV Cycle count entries and adjustments": {
-   "hash": "1390461e78916e42",
-   "lastmod": "2026-11-02",
+   "hash": "6cd961d4f7a506d8",
+   "lastmod": "2026-12-28",
    "web_name": "inv-cycle-count-entries-and-adjustments"
   },
   "INV Cycle count hit-miss analysis": {
-   "hash": "39fc563bdd58ab1a",
-   "lastmod": "2026-11-02",
+   "hash": "407531a5ac86af31",
+   "lastmod": "2026-12-28",
    "web_name": "inv-cycle-count-hit-miss-analysis"
   },
   "INV Cycle count listing": {
-   "hash": "3946e79431c9d9c9",
-   "lastmod": "2026-12-07",
+   "hash": "93cf724e0688f3e6",
+   "lastmod": "2026-12-28",
    "web_name": "inv-cycle-count-listing"
   },
   "INV Cycle count open requests listing": {
-   "hash": "8c5e2e72b753ae30",
-   "lastmod": "2026-11-30",
+   "hash": "cc4d1ed00926198e",
+   "lastmod": "2026-12-28",
    "web_name": "inv-cycle-count-open-requests-listing"
   },
   "INV Cycle count schedule requests": {
@@ -2925,8 +2905,8 @@
    "web_name": "inv-cycle-count-schedule-requests"
   },
   "INV Cycle count unscheduled items": {
-   "hash": "4aa1daaad8498950",
-   "lastmod": "2026-11-02",
+   "hash": "b129054b6d862ed0",
+   "lastmod": "2026-12-28",
    "web_name": "inv-cycle-count-unscheduled-items"
   },
   "INV Cycle counts pending approval": {
@@ -2935,8 +2915,8 @@
    "web_name": "inv-cycle-counts-pending-approval"
   },
   "INV Default Category Sets": {
-   "hash": "f502233e1618904c",
-   "lastmod": "2026-10-26",
+   "hash": "c1267cefcfef80b4",
+   "lastmod": "2026-12-28",
    "web_name": "inv-default-category-sets"
   },
   "INV Intercompany Invoice Reconciliation": {
@@ -2950,23 +2930,23 @@
    "web_name": "inv-item-abc-assignment-upload"
   },
   "INV Item Attribute Master-Child Conflicts": {
-   "hash": "0b63dbd27ff20dda",
-   "lastmod": "2026-11-30",
+   "hash": "68b599ac13afcabb",
+   "lastmod": "2026-12-28",
    "web_name": "inv-item-attribute-master-child-conflicts"
   },
   "INV Item Catalog Descriptive Elements": {
-   "hash": "6fa473661c3bca7f",
-   "lastmod": "2026-10-26",
+   "hash": "7cee62746b01cb2d",
+   "lastmod": "2026-12-28",
    "web_name": "inv-item-catalog-descriptive-elements"
   },
   "INV Item Category Assignment": {
-   "hash": "dbb5c83d21a85ec5",
-   "lastmod": "2026-10-26",
+   "hash": "aa76c9e8bfbe0b57",
+   "lastmod": "2026-12-28",
    "web_name": "inv-item-category-assignment"
   },
   "INV Item Category Sets": {
-   "hash": "e586cdc387c5ca8d",
-   "lastmod": "2026-10-26",
+   "hash": "a3892d4328e0f8e8",
+   "lastmod": "2026-12-28",
    "web_name": "inv-item-category-sets"
   },
   "INV Item Cross Reference Upload": {
@@ -2985,13 +2965,13 @@
    "web_name": "inv-item-default-transaction-subinventories"
   },
   "INV Item Demand History": {
-   "hash": "08a3f8dfcc3d4374",
-   "lastmod": "2026-11-23",
+   "hash": "2787b7758161bfbc",
+   "lastmod": "2026-12-28",
    "web_name": "inv-item-demand-history"
   },
   "INV Item Import Performance": {
-   "hash": "380099cd6eaca9e5",
-   "lastmod": "2026-10-16",
+   "hash": "7fb2c9539e87d25f",
+   "lastmod": "2026-12-28",
    "web_name": "inv-item-import-performance"
   },
   "INV Item Relationships": {
@@ -3000,53 +2980,48 @@
    "web_name": "inv-item-relationships"
   },
   "INV Item Reservations": {
-   "hash": "2a52566c7a13d36a",
-   "lastmod": "2026-10-26",
+   "hash": "46514aa8e2eaa211",
+   "lastmod": "2026-12-28",
    "web_name": "inv-item-reservations"
   },
   "INV Item Statuses": {
-   "hash": "92ce87f5f422b1fe",
-   "lastmod": "2026-11-16",
+   "hash": "79f7d41779429260",
+   "lastmod": "2026-12-28",
    "web_name": "inv-item-statuses(14)"
   },
   "INV Item Subinventory Upload": {
-   "hash": "466c9a2b9fdb1036",
-   "lastmod": "2026-11-02",
+   "hash": "9afd436133bdd0d7",
+   "lastmod": "2026-12-28",
    "web_name": "inv-item-subinventory-upload"
   },
   "INV Item Supply-Demand": {
-   "hash": "fdd58b18da2c0e99",
-   "lastmod": "2026-11-09",
+   "hash": "8392e6323186b249",
+   "lastmod": "2026-12-28",
    "web_name": "inv-item-supply-demand"
   },
   "INV Item Templates": {
-   "hash": "b0a1cb53db1f82f0",
-   "lastmod": "2026-11-02",
+   "hash": "3bd226c8fee80de9",
+   "lastmod": "2026-12-28",
    "web_name": "inv-item-templates"
   },
   "INV Item Transaction Defaults Upload": {
-   "hash": "b920cf6c3e885816",
-   "lastmod": "2026-11-02",
+   "hash": "a58068e2f4b155da",
+   "lastmod": "2026-12-28",
    "web_name": "inv-item-transaction-defaults-upload"
   },
   "INV Item Upload": {
-   "hash": "deccd1c96236277a",
-   "lastmod": "2026-11-30",
+   "hash": "eb6d1919750fbf29",
+   "lastmod": "2026-12-28",
    "web_name": "inv-item-upload"
   },
-  "INV Item Upload 11i": {
-   "hash": "3f16a8cc85580811",
-   "lastmod": "2026-11-16",
-   "web_name": "inv-item-upload-11i"
-  },
   "INV Item User Defined Attribute Upload": {
-   "hash": "23cc51927b454843",
-   "lastmod": "2026-11-23",
+   "hash": "5dd0ca440ff716ef",
+   "lastmod": "2026-12-28",
    "web_name": "inv-item-user-defined-attribute-upload"
   },
   "INV Items": {
-   "hash": "fc12edb571181432",
-   "lastmod": "2026-12-07",
+   "hash": "66a09caf74b9eaad",
+   "lastmod": "2026-12-28",
    "web_name": "inv-items"
   },
   "INV Kanban Card Upload": {
@@ -3060,8 +3035,8 @@
    "web_name": "inv-kanban-cards"
   },
   "INV Lot Transaction Register": {
-   "hash": "6bac3cbdd66a5db4",
-   "lastmod": "2026-11-02",
+   "hash": "fe7227a7c7d7d111",
+   "lastmod": "2026-12-28",
    "web_name": "inv-lot-transaction-register"
   },
   "INV Lot Upload": {
@@ -3070,8 +3045,8 @@
    "web_name": "inv-lot-upload"
   },
   "INV Manufacturer Upload": {
-   "hash": "ddd36db99d30b195",
-   "lastmod": "2026-11-16",
+   "hash": "4b33c73fc0aa2ec4",
+   "lastmod": "2026-12-28",
    "web_name": "inv-manufacturer-upload"
   },
   "INV Material Account Distribution Detail": {
@@ -3085,8 +3060,8 @@
    "web_name": "inv-material-movements"
   },
   "INV Material Status Change History": {
-   "hash": "0023cd873f9c0094",
-   "lastmod": "2026-11-02",
+   "hash": "af9b53261ec5b8b5",
+   "lastmod": "2026-12-28",
    "web_name": "inv-material-status-change-history"
   },
   "INV Material Transactions": {
@@ -3100,8 +3075,8 @@
    "web_name": "inv-material-transactions-summary"
   },
   "INV Min-max planning": {
-   "hash": "2a7b72ce0781e596",
-   "lastmod": "2026-12-07",
+   "hash": "62138f6357f56c44",
+   "lastmod": "2026-12-28",
    "web_name": "inv-min-max-planning"
   },
   "INV Move Order Upload": {
@@ -3120,13 +3095,13 @@
    "web_name": "inv-movement-statistics"
   },
   "INV Onhand Quantities": {
-   "hash": "a45201e5695bf621",
-   "lastmod": "2026-12-21",
+   "hash": "455d788bdf768567",
+   "lastmod": "2026-12-28",
    "web_name": "inv-onhand-quantities"
   },
   "INV Organization Access": {
-   "hash": "8e0638f77a38a114",
-   "lastmod": "2026-11-02",
+   "hash": "f2bbce872218b7dc",
+   "lastmod": "2026-12-28",
    "web_name": "inv-organization-access"
   },
   "INV Organization Parameters": {
@@ -3145,8 +3120,8 @@
    "web_name": "inv-physical-inventory-adjustments"
   },
   "INV Physical Inventory Locator Count Sheet": {
-   "hash": "13266584a2d606c2",
-   "lastmod": "2026-11-23",
+   "hash": "be75f30d1925bb51",
+   "lastmod": "2026-12-28",
    "web_name": "inv-physical-inventory-locator-count-sheet"
   },
   "INV Physical Inventory Purge Upload": {
@@ -3155,18 +3130,18 @@
    "web_name": "inv-physical-inventory-purge-upload"
   },
   "INV Physical Inventory Tag Count Upload": {
-   "hash": "6cf5eda45169bd4a",
-   "lastmod": "2026-12-21",
+   "hash": "c17a019e81093887",
+   "lastmod": "2026-12-28",
    "web_name": "inv-physical-inventory-tag-count-upload"
   },
   "INV Physical Inventory Tags": {
-   "hash": "3e84af9a5aa82b35",
-   "lastmod": "2026-10-26",
+   "hash": "345cdc6474a5758f",
+   "lastmod": "2026-12-28",
    "web_name": "inv-physical-inventory-tags"
   },
   "INV Physical Inventory Upload": {
-   "hash": "fc07bb7d9bdb9508",
-   "lastmod": "2026-11-02",
+   "hash": "d40627c92911825e",
+   "lastmod": "2026-12-28",
    "web_name": "inv-physical-inventory-upload"
   },
   "INV Physical inventory accuracy analysis": {
@@ -3175,13 +3150,13 @@
    "web_name": "inv-physical-inventory-accuracy-analysis"
   },
   "INV Print Cycle Count Entries Open Interface data": {
-   "hash": "fa788370cadda4b5",
-   "lastmod": "2026-11-02",
+   "hash": "8fcde40df75e4cc3",
+   "lastmod": "2026-12-28",
    "web_name": "inv-print-cycle-count-entries-open-interface-data"
   },
   "INV Safety Stock Upload": {
-   "hash": "1adcff4796f956a8",
-   "lastmod": "2026-11-30",
+   "hash": "b99d1949eabce003",
+   "lastmod": "2026-12-28",
    "web_name": "inv-safety-stock-upload"
   },
   "INV Safety Stocks": {
@@ -3190,8 +3165,8 @@
    "web_name": "inv-safety-stocks"
   },
   "INV Serial Numbers": {
-   "hash": "c324ffc08479b77f",
-   "lastmod": "2026-11-23",
+   "hash": "475ca95b7872b96d",
+   "lastmod": "2026-12-28",
    "web_name": "inv-serial-numbers"
   },
   "INV Slow Moving Inventory": {
@@ -3200,8 +3175,8 @@
    "web_name": "inv-slow-moving-inventory"
   },
   "INV Stock Locator Upload": {
-   "hash": "6e8e841ba87fe05a",
-   "lastmod": "2026-11-02",
+   "hash": "42f45c4db5a89432",
+   "lastmod": "2026-12-28",
    "web_name": "inv-stock-locator-upload"
   },
   "INV Stock Locators": {
@@ -3215,8 +3190,8 @@
    "web_name": "inv-subinventories"
   },
   "INV Subinventory Upload": {
-   "hash": "87a3e73e47b2d794",
-   "lastmod": "2026-12-21",
+   "hash": "89571973344caebb",
+   "lastmod": "2026-12-28",
    "web_name": "inv-subinventory-upload"
   },
   "INV Transaction Historical Summary": {
@@ -3230,8 +3205,8 @@
    "web_name": "inv-transaction-register"
   },
   "INV Transaction Source Types": {
-   "hash": "d380ab641eaa61ae",
-   "lastmod": "2026-12-07",
+   "hash": "c17541d69a8f27a4",
+   "lastmod": "2026-12-28",
    "web_name": "inv-transaction-source-types"
   },
   "INV Transaction Types": {
@@ -3245,13 +3220,13 @@
    "web_name": "inv-transaction-upload"
   },
   "INV Unit Of Measure Conversion Upload": {
-   "hash": "ef9480e6b8a8c447",
-   "lastmod": "2026-11-02",
+   "hash": "ce75189604d01c4b",
+   "lastmod": "2026-12-28",
    "web_name": "inv-unit-of-measure-conversion-upload"
   },
   "INV Unit Of Measure Upload": {
-   "hash": "bae1445d6200dfdb",
-   "lastmod": "2026-11-02",
+   "hash": "16d963e21567d5f9",
+   "lastmod": "2026-12-28",
    "web_name": "inv-unit-of-measure-upload"
   },
   "JA India - TDS Certificates": {
@@ -3285,8 +3260,8 @@
    "web_name": "ja-india-third-party-registration-upload"
   },
   "JTF Grid Datasources": {
-   "hash": "27bd762c926bff4d",
-   "lastmod": "2026-11-16",
+   "hash": "a7a263c83299ae39",
+   "lastmod": "2026-12-28",
    "web_name": "jtf-grid-datasources"
   },
   "JTF Salesperson Upload": {
@@ -3295,13 +3270,13 @@
    "web_name": "jtf-salesperson-upload"
   },
   "MRP End Assembly Pegging": {
-   "hash": "86cae52ba6297785",
-   "lastmod": "2026-11-02",
+   "hash": "bb3cd9af1a43e2f4",
+   "lastmod": "2026-12-28",
    "web_name": "mrp-end-assembly-pegging"
   },
   "MRP Exceptions": {
-   "hash": "1f83b4fe44d30f0a",
-   "lastmod": "2026-10-19",
+   "hash": "1a6fcf7573a842c7",
+   "lastmod": "2026-12-28",
    "web_name": "mrp-exceptions"
   },
   "MRP Financial Analysis": {
@@ -3310,18 +3285,18 @@
    "web_name": "mrp-financial-analysis"
   },
   "MRP Horizontal Plan": {
-   "hash": "d91491d0c81b0120",
-   "lastmod": "2026-11-09",
+   "hash": "141e98fe3313e3c8",
+   "lastmod": "2026-12-28",
    "web_name": "mrp-horizontal-plan"
   },
   "MRP Item Forecast": {
-   "hash": "12d84b854170ed96",
-   "lastmod": "2026-12-07",
+   "hash": "ad01bdf65a56ca42",
+   "lastmod": "2026-12-28",
    "web_name": "mrp-item-forecast"
   },
   "MRP Item Forecast Upload": {
-   "hash": "2e5869bc89500a73",
-   "lastmod": "2026-11-02",
+   "hash": "38f3a485e503494e",
+   "lastmod": "2026-12-28",
    "web_name": "mrp-item-forecast-upload"
   },
   "MRP Master Schedule Upload": {
@@ -3330,18 +3305,18 @@
    "web_name": "mrp-master-schedule-upload"
   },
   "MRP Pegging": {
-   "hash": "97ea29796af05602",
-   "lastmod": "2026-10-26",
+   "hash": "08bb2b03f261b743",
+   "lastmod": "2026-12-28",
    "web_name": "mrp-pegging"
   },
   "MRP Plan Orders": {
-   "hash": "7a83dec5362e46e4",
-   "lastmod": "2026-12-14",
+   "hash": "ff480047b0431a30",
+   "lastmod": "2026-12-28",
    "web_name": "mrp-plan-orders"
   },
   "MRP Sourcing Rule Assignment Upload": {
-   "hash": "519a4790f8c7d9b3",
-   "lastmod": "2026-11-02",
+   "hash": "d251961f2f812e60",
+   "lastmod": "2026-12-28",
    "web_name": "mrp-sourcing-rule-assignment-upload"
   },
   "MRP Sourcing Rule Upload": {
@@ -3350,13 +3325,13 @@
    "web_name": "mrp-sourcing-rule-upload"
   },
   "MRP Sourcing Rules and Bills of Distribution": {
-   "hash": "5fc630054353122f",
-   "lastmod": "2026-12-21",
+   "hash": "22e7f1ccfeda2dd5",
+   "lastmod": "2026-12-28",
    "web_name": "mrp-sourcing-rules-and-bills-of-distribution"
   },
   "MSC Exceptions": {
-   "hash": "50993a0a493ea839",
-   "lastmod": "2026-11-30",
+   "hash": "7bb4d9700e3883bf",
+   "lastmod": "2026-12-28",
    "web_name": "msc-exceptions"
   },
   "MSC Horizontal Plan": {
@@ -3365,8 +3340,8 @@
    "web_name": "msc-horizontal-plan"
   },
   "MSC Pegging Hierarchy": {
-   "hash": "115da283a0b527f3",
-   "lastmod": "2026-10-26",
+   "hash": "1c561bfd1a8d6d6a",
+   "lastmod": "2026-12-28",
    "web_name": "msc-pegging-hierarchy"
   },
   "MSC Plan Order Upload": {
@@ -3425,8 +3400,8 @@
    "web_name": "oks-service-contracts-billing-schedule"
   },
   "ONT Audit History": {
-   "hash": "20cb45c191e44aa2",
-   "lastmod": "2026-12-21",
+   "hash": "c826fa26e54be763",
+   "lastmod": "2026-12-28",
    "web_name": "ont-audit-history"
   },
   "ONT Blanket Sales Agreements": {
@@ -3445,8 +3420,8 @@
    "web_name": "ont-defaulting-rules"
   },
   "ONT Hold Definition Upload": {
-   "hash": "7ccc436ea210094d",
-   "lastmod": "2026-12-21",
+   "hash": "a56b4fd00f61c100",
+   "lastmod": "2026-12-28",
    "web_name": "ont-hold-definition-upload"
   },
   "ONT Order Hold Upload": {
@@ -3455,28 +3430,28 @@
    "web_name": "ont-order-hold-upload"
   },
   "ONT Order Holds": {
-   "hash": "b5807995a2c71ad6",
-   "lastmod": "2026-12-21",
+   "hash": "e5ec84f9327a19aa",
+   "lastmod": "2026-12-28",
    "web_name": "ont-order-holds"
   },
   "ONT Order Upload": {
-   "hash": "89f7cc60279717ab",
-   "lastmod": "2026-12-07",
+   "hash": "b0ec529c14e9dff4",
+   "lastmod": "2026-12-28",
    "web_name": "ont-order-upload"
   },
   "ONT Order to Cash Tracker": {
-   "hash": "3b612b33b722daa5",
-   "lastmod": "2026-12-21",
+   "hash": "ba3d4dd516d1546e",
+   "lastmod": "2026-12-28",
    "web_name": "ont-order-to-cash-tracker"
   },
   "ONT Orders": {
-   "hash": "2bdff50cdcbf95a0",
-   "lastmod": "2026-12-14",
+   "hash": "7937996ad705faec",
+   "lastmod": "2026-12-28",
    "web_name": "ont-orders"
   },
   "ONT Orders and Lines": {
-   "hash": "12136482c3186a97",
-   "lastmod": "2026-12-21",
+   "hash": "b922e2b8f14d9f47",
+   "lastmod": "2026-12-28",
    "web_name": "ont-orders-and-lines"
   },
   "ONT Price Adjustments and Charges": {
@@ -3505,8 +3480,8 @@
    "web_name": "ont-transaction-types-listing"
   },
   "ONT Transaction Types and Line WF Processes": {
-   "hash": "bfba47e87fda7348",
-   "lastmod": "2026-12-14",
+   "hash": "e06a84041dfc6b3e",
+   "lastmod": "2026-12-28",
    "web_name": "ont-transaction-types-and-line-wf-processes"
   },
   "OPM Actual Cost Adjustment Upload": {
@@ -3530,8 +3505,8 @@
    "web_name": "opm-batch-lot-cost-trends"
   },
   "OPM Batch Lot Genealogy": {
-   "hash": "5efc776cef10fbb6",
-   "lastmod": "2026-11-02",
+   "hash": "fc585cd53e1b1865",
+   "lastmod": "2026-12-28",
    "web_name": "opm-batch-lot-genealogy"
   },
   "OPM Batch Material Usage and Substitution Variance": {
@@ -3605,14 +3580,9 @@
    "web_name": "opm-specifications-and-test-limits"
   },
   "OTL Timecard Upload": {
-   "hash": "7ebf13e9330c0432",
-   "lastmod": "2026-12-07",
+   "hash": "ad09d1208973d249",
+   "lastmod": "2026-12-28",
    "web_name": "otl-timecard-upload"
-  },
-  "OTL Timecard Upload 11i": {
-   "hash": "5d683c09d058e49e",
-   "lastmod": "2026-12-07",
-   "web_name": "otl-timecard-upload-11i"
   },
   "OZF Accrual Balance Reconciliation": {
    "hash": "be66e80b8638106e",
@@ -3630,8 +3600,8 @@
    "web_name": "ozf-budgets"
   },
   "OZF Claims and Deductions": {
-   "hash": "8549be7f14c4f501",
-   "lastmod": "2026-12-14",
+   "hash": "239245e7b99a8223",
+   "lastmod": "2026-12-28",
    "web_name": "ozf-claims-and-deductions"
   },
   "OZF Offers": {
@@ -3680,8 +3650,8 @@
    "web_name": "pa-invoice-review"
   },
   "PA Missing Timecards": {
-   "hash": "759bb0f3f8e971b0",
-   "lastmod": "2026-11-30",
+   "hash": "f896074e84031607",
+   "lastmod": "2026-12-28",
    "web_name": "pa-missing-timecards"
   },
   "PA Project Asset Details": {
@@ -3690,8 +3660,8 @@
    "web_name": "pa-project-asset-details"
   },
   "PA Project Asset Upload": {
-   "hash": "96ac01f2a0be6145",
-   "lastmod": "2026-11-30",
+   "hash": "578ac90de533e832",
+   "lastmod": "2026-12-28",
    "web_name": "pa-project-asset-upload"
   },
   "PA Project Billing Status": {
@@ -3750,8 +3720,8 @@
    "web_name": "pa-task-schedule"
   },
   "PA Task Upload": {
-   "hash": "82e3aefee792d844",
-   "lastmod": "2026-12-21",
+   "hash": "fdb00b0f522d4440",
+   "lastmod": "2026-12-28",
    "web_name": "pa-task-upload"
   },
   "PA Transaction Sources": {
@@ -3760,8 +3730,8 @@
    "web_name": "pa-transaction-sources"
   },
   "PA Transaction Upload": {
-   "hash": "6962200a935fb992",
-   "lastmod": "2026-12-21",
+   "hash": "20d7ede7727f7bd9",
+   "lastmod": "2026-12-28",
    "web_name": "pa-transaction-upload"
   },
   "PA Workplan Upload": {
@@ -3775,13 +3745,13 @@
    "web_name": "pay-batch-element-entry"
   },
   "PAY Costing Detail": {
-   "hash": "d7ee88e898d60464",
-   "lastmod": "2026-12-07",
+   "hash": "d2cee7ecde7d1efe",
+   "lastmod": "2026-12-28",
    "web_name": "pay-costing-detail"
   },
   "PAY Element Entries": {
-   "hash": "0364c1a72f4762cf",
-   "lastmod": "2026-12-07",
+   "hash": "995e31f2b4ceba95",
+   "lastmod": "2026-12-28",
    "web_name": "pay-element-entries"
   },
   "PAY Employee Payroll History": {
@@ -3800,8 +3770,8 @@
    "web_name": "pay-hire-to-retire-tracker"
   },
   "PAY Payroll Element Details": {
-   "hash": "94708725d58257ec",
-   "lastmod": "2026-12-07",
+   "hash": "c108d425977ee69f",
+   "lastmod": "2026-12-28",
    "web_name": "pay-payroll-element-details"
   },
   "PAY Payroll Process Summary": {
@@ -3870,13 +3840,13 @@
    "web_name": "per-headcount-by-organization"
   },
   "PER Information Type Security": {
-   "hash": "4e4054921f19d865",
-   "lastmod": "2026-11-02",
+   "hash": "d946fa57647d214d",
+   "lastmod": "2026-12-28",
    "web_name": "per-information-type-security"
   },
   "PER Job Upload": {
-   "hash": "0480bdce5131025a",
-   "lastmod": "2026-12-07",
+   "hash": "fd7d78a009b25a82",
+   "lastmod": "2026-12-28",
    "web_name": "per-job-upload"
   },
   "PER Jobs and Positions": {
@@ -3925,18 +3895,13 @@
    "web_name": "per-person-assignment-upload"
   },
   "PER Person Extra Information Upload": {
-   "hash": "ee2bddfdce45475b",
-   "lastmod": "2026-11-02",
+   "hash": "f9b3bcb47e97d63e",
+   "lastmod": "2026-12-28",
    "web_name": "per-person-extra-information-upload"
   },
-  "PER Person Extra Information Upload 11i": {
-   "hash": "b4a7902c9ae543c5",
-   "lastmod": "2026-10-16",
-   "web_name": "per-person-extra-information-upload-11i"
-  },
   "PER Person Upload": {
-   "hash": "864f0fb7c4db650c",
-   "lastmod": "2026-12-07",
+   "hash": "e1a488575eef052f",
+   "lastmod": "2026-12-28",
    "web_name": "per-person-upload"
   },
   "PER Position Hierarchy": {
@@ -3960,8 +3925,8 @@
    "web_name": "per-salary-history"
   },
   "PER Security Profiles": {
-   "hash": "a9b431f829d1783c",
-   "lastmod": "2026-12-21",
+   "hash": "4cd791e4cc7964c0",
+   "lastmod": "2026-12-28",
    "web_name": "per-security-profiles"
   },
   "PER Terminations and Separations": {
@@ -3975,8 +3940,8 @@
    "web_name": "pn-billing-payment-term-upload"
   },
   "PN GL Reconciliation": {
-   "hash": "afcbf604d7628311",
-   "lastmod": "2026-11-16",
+   "hash": "c3ae1ad35876164d",
+   "lastmod": "2026-12-28",
    "web_name": "pn-gl-reconciliation"
   },
   "PN Generate Lease Analysis": {
@@ -4000,18 +3965,18 @@
    "web_name": "pn-generate-portfolio-summary"
   },
   "PN Schedule Approval Status Upload": {
-   "hash": "9e3133cb16ee8e73",
-   "lastmod": "2026-12-07",
+   "hash": "8aeed378b0a80678",
+   "lastmod": "2026-12-28",
    "web_name": "pn-schedule-approval-status-upload"
   },
   "PO Acceptance Upload": {
-   "hash": "cef9568e8c1cb4c7",
-   "lastmod": "2026-10-19",
+   "hash": "08ab4784dad6c952",
+   "lastmod": "2026-12-28",
    "web_name": "po-acceptance-upload"
   },
   "PO Advance Shipment Notice Upload": {
-   "hash": "7bb6018e80319870",
-   "lastmod": "2026-11-30",
+   "hash": "35af1ca4a6eecc57",
+   "lastmod": "2026-12-28",
    "web_name": "po-advance-shipment-notice-upload"
   },
   "PO Approval Assignments": {
@@ -4020,13 +3985,13 @@
    "web_name": "po-approval-assignments"
   },
   "PO Approval Groups": {
-   "hash": "5a354c049cae46ec",
-   "lastmod": "2026-11-02",
+   "hash": "3dc3d560cff828f4",
+   "lastmod": "2026-12-28",
    "web_name": "po-approval-groups"
   },
   "PO Approval Groups Upload": {
-   "hash": "871ef5196dca3128",
-   "lastmod": "2026-11-02",
+   "hash": "b20386f8de088dff",
+   "lastmod": "2026-12-28",
    "web_name": "po-approval-groups-upload"
   },
   "PO Approval Hierarchy": {
@@ -4040,13 +4005,13 @@
    "web_name": "po-approval-history"
   },
   "PO Approved Supplier List": {
-   "hash": "96d18328618d40b1",
-   "lastmod": "2026-11-30",
+   "hash": "0756c6c6f3cb992d",
+   "lastmod": "2026-12-28",
    "web_name": "po-approved-supplier-list"
   },
   "PO Approved Supplier List Upload": {
-   "hash": "2c275a681a0ec42a",
-   "lastmod": "2026-11-30",
+   "hash": "46111e78ed912112",
+   "lastmod": "2026-12-28",
    "web_name": "po-approved-supplier-list-upload"
   },
   "PO Cancelled Purchase Orders": {
@@ -4060,8 +4025,8 @@
    "web_name": "po-cancelled-requisitions"
   },
   "PO Document Types": {
-   "hash": "4808c704e2543111",
-   "lastmod": "2026-10-26",
+   "hash": "1f6ea9b0b19c9117",
+   "lastmod": "2026-12-28",
    "web_name": "po-document-types"
   },
   "PO Encumbrance Detail": {
@@ -4080,8 +4045,8 @@
    "web_name": "po-headers"
   },
   "PO Headers and Lines": {
-   "hash": "13b5e5c7a62e93be",
-   "lastmod": "2026-12-21",
+   "hash": "7883d1c6dfeedff6",
+   "lastmod": "2026-12-28",
    "web_name": "po-headers-and-lines"
   },
   "PO Internal Requisitions and Sales Orders": {
@@ -4100,8 +4065,8 @@
    "web_name": "po-invoice-price-variance"
   },
   "PO Printed Planning Schedule": {
-   "hash": "14b2eecacd71ed68",
-   "lastmod": "2026-12-07",
+   "hash": "26739bc2bfbaf17e",
+   "lastmod": "2026-12-28",
    "web_name": "po-printed-planning-schedule"
   },
   "PO Procure to Pay Tracker": {
@@ -4115,13 +4080,13 @@
    "web_name": "po-purchase-price-variance"
   },
   "PO Purchase Requisitions with PO Details": {
-   "hash": "7820cfe7e4cd85f1",
-   "lastmod": "2026-12-14",
+   "hash": "b29ff99b7a5c1521",
+   "lastmod": "2026-12-28",
    "web_name": "po-purchase-requisitions-with-po-details"
   },
   "PO Purchasing Document Upload": {
-   "hash": "2807c77dbc512b75",
-   "lastmod": "2026-12-07",
+   "hash": "5aa9a74c2054971c",
+   "lastmod": "2026-12-28",
    "web_name": "po-purchasing-document-upload"
   },
   "PO Receipts-Deliveries Discrepancy": {
@@ -4130,8 +4095,8 @@
    "web_name": "po-receipts-deliveries-discrepancy"
   },
   "PO Receiving Transaction Upload": {
-   "hash": "67fa0ec383ab503c",
-   "lastmod": "2026-12-07",
+   "hash": "0f75c94a3765d489",
+   "lastmod": "2026-12-28",
    "web_name": "po-receiving-transaction-upload"
   },
   "PO Receiving Transactions": {
@@ -4145,14 +4110,9 @@
    "web_name": "po-requisition-template-upload"
   },
   "PO Requisition Upload": {
-   "hash": "cc1a1600c4fe08dd",
-   "lastmod": "2026-11-30",
+   "hash": "e70bc94b64d79072",
+   "lastmod": "2026-12-28",
    "web_name": "po-requisition-upload"
-  },
-  "PO Requisition Upload 11i": {
-   "hash": "d7b0a247151dd363",
-   "lastmod": "2026-11-23",
-   "web_name": "po-requisition-upload-11i"
   },
   "PO Supplier Scheduling On-Time Delivery": {
    "hash": "d29bc8ffb07beeb8",
@@ -4165,13 +4125,13 @@
    "web_name": "po-vendor-service-performance-analysis"
   },
   "PSA Budgetary Control Transactions": {
-   "hash": "ec2d505a170a3925",
-   "lastmod": "2026-11-23",
+   "hash": "b64de458d9caf5ee",
+   "lastmod": "2026-12-28",
    "web_name": "psa-budgetary-control-transactions"
   },
   "QA Collection Element Upload": {
-   "hash": "34dd80b47738c159",
-   "lastmod": "2026-11-02",
+   "hash": "fc837ff214e1141b",
+   "lastmod": "2026-12-28",
    "web_name": "qa-collection-element-upload"
   },
   "QA Collection Plan Actions": {
@@ -4230,8 +4190,8 @@
    "web_name": "qp-customer-pricing-engine-request"
   },
   "QP GSA Pricing Upload": {
-   "hash": "ca0fdf6aa28b8933",
-   "lastmod": "2026-12-07",
+   "hash": "bc48a57d49fac63d",
+   "lastmod": "2026-12-28",
    "web_name": "qp-gsa-pricing-upload"
   },
   "QP Modifier Copy Upload": {
@@ -4240,13 +4200,13 @@
    "web_name": "qp-modifier-copy-upload"
   },
   "QP Modifier Details": {
-   "hash": "6d6659de3e5da6b6",
-   "lastmod": "2026-12-14",
+   "hash": "b2b7a552525a8804",
+   "lastmod": "2026-12-28",
    "web_name": "qp-modifier-details"
   },
   "QP Modifier Upload": {
-   "hash": "6785e03541039539",
-   "lastmod": "2026-12-07",
+   "hash": "6587a44a64e12305",
+   "lastmod": "2026-12-28",
    "web_name": "qp-modifier-upload"
   },
   "QP Price List Copy and Adjust Upload": {
@@ -4270,13 +4230,13 @@
    "web_name": "qp-pricing-agreements"
   },
   "QP Pricing Attribute Definitions": {
-   "hash": "ef6bfc0c6dd1432c",
-   "lastmod": "2026-12-07",
+   "hash": "e2da287b16ef3b0c",
+   "lastmod": "2026-12-28",
    "web_name": "qp-pricing-attribute-definitions"
   },
   "QP Qualifier Group Upload": {
-   "hash": "52627555f38ba17c",
-   "lastmod": "2026-11-02",
+   "hash": "80a112420e3f9ead",
+   "lastmod": "2026-12-28",
    "web_name": "qp-qualifier-group-upload"
   },
   "WF Activity Status Summary": {
@@ -4285,8 +4245,8 @@
    "web_name": "wf-activity-status-summary"
   },
   "WF Business Events and Subscriptions": {
-   "hash": "d1600a32bf79a896",
-   "lastmod": "2026-11-16",
+   "hash": "7dc886d5d1a955e0",
+   "lastmod": "2026-12-28",
    "web_name": "wf-business-events-and-subscriptions"
   },
   "WF Notifications": {
@@ -4300,8 +4260,8 @@
    "web_name": "wf-queue-backlog"
   },
   "WF Service Components": {
-   "hash": "d0cee56f977bbe4e",
-   "lastmod": "2026-12-07",
+   "hash": "aa067b5813a25139",
+   "lastmod": "2026-12-28",
    "web_name": "wf-service-components"
   },
   "WIP Account Distribution": {
@@ -4315,8 +4275,8 @@
    "web_name": "wip-completion-upload"
   },
   "WIP Discrete Job Shortage": {
-   "hash": "e95495a5b0d04f1c",
-   "lastmod": "2026-10-19",
+   "hash": "d7456627414e159d",
+   "lastmod": "2026-12-28",
    "web_name": "wip-discrete-job-shortage"
   },
   "WIP Entities": {
@@ -4330,8 +4290,8 @@
    "web_name": "wip-entities-summary"
   },
   "WIP Job Upload": {
-   "hash": "03b5108971afb8d4",
-   "lastmod": "2026-11-02",
+   "hash": "50718889ae0a0d75",
+   "lastmod": "2026-12-28",
    "web_name": "wip-job-upload"
   },
   "WIP Material Transaction Upload": {
@@ -4365,8 +4325,8 @@
    "web_name": "wip-required-components"
   },
   "WIP Resource Transactions": {
-   "hash": "3f21cc456d1410ae",
-   "lastmod": "2026-11-02",
+   "hash": "cd14d8de5bd7c81b",
+   "lastmod": "2026-12-28",
    "web_name": "wip-resource-transactions"
   },
   "WIP Value": {
@@ -4390,13 +4350,13 @@
    "web_name": "wsh-commercial-invoice"
   },
   "WSH Container Items Upload": {
-   "hash": "f81bedc5e17e8982",
-   "lastmod": "2026-12-14",
+   "hash": "8e99a7168064e445",
+   "lastmod": "2026-12-28",
    "web_name": "wsh-container-items-upload"
   },
   "WSH Pick Confirm Upload": {
-   "hash": "e426a111db659961",
-   "lastmod": "2026-12-21",
+   "hash": "12447f2a04aa011e",
+   "lastmod": "2026-12-28",
    "web_name": "wsh-pick-confirm-upload"
   },
   "WSH Shipping-Delivery Transactions": {
@@ -4405,13 +4365,13 @@
    "web_name": "wsh-shipping-delivery-transactions"
   },
   "WSH Transit Time Upload": {
-   "hash": "523b567d7a626934",
-   "lastmod": "2026-11-23",
+   "hash": "fb6a0d56284eff15",
+   "lastmod": "2026-12-28",
    "web_name": "wsh-transit-time-upload"
   },
   "XDO Publisher Data Definitions": {
-   "hash": "db8fbf4d4b70d39a",
-   "lastmod": "2026-11-09",
+   "hash": "d9479819ccde44e4",
+   "lastmod": "2026-12-28",
    "web_name": "xdo-publisher-data-definitions"
   },
   "XLA Accounting Errors": {
@@ -4425,13 +4385,13 @@
    "web_name": "xla-distribution-links-summary"
   },
   "XLA Entity ID Mappings": {
-   "hash": "1eeb12b1ddc0fc05",
-   "lastmod": "2026-12-21",
+   "hash": "713595380d0f1aac",
+   "lastmod": "2026-12-28",
    "web_name": "xla-entity-id-mappings"
   },
   "XLA Entity Types and Event Class Attributes": {
-   "hash": "acff9d35e114b077",
-   "lastmod": "2026-11-16",
+   "hash": "88c5155ba077dffd",
+   "lastmod": "2026-12-28",
    "web_name": "xla-entity-types-and-event-class-attributes"
   },
   "XLA OPM Event Type Summary": {
@@ -4450,8 +4410,8 @@
    "web_name": "xla-subledger-period-close-exceptions"
   },
   "XLE Establishment and Legal Entity Associations": {
-   "hash": "054dc79a6fe49a9d",
-   "lastmod": "2026-12-14",
+   "hash": "2b0cda073aa8e889",
+   "lastmod": "2026-12-28",
    "web_name": "xle-establishment-and-legal-entity-associations"
   },
   "XLE Legal Entities": {
@@ -4465,8 +4425,8 @@
    "web_name": "zx-financial-tax-register"
   },
   "ZX Lines Summary": {
-   "hash": "ea44c4dbbe89b200",
-   "lastmod": "2026-11-02",
+   "hash": "ac7963af6b9c9905",
+   "lastmod": "2026-12-28",
    "web_name": "zx-lines-summary"
   },
   "ZX Party Tax Profiles": {
@@ -4480,8 +4440,8 @@
    "web_name": "zx-tax-accounts"
   },
   "ZX Tax Regimes": {
-   "hash": "a2288112501bd31b",
-   "lastmod": "2026-12-21",
+   "hash": "1dbd7d6a140c0f3d",
+   "lastmod": "2026-12-28",
    "web_name": "zx-tax-regimes"
   },
   "ZX US Sales Tax": {
@@ -4494,8 +4454,8 @@
    "lastmod": "2026-12-14"
   },
   "module:advanced-supply-chain-planning": {
-   "hash": "cf6e74e03619531b",
-   "lastmod": "2026-10-16"
+   "hash": "f307ae2c81168630",
+   "lastmod": "2026-12-28"
   },
   "module:alert": {
    "hash": "0c47a44e04467e3c",
@@ -4506,8 +4466,8 @@
    "lastmod": "2026-11-09"
   },
   "module:applications-dba": {
-   "hash": "f9dea4cb2fcd3672",
-   "lastmod": "2026-10-16"
+   "hash": "760eaba95466094c",
+   "lastmod": "2026-12-28"
   },
   "module:asia-pacific-localizations": {
    "hash": "22c3b565125e94c3",
@@ -4618,12 +4578,12 @@
    "lastmod": "2026-12-21"
   },
   "module:payables": {
-   "hash": "95426b967052eec9",
-   "lastmod": "2026-12-07"
+   "hash": "86929e2f76cb3d4b",
+   "lastmod": "2026-12-28"
   },
   "module:payments": {
-   "hash": "549d595142870502",
-   "lastmod": "2026-12-14"
+   "hash": "16ce7ac4abccd767",
+   "lastmod": "2026-12-28"
   },
   "module:payroll": {
    "hash": "006930cd2794cc96",
@@ -4700,6 +4660,7 @@
  },
  "redirects": {
   "AD Applied Patches 11i": "AD Applied Patches",
+  "AD Applied Patches R12-2": "AD Applied Patches",
   "AP Invoice Audit Listing(GST)": "AP Invoice Audit Listing",
   "AP Invoice Payments 11i": "AP Invoice Payments",
   "AP Invoice Upload 11i": "AP Invoice Upload",
@@ -4715,7 +4676,9 @@
   "DBA AWR System Wait Event Summary": "DBA AWR Wait Event Summary",
   "DBA AWR System Wait Time Summary": "DBA AWR System Time Summary",
   "DBA DBMS Profiler Data": "DBA Profiler Data",
+  "EAM PM Schedule Upload 11i": "EAM PM Schedule Upload",
   "FA Asset Book Details 11i": "FA Asset Book Details",
+  "FA Mass Additions Upload 11i": "FA Mass Additions Upload",
   "FND Concurrent Programs and Executables 11i": "FND Concurrent Programs and Executables",
   "FND Concurrent Requests 11i": "FND Concurrent Requests",
   "FND Responsibility Access 11i": "FND Responsibility Access",
@@ -4723,14 +4686,19 @@
   "GL Account Analysis (Distributions)": "GL Account Analysis",
   "GL Account Analysis (Distributions) 11g": "GL Account Analysis 11g",
   "GL Account Analysis 11i": "GL Account Analysis",
+  "GL Account Upload 11i": "GL Account Upload",
   "GL Balance (Drilldown) -CAI": "GL Balances (Drilldown)",
   "HR Organization Upload": "PER Organization Upload",
   "INV Intercompany Invoice Reconciliation 11i": "INV Intercompany Invoice Reconciliation",
+  "INV Item Upload 11i": "INV Item Upload",
   "MSC Pegging Hierarchy 11i": "MSC Pegging Hierarchy",
   "ONT Orders and Lines 11i": "ONT Orders and Lines",
+  "OTL Timecard Upload 11i": "OTL Timecard Upload",
   "PA Project Transaction Upload": "PA Transaction Upload",
+  "PER Person Extra Information Upload 11i": "PER Person Extra Information Upload",
   "PO Headers 11i": "PO Headers",
-  "PO Headers and Lines 11i": "PO Headers and Lines"
+  "PO Headers and Lines 11i": "PO Headers and Lines",
+  "PO Requisition Upload 11i": "PO Requisition Upload"
  },
  "version": 2
 }

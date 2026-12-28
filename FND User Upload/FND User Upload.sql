@@ -6,9 +6,11 @@
 /*************************************************************************/
 -- Report Name: FND User Upload
 -- Description: Upload to create and update application users and their responsibility assignments, as in the Users form.
--- Each row is one responsibility assignment of a user. A user that does not exist is created, together with an employee when a Business Group is entered and no person with the same name and employee number exists in it. The user and person columns of an existing user are applied from the first row of that user in the file.
--- A responsibility not yet assigned to the user is assigned; for an assigned one, the row's dates and description update the assignment. Assignments are not removed: enter an end date to end one.
--- Clearing Description, Email Address, Fax or User End Date of an existing user clears the stored value.
+-- Each row is one responsibility assignment of a user, or only the user when the responsibility columns are empty. To change users without their responsibilities, for example to end-date many users, use the template User Update, which downloads one row per user.
+-- A user that does not exist is created, together with an employee when a Business Group is entered and no person with the same name and employee number exists in it. When a user has several rows, a user or person column can be changed on any of them.
+-- An active responsibility not yet assigned to the user is assigned; for an assigned one, changed dates and a changed description update the assignment. Assignments are not removed: enter an end date to end one.
+-- Clearing Description, Email Address, Fax or User End Date of an existing user clears the stored value. Clearing Person in the Excel file removes the person from the user.
+-- In the template Default, a changed Email Address is also stored for the linked person.
 -- Excel Example Output: https://www.enginatics.com/example/fnd-user-upload/
 -- Library Link: https://www.enginatics.com/reports/fnd-user-upload/
 -- Run Report: https://demo.enginatics.com/

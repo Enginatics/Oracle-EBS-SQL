@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-28
 title: 'PO Purchase Requisitions with PO Details | Oracle EBS SQL Report'
 description: 'Purchase Requisitions Status with PO Details Report. Lists purchase requisition headers, lines and distributions together with the purchase order they…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Purchasing, Enginatics, Purchase, Requisitions, Details, po_requisition_lines_all, fnd_currencies, mtl_categories_kfv'

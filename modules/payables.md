@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-28
 title: 'Oracle EBS Payables Reports | 31 SQL reports'
 description: '31 free Oracle E-Business Suite Payables SQL reports for Excel: AP 1099 Payments, AP Accounted Invoice Aging, AP Cash Requirement, AP Distribution Set…'
 keywords: 'Oracle EBS Payables reports, Oracle Payables SQL, Oracle E-Business Suite, Blitz Report, ap_invoices_all, gl_ledgers, ap_suppliers, ap_supplier_sites_all, ap_invoice_payments_all'
@@ -48,7 +48,7 @@ module_page: true
 | [AP Suppliers 11i](/AP%20Suppliers%2011i/) | AP suppliers (po vendors) including supplier sites and contact information Duplicate Match restricts the output to suppliers sharing a match key with at least… |
 | [AP Suppliers Revenue Summary](/AP%20Suppliers%20Revenue%20Summary/) | AP suppliers (po vendors) revenue summary across different operating units |
 | [AP Suppliers Revenue by Period](/AP%20Suppliers%20Revenue%20by%20Period/) | AP invoice amount per supplier and invoice currency, with one column per GL period from Period From to Period To. An invoice is counted in the period of its… |
-| [AP Trial Balance](/AP%20Trial%20Balance/) | Application: Payables Source: Accounts Payable Trial Balance Short Name: APTBRPT DB package: XLATBAPREPORTPVT For scheduling the report to run periodically… |
+| [AP Trial Balance](/AP%20Trial%20Balance/) | Application: Payables Source: Accounts Payable Trial Balance Short Name: APTBRPT DB package: XLATBAPREPORTPVT The report has one GL Account row per account… |
 | [AP Trial Balance Report Definitions](/AP%20Trial%20Balance%20Report%20Definitions/) | Accounts Payable Trial Balance Report Definitions |
 
 [← All Oracle EBS modules](/)

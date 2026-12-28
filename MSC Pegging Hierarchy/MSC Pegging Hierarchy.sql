@@ -5,7 +5,8 @@
 /*                                                                       */
 /*************************************************************************/
 -- Report Name: MSC Pegging Hierarchy
--- Description: ASCP Pegging Hierarchy. This reports shows the pegging hierarchy from the Top Level Demand.
+-- Description: ASCP Pegging Hierarchy. This report shows the pegging hierarchy from the Top Level Demand.
+-- The planned order QOH status columns show how far the supplies pegged to a demand are on-hand quantity: Full when all of them are on hand, Partial when some are, None when none is. A planned order is rated by the supplies pegged to its component demands, down through the planned orders below it; a planned order with no demand pegged below it counts as not on hand. Supply Plan Ord Qoh Sts is the status of the planned order of the row, End Peg Plan Ord Qoh Sts that of the whole pegging tree of the end demand peg, and End Assembly Plan Ord Qoh Sts that of all pegging of the end assembly's demand order, repeated on each of its rows.
 -- Excel Example Output: https://www.enginatics.com/example/msc-pegging-hierarchy/
 -- Library Link: https://www.enginatics.com/reports/msc-pegging-hierarchy/
 -- Run Report: https://demo.enginatics.com/

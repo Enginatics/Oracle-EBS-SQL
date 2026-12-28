@@ -1,8 +1,8 @@
 ---
 layout: default
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-28
 title: 'IBY Payment Process Request Details | Oracle EBS SQL Report'
-description: 'Payment manager process request details including statuses, paid or rejected documents, amounts and rejection eror messages'
+description: 'Payment manager process request details including statuses, paid or rejected documents, amounts and rejection error messages. With Show Invoice…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Payments, Enginatics, R12 only, IBY, Payment, Process, Request, fnd_flex_value_norm_hierarchy, iby_payments_all, gl_daily_conversion_types'
 permalink: /IBY%20Payment%20Process%20Request%20Details/
 report_name: 'IBY Payment Process Request Details'
@@ -17,7 +17,9 @@ module_url: /modules/payments/
 **Oracle EBS module:** [Payments](/modules/payments/ "Oracle EBS Payments reports") · [all Payments reports](/modules/payments/)  
 
 ## Overview
-Payment manager process request details including statuses, paid or rejected documents, amounts and rejection eror messages
+Payment manager process request details including statuses, paid or rejected documents, amounts and rejection error messages.
+
+With Show Invoice Distributions, the report lists one row per invoice distribution, and the document amounts, amounts paid and discounts taken show on the first distribution row of each document only.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=iby-payment-process-request-details) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

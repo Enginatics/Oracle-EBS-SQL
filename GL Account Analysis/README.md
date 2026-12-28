@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-11-09
+last_modified_at: 2026-12-28
 title: 'GL Account Analysis | Oracle EBS SQL Report'
 description: 'Detail GL transaction report with one line per transaction including all segments and subledger data, with amounts in both transaction currency and ledger…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, General Ledger, Enginatics, Account, Analysis, fnd_flex_value_norm_hierarchy, gl_code_combinations_kfv, xla_event_types_tl'
@@ -20,6 +20,8 @@ module_url: /modules/general-ledger/
 Detail GL transaction report with one line per transaction including all segments and subledger data, with amounts in both transaction currency and ledger currency.
 
 Show Open/Close Balances adds a ledger currency opening balance row for the first selected period and a closing balance row for the last selected period per account combination, marked as Balance in the Record Type column. Balance rows follow the ledger, period and account filters, not journal level filters such as Source or Category. The chosen value controls whether balance rows appear only for accounts with journal activity in the range, also for accounts with a nonzero balance, or for every account with a balance record, while All Accounts Grouped shows a single opening and closing balance row summed over the selected accounts.
+
+Vendor Or Customer Number and Name show the supplier of the journal line, or its customer when no supplier is found. The supplier is the third party of the subledger journal line, otherwise the supplier of the linked Payables invoice, payment, receiving transaction, purchase order or accrual write-off. The customer is the third party of the subledger journal line, otherwise the bill-to customer of the linked Receivables transaction, the paying customer of the receipt, the customer of the project agreement or the sold-to customer of the sales order line. Vendor Or Customer Site is filled only when the subledger journal line itself carries a third party site.
 
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=gl-account-analysis) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 

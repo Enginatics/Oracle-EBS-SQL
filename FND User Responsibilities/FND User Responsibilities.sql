@@ -7,6 +7,7 @@
 -- Report Name: FND User Responsibilities
 -- Description: Similar to report FND Responsibility Access, but also shows inactive / end dated user responsibilities while FND Access Control shows currently active assigned responsibilities only.
 -- Same as Oracle's 'Active Users' report.
+-- For an audit of the current users including their past responsibilities, set Active Users only to Yes and leave Active Responsibilities only blank.
 -- Excel Example Output: https://www.enginatics.com/example/fnd-user-responsibilities/
 -- Library Link: https://www.enginatics.com/reports/fnd-user-responsibilities/
 -- Run Report: https://demo.enginatics.com/

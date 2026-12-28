@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-10-16
+last_modified_at: 2026-12-28
 title: 'Oracle EBS Advanced Supply Chain Planning Reports | 5 SQL reports'
 description: '5 free Oracle E-Business Suite Advanced Supply Chain Planning SQL reports for Excel: MSC Exceptions, MSC Horizontal Plan, MSC Pegging Hierarchy, MSC Plan…'
 keywords: 'Oracle EBS Advanced Supply Chain Planning reports, Oracle Advanced Supply Chain Planning SQL, Oracle E-Business Suite, Blitz Report, msc_plans, msc_system_items, msc_category_sets, msc_apps_instances, msc_demands'
@@ -21,7 +21,7 @@ module_page: true
 |---|---|
 | [MSC Exceptions](/MSC%20Exceptions/) | ASCP: Export Planning Exceptions from the Planners Workbench. |
 | [MSC Horizontal Plan](/MSC%20Horizontal%20Plan/) | ASCP: Horizontal Plan from the Planners Workbench. Note: The number of Items included in the HP is restricted by the parameter ‘Item Restriction Limit’. This… |
-| [MSC Pegging Hierarchy](/MSC%20Pegging%20Hierarchy/) | ASCP Pegging Hierarchy. This reports shows the pegging hierarchy from the Top Level Demand. |
+| [MSC Pegging Hierarchy](/MSC%20Pegging%20Hierarchy/) | ASCP Pegging Hierarchy. This report shows the pegging hierarchy from the Top Level Demand. The planned order QOH status columns show how far the supplies… |
 | [MSC Plan Orders](/MSC%20Plan%20Orders/) | ASCP: Export Supply and Demand Orders from the Planners Workbench. |
 | [MSC Vertical Plan](/MSC%20Vertical%20Plan/) | ASCP: Vertical Plan from the Planners Workbench. |
 

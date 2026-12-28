@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-28
 title: 'PO Receiving Transaction Upload | Oracle EBS SQL Report'
 description: 'PO Receiving Transaction Upload ================================ Create receiving transactions (receipts) against approved standard purchase orders and…'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Enginatics, Upload, Receiving, Transaction, hr_operating_units, mtl_system_items_b_kfv, po_distributions_all'
@@ -45,7 +45,7 @@ Fields
 - Line Num: Required. The PO line number.
 - Shipment Num: Required. The PO shipment number.
 - Item Revision: Optional. Item revision (defaults from PO line, override for revision-controlled items).
-- Quantity: Required. The quantity to receive (must be greater than zero).
+- Quantity: Required. The quantity to receive (must be greater than zero). A quantity over the receipt tolerance of a shipment with the over receipt action Warning is received, and the result shows the warning.
 - Transaction Date: Required. The date of the receipt.
 - Destination Type: Optional. Inventory, Expense, or Shop Floor (defaults from PO distribution).
 - Subinventory: Optional. Destination subinventory (defaults from PO distribution).

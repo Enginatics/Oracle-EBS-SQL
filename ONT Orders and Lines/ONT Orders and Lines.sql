@@ -79,6 +79,7 @@ x.invoice_salesperson,
 &osc_columns
 x.order_source,
 x.order_source_reference,
+x.sales_channel,
 x.header_status,
 x.currency,
 x.subtotal,
@@ -109,6 +110,8 @@ x.packing_instructions,
 x.payment_type,
 x.line,
 x.shipment_number,
+x.option_number,
+x.option_flag,
 x.line_type,
 x.line_status,
 x.line_on_hold,
@@ -120,9 +123,32 @@ x.return_reason,
 case when row_number() over (partition by x.line_id order by wnd.name nulls last)=1 then x.cancelled_quantity end cancelled_quantity,
 case when row_number() over (partition by x.line_id order by wnd.name nulls last)=1 then x.cancelled_amount end cancelled_amount,
 x.item,
+x.ordered_item,
+case when x.item_identifier_type='CUST' then x.ordered_item else (
+select
+min(mci.customer_item_number) keep (dense_rank first order by mci.item_definition_level desc, mcix.preference_number)
+from
+mtl_customer_item_xrefs mcix,
+mtl_customer_items mci,
+mtl_parameters mp
+where
+x.inventory_item_id=mcix.inventory_item_id and
+mcix.inactive_flag='N' and
+mcix.customer_item_id=mci.customer_item_id and
+x.customer_id=mci.customer_id and
+mci.inactive_flag='N' and
+(
+mci.item_definition_level='1' or
+mci.item_definition_level='2' and mci.customer_category_code=hcasa1.customer_category_code or
+mci.item_definition_level='3' and mci.address_id=hcsua1.cust_acct_site_id
+) and
+x.ship_from_org_id=mp.organization_id and
+mp.master_organization_id=mcix.master_organization_id
+) end customer_item,
 x.description,
 x.item_type,
 x.user_item_type,
+x.planner_code,
 &category_columns
 &item_catalog_columns
 &xref_columns
@@ -149,6 +175,7 @@ to_char(x.schedule_ship_date,'MM') schedule_ship_month,
 to_char(x.schedule_ship_date,'YYYY') schedule_ship_year,
 x.schedule_arrival_date,
 x.schedule_status,
+x.demand_class,
 x.override_atp_date_code,
 x.actual_shipment_date,
 case when row_number() over (partition by x.line_id order by wnd.name nulls last)=1 then x.shipped_quantity end shipped_quantity,
@@ -165,6 +192,7 @@ x.project,
 x.task,
 &dff_columns2
 &ship_to_dff_columns
+&item_dff_columns2
 x.header_created_by,
 x.header_creation_date,
 x.header_last_updated_by,
@@ -177,6 +205,7 @@ x.order_category,
 x.line_category,
 x.header_id,
 x.line_id,
+x.ship_from_org_id,
 x.line_number,
 x.line_days_late,
 x.line_quantity_short,
@@ -229,6 +258,7 @@ case when oola.salesrep_id=ooha.salesrep_id then jrrev.resource_name else (selec
 max(jrrev2.resource_name) keep (dense_rank last order by rcta.customer_trx_id) over (partition by rctla.interface_line_attribute6) invoice_salesperson,
 oos.name order_source,
 ooha.orig_sys_document_ref order_source_reference,
+xxen_util.meaning(ooha.sales_channel_code,'SALES_CHANNEL',660) sales_channel,
 xxen_util.meaning(ooha.flow_status_code,'FLOW_STATUS',660) header_status,
 ooha.transactional_curr_code currency,
 oola.ord_subtotal subtotal,
@@ -282,6 +312,7 @@ msiv.concatenated_segments item,
 msiv.description,
 xxen_util.meaning(oola.item_type_code,'ITEM_TYPE',660) item_type,
 xxen_util.meaning(msiv.item_type,'ITEM_TYPE',3) user_item_type,
+msiv.planner_code,
 oola.ordered_quantity quantity,
 oola.order_quantity_uom uom,
 oola.unit_list_price list_price,
@@ -300,6 +331,7 @@ xxen_util.client_time(oola.promise_date) promise_date,
 xxen_util.client_time(oola.schedule_ship_date) schedule_ship_date,
 xxen_util.client_time(oola.schedule_arrival_date) schedule_arrival_date,
 xxen_util.meaning(oola.schedule_status_code,'SCHEDULE_STATUS',660) schedule_status,
+xxen_util.meaning(nvl(oola.demand_class_code,ooha.demand_class_code),'DEMAND_CLASS',3) demand_class,
 xxen_util.yes(oola.override_atp_date_code) override_atp_date_code,
 xxen_util.client_time(oola.actual_shipment_date) actual_shipment_date,
 oola.shipped_quantity,
@@ -316,6 +348,7 @@ decode(oola.cancelled_flag,'Y',oola.cancelled_quantity)*oola.unit_selling_price 
 ppa.project_number project,
 pt.task_number task,
 &dff_columns
+&item_dff_columns
 xxen_util.user_name(ooha.created_by) header_created_by,
 xxen_util.client_time(ooha.creation_date) header_creation_date,
 xxen_util.user_name(ooha.last_updated_by) header_last_updated_by,
@@ -331,6 +364,7 @@ ooha.sold_to_org_id customer_id,
 oola.line_number,
 oola.shipment_number,
 oola.option_number,
+xxen_util.yes(oola.option_flag) option_flag,
 oola.component_number,
 oola.service_number,
 oola.line_id,
@@ -368,7 +402,9 @@ then 'Y'
 else 'N'
 end deliv_on_time,
 oola.inventory_item_id,
-oola.ship_from_org_id
+oola.ship_from_org_id,
+oola.item_identifier_type,
+oola.ordered_item
 from
 hr_all_organization_units_vl haouv,
 oe_order_headers_all ooha,

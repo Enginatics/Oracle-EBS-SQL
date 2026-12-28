@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-10-16
+last_modified_at: 2026-12-28
 title: 'AD Applied Patches | Oracle EBS SQL Report'
 description: 'AD applied patches, patch runs, included bugs, filenames and actions – Oracle EBS Applications DBA SQL report: free SQL, parameters and tables used.'
 keywords: 'Oracle EBS, Oracle E-Business Suite, SQL report, Blitz Report, Applications DBA, Enginatics, Applied, Patches, ad_comprising_patches, ad_bugs, ad_appl_tops'
@@ -22,7 +22,7 @@ AD applied patches, patch runs, included bugs, filenames and actions
 > **Run this report in Excel in seconds:** [download Blitz Report™ free](https://www.enginatics.com/download/?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ad-applied-patches) (your first 30 reports are free) or try it in the [online demo](https://demo.enginatics.com/).
 
 ## Report Parameters
-Display Level, Application Name, Application Short Name, Filename, Patch, Bug Number, Applied within Days, Applied Date from, Applied Date to, Show Executed Actions only, Show Successfuly Applied only
+Display Level, Application Name, Application Short Name, Filename, Patch, Bug Number, Applied within Days, Applied Date from, Applied Date to, Show Executed Actions only, Show Successfully Applied only
 
 ## Oracle EBS Tables Used
 [ad_comprising_patches](https://www.enginatics.com/library/?pg=1&find=ad_comprising_patches&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ad-applied-patches), [ad_bugs](https://www.enginatics.com/library/?pg=1&find=ad_bugs&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ad-applied-patches), [ad_appl_tops](https://www.enginatics.com/library/?pg=1&find=ad_appl_tops&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ad-applied-patches), [ad_applied_patches](https://www.enginatics.com/library/?pg=1&find=ad_applied_patches&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ad-applied-patches), [ad_patch_drivers](https://www.enginatics.com/library/?pg=1&find=ad_patch_drivers&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ad-applied-patches), [ad_patch_runs](https://www.enginatics.com/library/?pg=1&find=ad_patch_runs&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ad-applied-patches), [ad_patch_run_bugs](https://www.enginatics.com/library/?pg=1&find=ad_patch_run_bugs&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ad-applied-patches), [ad_patch_run_bug_actions](https://www.enginatics.com/library/?pg=1&find=ad_patch_run_bug_actions&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ad-applied-patches), [ad_patch_common_actions](https://www.enginatics.com/library/?pg=1&find=ad_patch_common_actions&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ad-applied-patches), [ad_files](https://www.enginatics.com/library/?pg=1&find=ad_files&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ad-applied-patches), [ad_file_versions](https://www.enginatics.com/library/?pg=1&find=ad_file_versions&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ad-applied-patches), [fnd_application_vl](https://www.enginatics.com/library/?pg=1&find=fnd_application_vl&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ad-applied-patches)
@@ -31,7 +31,7 @@ Display Level, Application Name, Application Short Name, Filename, Patch, Bug Nu
 [Enginatics](https://www.enginatics.com/library/?pg=1&category%5B%5D=Enginatics&utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ad-applied-patches)
 
 ## Related Reports
-[AD Patch Task Timing](/AD%20Patch%20Task%20Timing/ "AD Patch Task Timing Oracle EBS SQL Report"), [AD Applied Patches R12.2](/AD%20Applied%20Patches%20R12-2/ "AD Applied Patches R12.2 Oracle EBS SQL Report"), [AD ADOP Sessions](/AD%20ADOP%20Sessions/ "AD ADOP Sessions Oracle EBS SQL Report")
+[AD Patch Task Timing](/AD%20Patch%20Task%20Timing/ "AD Patch Task Timing Oracle EBS SQL Report"), [AD ADOP Sessions](/AD%20ADOP%20Sessions/ "AD ADOP Sessions Oracle EBS SQL Report")
 
 ## Running This SQL Without Blitz Report
 The [SQL source](https://github.com/Enginatics/Oracle-EBS-SQL/blob/master/AD%20Applied%20Patches/AD%20Applied%20Patches.sql) can be run in any SQL client. Some Oracle EBS SQL reports in this library use functions from the utility package [xxen_util](https://www.enginatics.com/xxen_util/true?utm_source=oraclereporting.com&utm_medium=referral&utm_campaign=oracle-ebs-sql&utm_content=ad-applied-patches) – install it first. Blitz Report™ adds parameters, Excel output with pivots, scheduling and security on top.
